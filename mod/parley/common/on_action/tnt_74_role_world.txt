@@ -1,0 +1,17 @@
+﻿ai_character_pulse = { on_actions = { tnt_role_world_special_pulse } }
+tnt_role_world_special_pulse = {
+	trigger = {
+		is_ai = yes
+		tnt_role_special_participant_trigger = yes
+		NOT = { has_game_rule = tnt_ai_treaties_off }
+		NOT = { has_variable = tnt_ai_world_cd }
+		NOT = { has_variable = tnt_partner }
+	}
+	effect = {
+		save_temporary_scope_as = actor
+		random = {
+			chance = tnt_ai_world_chance_value
+			tnt_role_world_special_pair_effect = yes
+		}
+	}
+}

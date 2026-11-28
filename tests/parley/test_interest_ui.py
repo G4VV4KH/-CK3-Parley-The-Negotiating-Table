@@ -3,6 +3,8 @@ from pathlib import Path
 import re
 import unittest
 
+from audit_tooltip_localization import LANGUAGES, localization_files
+
 
 SOURCE = Path(__file__).resolve().parents[2] / "mod" / "parley"
 TOKEN = re.compile(r'"(?:\\.|[^"\\])*"|#[^\n]*|[{}]')
@@ -154,15 +156,17 @@ class InterestUiTests(unittest.TestCase):
                           "tnt_interests_standard", "tnt_interests_strict"})
 
     def test_interest_localization_complete_without_duplicate_new_keys(self):
-        locales = list((SOURCE / "localization").glob("*/*.yml"))
-        self.assertEqual(len(locales), 9)
+        locales = localization_files(SOURCE)
+        self.assertEqual(set(locales), set(LANGUAGES))
         expected = None
-        for path in locales:
-            keys = re.findall(r"^ ((?:tnt_interest_|rule_tnt_negotiation_interests|setting_tnt_interests_)\w*):\d+ ", text(path), re.M)
-            self.assertEqual(len(keys), len(set(keys)), path)
+        for language, files in locales.items():
+            content = "\n".join(text(path) for path in files)
+            keys = re.findall(r"^ ((?:tnt_interest_|rule_tnt_negotiation_interests|setting_tnt_interests_)\w*):\d+ ", content, re.M)
+            self.assertEqual(len(keys), len(set(keys)), language)
             expected = set(keys) if expected is None else expected
-            self.assertEqual(set(keys), expected, path)
-            self.assertTrue(path.read_bytes().startswith(b"\xef\xbb\xbf"), path)
+            self.assertEqual(set(keys), expected, language)
+            for path in files:
+                self.assertTrue(path.read_bytes().startswith(b"\xef\xbb\xbf"), path)
         descriptions = set()
         for path in (SOURCE / "common/script_values").glob("*.txt"):
             descriptions.update(re.findall(r"desc\s*=\s*(tnt_interest_\w+)", text(path)))

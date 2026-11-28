@@ -2664,108 +2664,23 @@ tnt_influence_r_none = {
 # acceptable result and show state 4. State 2 means no table change.
 # Keep the button available at +1 as well: older saves may contain offsetting
 # payments at that score, and normalization must remain reachable.
+# Separate the read-only GUI tooltip from the action. Describing the solver
+# reads transient binary-search variables that exist only during execution.
+tnt_autobalance_tooltip = {
+	scope = character
+	is_valid = { tnt_autobalance_ready_trigger = yes }
+}
+
 tnt_autobalance = {
 	scope = character
-
-	# THE BUTTON WORKS IN BOTH DIRECTIONS NOW, AND V4 IS WHAT BROKE THE OTHER ONE.
-	# The old row was `tnt_ai_accept_value < 1`, i.e. the button was VALID ONLY WHILE
-	# THE DEAL WAS BAD FOR THE PARTNER. That is exactly backwards for the user's
-	# request: "если увести очки далеко в плюс и нажать 'уравновесить' - добавятся
-	# опции чтобы довести до максимального приблежения к +1". Pushing the treaty to
-	# +80 and pressing the button did nothing at all, because the gate refused before
-	# the effect ever ran - and the effect itself has always had a surplus branch.
-	#
-	# The predicate is "the deal is not already exactly +1", written as an OR of two
-	# named-value-against-literal comparisons because that is the only comparison
-	# form Law R7 permits (a named value against a variable is forbidden).
-	is_valid = {
-		# This row is both the readable reason and the cheap fail-closed boundary.
-		# Everything which evaluates tnt_ai_accept_value sits inside the guarded
-		# trigger_if below, so a closed or invalidated table cannot flood the log.
-		custom_description = {
-			text = tnt_err_no_partner
-			exists = var:tnt_open
-			exists = var:tnt_partner
-		}
-		trigger_if = {
-			limit = {
-				exists = var:tnt_open
-				exists = var:tnt_partner
-			}
-		custom_description = {
-			text = tnt_err_ab_empty
-			# A selected threat is a real priced term, but deliberately is not part
-			# of tnt_items_count_value: threat-only must never become sendable and
-			# farm dread/opinion. It may, however, seed Equalize so the effect can
-			# add genuine consideration on the partner's side.
-			OR = {
-				tnt_offer_nonempty_trigger = yes
-				AND = {
-					exists = var:tnt_threat_p
-					var:tnt_threat_p > 0
-					tnt_val_threat_p_value > 0
-				}
-			}
-		}
-
-		#==============================================================================
-		# TWO INFORMATIONAL ROWS — ITEM 5's SECOND HALF. THEY MUST BE UNCONDITIONALLY
-		# TRUE, AND THAT IS NOT A STYLE POINT.
-		#
-		# is_valid IS the tooltip: the GUI binds `enabled = [TntValid(...)]` next to
-		# `tooltip = [TntTip(...)]` (tnt_types.gui), so every row in here is printed —
-		# and every row in here that reads FALSE also GREYS THE BUTTON OUT. A hint
-		# written as an ordinary custom_description with a real condition would
-		# therefore disable the button on precisely the treaties it is meant to
-		# describe. `always = yes` is the only honest way to say something in a
-		# validity block.
-		#
-		# THE HINT IS ALWAYS SHOWN because it describes what the button does, which is
-		# true before the first press. THE LINE is wrapped in a trigger_if instead:
-		# when the limit is false the whole trigger_if is TRUE and prints nothing, so
-		# the row appears only after a press that actually took something, and the
-		# button's enabled state is untouched either way. tnt_ab_lumpy_n is removed
-		# again by tnt_autobalance_effect when a press took nothing, so `exists` alone
-		# would nearly do — the `> 0` is the belt to that braces.
-		#
-		# Both are variable-against-literal tests (Law R7) and neither costs a script
-		# value evaluation on a per-frame binding (Law R9).
-		#
-		# BOTH SHAPES ARE VANILLA, VERBATIM:
-		#   custom_description = { text = X  always = yes }
-		#     GAME\common\character_interactions\10_tgp_interactions.txt:11246-11249
-		#   trigger_if = { limit = { … }  custom_description = { … } }
-		#     GAME\common\character_interactions\00_alliance.txt:3257
-		#     GAME\common\character_interactions\00_artifact_interactions.txt:4071
-		#     GAME\common\character_interactions\00_diarch_interactions.txt:116
-		#==============================================================================
-		custom_description = {
-			text = tnt_ab_lumpy_hint
-			always = yes
-		}
-		trigger_if = {
-			limit = {
-				exists = var:tnt_ab_lumpy_n
-				var:tnt_ab_lumpy_n > 0
-			}
-			custom_description = {
-				text = tnt_ab_lumpy_line
-				always = yes
-			}
-		}
-		}
-	}
-
+	is_valid = { tnt_autobalance_ready_trigger = yes }
 	effect = {
 		if = {
 			limit = {
 				exists = var:tnt_open
 				exists = var:tnt_partner
 			}
-			tnt_autobalance_effect = {
-				MARGIN = 1
-				CEILING = 1
-			}
+			tnt_autobalance_effect = { MARGIN = 1 CEILING = 1 }
 		}
 	}
 }

@@ -69,6 +69,13 @@ def one(block, name, default=None):
     return values[0] if values else default
 
 
+def numeric_definition(body):
+    """CK3 also accepts a numeric literal as a complete script value."""
+    if isinstance(body, str) and re.fullmatch(r"-?\d+(?:\.\d+)?", body):
+        return [("value", "=", body)]
+    return body
+
+
 class Unsupported(RuntimeError):
     pass
 
@@ -96,6 +103,8 @@ class World:
             for file in files:
                 self.hashes[file.relative_to(self.source).as_posix()] = hashlib.sha256(file.read_bytes()).hexdigest()
                 for key, op, value in parse(file.read_text(encoding="utf-8-sig")):
+                    if file.parent.name == "script_values":
+                        value = numeric_definition(value)
                     if op != "=" or not isinstance(value, list):
                         raise Unsupported(f"unexpected top level {key}")
                     if key in self.defs:
@@ -316,6 +325,7 @@ class World:
         if key == "NOR": return not any(self.condition(k, o, v, current) for k, o, v in val)
         if key == "custom_tooltip": return self.trigger([x for x in val if x[0] != "text"], current)
         if key == "exists": return self.exists(val, current)
+        if key == "has_variable": return self.exists("var:" + val, current)
         if key == "always": return val == "yes"
         if key == "has_game_rule": return self.expand(val) in self.game_rules
         if key == "has_trait": return val in self.traits[current]

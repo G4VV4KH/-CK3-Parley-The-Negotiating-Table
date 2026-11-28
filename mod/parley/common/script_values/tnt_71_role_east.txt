@@ -1,0 +1,30 @@
+﻿# Reserves for the complete bargain. The selected Bolster Governance option
+# adds the native influence boost to the interaction's base price.
+tnt_role_family_influence_cost_value = {
+	value = minor_influence_value
+	add = medium_influence_value
+}
+
+tnt_role_clergy_piety_cost_value = {
+	# Match vanilla's lift_excommunication_interaction_cost_value using the
+	# actual grantor on this side, even in a recipient-owned Parley event.
+	value = miniscule_piety_value
+	if = {
+		limit = { is_ai = no }
+		multiply = 3
+	}
+}
+
+# Native Bolster Governance first removes damage. Positive and negative
+# stacks share the same counter, with their sign carried by the modifier.
+tnt_role_family_efficiency_stacks_value = {
+	value = 0
+	if = {
+		limit = { has_variable = ep3_governor_efficiency_stack }
+		add = var:ep3_governor_efficiency_stack
+		if = {
+			limit = { has_character_modifier = ep3_damage_efficiency_modifier }
+			multiply = -1
+		}
+	}
+}

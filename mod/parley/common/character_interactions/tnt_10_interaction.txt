@@ -417,7 +417,7 @@ tnt_open_negotiations = {
 		}
 		scope:actor = {
 			is_ai = no			# REAL: GAME\common\character_interactions\00_alliance.txt:1129, :2103 — player-only; belt and braces with ai_frequency = 0 below
-			is_landed = yes			# REAL: GAME\common\character_interactions\00_character_interactions.txt:26 — an unlanded actor has nothing to trade
+			tnt_role_actor_trigger = yes
 			tnt_partner_valid_trigger = { CHARACTER = scope:recipient }	# tnt_40_triggers.txt (T1): alive, landed, not a mercenary/holy-order/landless government, and not the actor himself. ANY ruler otherwise — vassals and lieges included.
 		}
 	}

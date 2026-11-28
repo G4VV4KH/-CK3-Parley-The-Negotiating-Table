@@ -129,7 +129,8 @@ class InterestAiWorldTests(unittest.TestCase):
         repo = SOURCE.parents[1]
         path = "mod/parley/common/script_values/tnt_56_ai_values.txt"
         baseline = {key: body for key, _, body in parse(subprocess.check_output(
-            ["git", "show", f"HEAD:{path}"], cwd=repo).decode("utf-8-sig"))}
+            # Last release before interests were introduced. HEAD now includes the On branch.
+            ["git", "show", f"d9e00427a0c96f758ba7bf71abfbca0804e8dee4:{path}"], cwd=repo).decode("utf-8-sig"))}
         live = AiWorld("off").defs
         for lane in LANES:
             name = f"tnt_ai_deal_{lane}_value"

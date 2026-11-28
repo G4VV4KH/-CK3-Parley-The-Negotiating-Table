@@ -1,0 +1,646 @@
+types tnt_role_terms {
+	type tnt_role_sheet_row = tnt_sheet_row {
+		blockoverride "tnt_sheet_name" {
+			layoutpolicy_horizontal = expanding
+			min_width = 0
+			max_width = 380
+			block "tnt_role_sheet_label" {}
+		}
+		blockoverride "tnt_sheet_detail" { visible = no }
+		blockoverride "tnt_sheet_remove" {
+			button_cancel_small = {
+				parentanchor = center
+				size = { 20 20 }
+				tooltip = "tnt_sheet_remove_tip"
+				block "tnt_role_remove" {}
+			}
+		}
+	}
+
+	type tnt_role_letter_row = text_multi {
+		layoutpolicy_horizontal = expanding
+		autoresize = yes
+		max_width = 470
+		align = nobaseline|left
+		fontsize_min = 12
+		alwaystransparent = no
+	}
+
+	type tnt_role_section_p = vbox {
+		layoutpolicy_horizontal = expanding
+		ignoreinvisible = yes
+		spacing = 3
+		visible = "[TntOn('tnt_role_show_p')]"
+		button_standard = {
+			name = "tnt_role_header_p"
+			layoutpolicy_horizontal = expanding
+			size = { 0 32 }
+			text = "[Select_CString( TntOn('tnt_role_expanded_p'), Localize('tnt_role_collapse'), Localize('tnt_role_expand') )]"
+			onclick = "[TntExec('tnt_role_expand_p')]"
+		}
+		vbox = {
+			name = "tnt_role_rows_p"
+			layoutpolicy_horizontal = expanding
+			visible = "[TntOn('tnt_role_expanded_p')]"
+			ignoreinvisible = yes
+			spacing = 3
+			tnt_item_row_toggle = {
+				name = "tnt_role_charter_p_row"
+				visible = "[TntOn('tnt_role_show_charter_p')]"
+				layoutpolicy_horizontal = expanding
+				blockoverride "tnt_row_icon" { texture = "gfx/interface/icons/character_interactions/grant_merchant_charter_interaction.dds" }
+				blockoverride "tnt_row_name" { text = "grant_merchant_charter_interaction" }
+				blockoverride "tnt_row_tooltip" { tooltip = "tnt_role_charter_p_tip" }
+				blockoverride "tnt_toggle_sgui" { onclick = "[TntExec('tnt_role_charter_p_toggle')]" }
+				blockoverride "tnt_toggle_var" { checked = "[TntOn('tnt_role_charter_p')]" }
+				blockoverride "tnt_toggle_enabled" { enabled = "[TntValid('tnt_role_charter_p_toggle')]" }
+				blockoverride "tnt_toggle_tooltip" { tooltip = "[Select_CString( TntValid('tnt_role_charter_p_toggle'), Localize('tnt_role_charter_p_tip'), TntTip('tnt_role_charter_p_toggle') )]" }
+				blockoverride "tnt_row_interest" {
+					tnt_interest_badge = {
+						blockoverride "tnt_interest_state" { visible = "[TntPos('tnt_interests_enabled_value')]" }
+						blockoverride "tnt_interest_value" { raw_text = "[TntSV('tnt_role_charter_p_percent_value')|0]%" fontcolor = "[TntInterestColor('tnt_role_charter_p_percent_value')]" }
+						blockoverride "tnt_interest_tooltip" {
+							tooltipwidget = {
+								tnt_interest_tooltip = {
+									blockoverride "tnt_interest_heading" { text = "tnt_interest_receive" }
+									blockoverride "tnt_interest_detail" { text = "grant_merchant_charter_interaction" }
+									blockoverride "tnt_interest_breakdown" { visible = yes datacontext = "[TntBreakdown('tnt_role_charter_p_percent_value')]" }
+									blockoverride "tnt_interest_points_effective" { raw_text = "[Localize('tnt_interest_effective_percent')]: [TntSV('tnt_role_charter_p_percent_value')|2]%" }
+									blockoverride "tnt_interest_points" { visible = "[TntOn('tnt_role_charter_p')]" }
+									blockoverride "tnt_interest_points_base" { raw_text = "[Localize('tnt_interest_base_points')]: [TntSV('tnt_role_charter_p_base_value')|3]" }
+									blockoverride "tnt_interest_points_adjusted" { raw_text = "[Localize('tnt_interest_adjusted_points')]: [TntSV('tnt_role_charter_p_adjusted_value')|3]" }
+								}
+							}
+						}
+					}
+				}
+			}
+			tnt_item_row_toggle = {
+				name = "tnt_role_camp_p_row"
+				visible = "[TntOn('tnt_role_show_camp_p')]"
+				layoutpolicy_horizontal = expanding
+				blockoverride "tnt_row_icon" { texture = "gfx/interface/icons/character_interactions/alliance.dds" }
+				blockoverride "tnt_row_name" { text = "game_concept_mercenary_contract" }
+				blockoverride "tnt_row_tooltip" { tooltip = "tnt_role_camp_p_tip" }
+				blockoverride "tnt_toggle_sgui" { onclick = "[TntExec('tnt_role_camp_p_toggle')]" }
+				blockoverride "tnt_toggle_var" { checked = "[TntOn('tnt_role_camp_p')]" }
+				blockoverride "tnt_toggle_enabled" { enabled = "[TntValid('tnt_role_camp_p_toggle')]" }
+				blockoverride "tnt_toggle_tooltip" { tooltip = "[Select_CString( TntValid('tnt_role_camp_p_toggle'), Localize('tnt_role_camp_p_tip'), TntTip('tnt_role_camp_p_toggle') )]" }
+				blockoverride "tnt_row_interest" {
+					tnt_interest_badge = {
+						blockoverride "tnt_interest_state" { visible = "[TntPos('tnt_interests_enabled_value')]" }
+						blockoverride "tnt_interest_value" { raw_text = "[TntSV('tnt_role_camp_p_percent_value')|0]%" fontcolor = "[TntInterestColor('tnt_role_camp_p_percent_value')]" }
+						blockoverride "tnt_interest_tooltip" {
+							tooltipwidget = {
+								tnt_interest_tooltip = {
+									blockoverride "tnt_interest_heading" { text = "tnt_interest_receive" }
+									blockoverride "tnt_interest_detail" { text = "game_concept_mercenary_contract" }
+									blockoverride "tnt_interest_breakdown" { visible = yes datacontext = "[TntBreakdown('tnt_role_camp_p_percent_value')]" }
+									blockoverride "tnt_interest_points_effective" { raw_text = "[Localize('tnt_interest_effective_percent')]: [TntSV('tnt_role_camp_p_percent_value')|2]%" }
+									blockoverride "tnt_interest_points" { visible = "[TntOn('tnt_role_camp_p')]" }
+									blockoverride "tnt_interest_points_base" { raw_text = "[Localize('tnt_interest_base_points')]: [TntSV('tnt_role_camp_p_base_value')|3]" }
+									blockoverride "tnt_interest_points_adjusted" { raw_text = "[Localize('tnt_interest_adjusted_points')]: [TntSV('tnt_role_camp_p_adjusted_value')|3]" }
+								}
+							}
+						}
+					}
+				}
+			}
+			tnt_item_row_toggle = {
+				name = "tnt_role_city_p_row"
+				visible = "[TntOn('tnt_role_show_city_p')]"
+				layoutpolicy_horizontal = expanding
+				blockoverride "tnt_row_icon" { texture = "gfx/interface/icons/character_interactions/icon_free_city_grant.dds" }
+				blockoverride "tnt_row_name" { text = "grant_free_city_status_interaction" }
+				blockoverride "tnt_row_tooltip" { tooltip = "tnt_role_city_desc" }
+				blockoverride "tnt_toggle_sgui" { onclick = "[TntExec('tnt_role_city_p_toggle')]" }
+				blockoverride "tnt_toggle_var" { checked = "[TntOn('tnt_role_city_p')]" }
+				blockoverride "tnt_toggle_enabled" { enabled = "[TntValid('tnt_role_city_p_toggle')]" }
+				blockoverride "tnt_toggle_tooltip" { tooltip = "[Select_CString( TntValid('tnt_role_city_p_toggle'), Localize('tnt_role_city_desc'), TntTip('tnt_role_city_p_toggle') )]" }
+				blockoverride "tnt_row_interest" {
+					tnt_interest_badge = {
+						blockoverride "tnt_interest_state" { visible = "[TntPos('tnt_interests_enabled_value')]" }
+						blockoverride "tnt_interest_value" { raw_text = "[TntSV('tnt_role_city_p_percent_value')|0]%" fontcolor = "[TntInterestColor('tnt_role_city_p_percent_value')]" }
+						blockoverride "tnt_interest_tooltip" {
+							tooltipwidget = {
+								tnt_interest_tooltip = {
+									blockoverride "tnt_interest_heading" { text = "tnt_interest_receive" }
+									blockoverride "tnt_interest_detail" { text = "grant_free_city_status_interaction" }
+									blockoverride "tnt_interest_breakdown" { visible = yes datacontext = "[TntBreakdown('tnt_role_city_p_percent_value')]" }
+									blockoverride "tnt_interest_points_effective" { raw_text = "[Localize('tnt_interest_effective_percent')]: [TntSV('tnt_role_city_p_percent_value')|2]%" }
+									blockoverride "tnt_interest_points" { visible = "[TntOn('tnt_role_city_p')]" }
+									blockoverride "tnt_interest_points_base" { raw_text = "[Localize('tnt_interest_base_points')]: [TntSV('tnt_role_city_p_base_value')|3]" }
+									blockoverride "tnt_interest_points_adjusted" { raw_text = "[Localize('tnt_interest_adjusted_points')]: [TntSV('tnt_role_city_p_adjusted_value')|3]" }
+								}
+							}
+						}
+					}
+				}
+			}
+			tnt_item_row_toggle = {
+				name = "tnt_role_family_p_row"
+				visible = "[TntOn('tnt_role_show_family_p')]"
+				layoutpolicy_horizontal = expanding
+				blockoverride "tnt_row_icon" { texture = "gfx/interface/icons/character_interactions/icon_boost_efficiency.dds" }
+				blockoverride "tnt_row_name" { text = "boost_efficiency_interaction" }
+				blockoverride "tnt_row_tooltip" { tooltip = "tnt_role_family_p_tip" }
+				blockoverride "tnt_toggle_sgui" { onclick = "[TntExec('tnt_role_family_p_toggle')]" }
+				blockoverride "tnt_toggle_var" { checked = "[TntOn('tnt_role_family_p')]" }
+				blockoverride "tnt_toggle_enabled" { enabled = "[TntValid('tnt_role_family_p_toggle')]" }
+				blockoverride "tnt_toggle_tooltip" { tooltip = "[Select_CString( TntValid('tnt_role_family_p_toggle'), Localize('tnt_role_family_p_tip'), TntTip('tnt_role_family_p_toggle') )]" }
+				blockoverride "tnt_row_interest" {
+					tnt_interest_badge = {
+						blockoverride "tnt_interest_state" { visible = "[TntPos('tnt_interests_enabled_value')]" }
+						blockoverride "tnt_interest_value" { raw_text = "[TntSV('tnt_role_family_p_percent_value')|0]%" fontcolor = "[TntInterestColor('tnt_role_family_p_percent_value')]" }
+						blockoverride "tnt_interest_tooltip" {
+							tooltipwidget = {
+								tnt_interest_tooltip = {
+									blockoverride "tnt_interest_heading" { text = "tnt_interest_receive" }
+									blockoverride "tnt_interest_detail" { text = "boost_efficiency_interaction" }
+									blockoverride "tnt_interest_breakdown" { visible = yes datacontext = "[TntBreakdown('tnt_role_family_p_percent_value')]" }
+									blockoverride "tnt_interest_points_effective" { raw_text = "[Localize('tnt_interest_effective_percent')]: [TntSV('tnt_role_family_p_percent_value')|2]%" }
+									blockoverride "tnt_interest_points" { visible = "[TntOn('tnt_role_family_p')]" }
+									blockoverride "tnt_interest_points_base" { raw_text = "[Localize('tnt_interest_base_points')]: [TntSV('tnt_role_family_p_base_value')|3]" }
+									blockoverride "tnt_interest_points_adjusted" { raw_text = "[Localize('tnt_interest_adjusted_points')]: [TntSV('tnt_role_family_p_adjusted_value')|3]" }
+								}
+							}
+						}
+					}
+				}
+			}
+			tnt_item_row_toggle = {
+				name = "tnt_role_clergy_p_row"
+				visible = "[TntOn('tnt_role_show_clergy_p')]"
+				layoutpolicy_horizontal = expanding
+				blockoverride "tnt_row_icon" { texture = "gfx/interface/icons/character_interactions/excommunication.dds" }
+				blockoverride "tnt_row_name" { text = "lift_excommunication_interaction" }
+				blockoverride "tnt_row_tooltip" { tooltip = "tnt_role_clergy_p_tip" }
+				blockoverride "tnt_toggle_sgui" { onclick = "[TntExec('tnt_role_clergy_p_toggle')]" }
+				blockoverride "tnt_toggle_var" { checked = "[TntOn('tnt_role_clergy_p')]" }
+				blockoverride "tnt_toggle_enabled" { enabled = "[TntValid('tnt_role_clergy_p_toggle')]" }
+				blockoverride "tnt_toggle_tooltip" { tooltip = "[Select_CString( TntValid('tnt_role_clergy_p_toggle'), Localize('tnt_role_clergy_p_tip'), TntTip('tnt_role_clergy_p_toggle') )]" }
+				blockoverride "tnt_row_interest" {
+					tnt_interest_badge = {
+						blockoverride "tnt_interest_state" { visible = "[TntPos('tnt_interests_enabled_value')]" }
+						blockoverride "tnt_interest_value" { raw_text = "[TntSV('tnt_role_clergy_p_percent_value')|0]%" fontcolor = "[TntInterestColor('tnt_role_clergy_p_percent_value')]" }
+						blockoverride "tnt_interest_tooltip" {
+							tooltipwidget = {
+								tnt_interest_tooltip = {
+									blockoverride "tnt_interest_heading" { text = "tnt_interest_receive" }
+									blockoverride "tnt_interest_detail" { text = "lift_excommunication_interaction" }
+									blockoverride "tnt_interest_breakdown" { visible = yes datacontext = "[TntBreakdown('tnt_role_clergy_p_percent_value')]" }
+									blockoverride "tnt_interest_points_effective" { raw_text = "[Localize('tnt_interest_effective_percent')]: [TntSV('tnt_role_clergy_p_percent_value')|2]%" }
+									blockoverride "tnt_interest_points" { visible = "[TntOn('tnt_role_clergy_p')]" }
+									blockoverride "tnt_interest_points_base" { raw_text = "[Localize('tnt_interest_base_points')]: [TntSV('tnt_role_clergy_p_base_value')|3]" }
+									blockoverride "tnt_interest_points_adjusted" { raw_text = "[Localize('tnt_interest_adjusted_points')]: [TntSV('tnt_role_clergy_p_adjusted_value')|3]" }
+								}
+							}
+						}
+					}
+				}
+			}
+			tnt_item_row_toggle = {
+				name = "tnt_role_merit_p_row"
+				visible = "[TntOn('tnt_role_show_merit_p')]"
+				layoutpolicy_horizontal = expanding
+				blockoverride "tnt_row_icon" { texture = "gfx/interface/icons/character_interactions/icon_boost_efficiency.dds" }
+				blockoverride "tnt_row_name" { text = "set_favored_minister_interaction" }
+				blockoverride "tnt_row_tooltip" { tooltip = "tnt_role_merit_desc" }
+				blockoverride "tnt_toggle_sgui" { onclick = "[TntExec('tnt_role_merit_p_toggle')]" }
+				blockoverride "tnt_toggle_var" { checked = "[TntOn('tnt_role_merit_p')]" }
+				blockoverride "tnt_toggle_enabled" { enabled = "[TntValid('tnt_role_merit_p_toggle')]" }
+				blockoverride "tnt_toggle_tooltip" { tooltip = "[Select_CString( TntValid('tnt_role_merit_p_toggle'), Localize('tnt_role_merit_desc'), TntTip('tnt_role_merit_p_toggle') )]" }
+				blockoverride "tnt_row_interest" {
+					tnt_interest_badge = {
+						blockoverride "tnt_interest_state" { visible = "[TntPos('tnt_interests_enabled_value')]" }
+						blockoverride "tnt_interest_value" { raw_text = "[TntSV('tnt_role_merit_p_percent_value')|0]%" fontcolor = "[TntInterestColor('tnt_role_merit_p_percent_value')]" }
+						blockoverride "tnt_interest_tooltip" {
+							tooltipwidget = {
+								tnt_interest_tooltip = {
+									blockoverride "tnt_interest_heading" { text = "tnt_interest_receive" }
+									blockoverride "tnt_interest_detail" { text = "set_favored_minister_interaction" }
+									blockoverride "tnt_interest_breakdown" { visible = yes datacontext = "[TntBreakdown('tnt_role_merit_p_percent_value')]" }
+									blockoverride "tnt_interest_points_effective" { raw_text = "[Localize('tnt_interest_effective_percent')]: [TntSV('tnt_role_merit_p_percent_value')|2]%" }
+									blockoverride "tnt_interest_points" { visible = "[TntOn('tnt_role_merit_p')]" }
+									blockoverride "tnt_interest_points_base" { raw_text = "[Localize('tnt_interest_base_points')]: [TntSV('tnt_role_merit_p_base_value')|3]" }
+									blockoverride "tnt_interest_points_adjusted" { raw_text = "[Localize('tnt_interest_adjusted_points')]: [TntSV('tnt_role_merit_p_adjusted_value')|3]" }
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	type tnt_role_sheet_p = vbox {
+		layoutpolicy_horizontal = expanding
+		ignoreinvisible = yes
+		visible = "[Or( TntOn('tnt_role_charter_p'), Or( TntOn('tnt_role_camp_p'), Or( TntOn('tnt_role_city_p'), Or( TntOn('tnt_role_family_p'), Or( TntOn('tnt_role_clergy_p'), TntOn('tnt_role_merit_p') ) ) ) ) )]"
+		tnt_role_sheet_row = {
+			name = "tnt_role_charter_p_sheet"
+			blockoverride "tnt_sheet_visible" { visible = "[TntOn('tnt_role_charter_p')]" }
+			blockoverride "tnt_sheet_icon" { texture = "gfx/interface/icons/character_interactions/grant_merchant_charter_interaction.dds" }
+			blockoverride "tnt_role_sheet_label" { text = "grant_merchant_charter_interaction" }
+			blockoverride "tnt_sheet_points" { text = "[TntSV('tnt_role_charter_p_adjusted_value')|0]" }
+			blockoverride "tnt_sheet_tooltip" { tooltip = "tnt_role_charter_p_tip" }
+			blockoverride "tnt_role_remove" { onclick = "[TntExec('tnt_role_charter_p_toggle')]" }
+		}
+		tnt_role_sheet_row = {
+			name = "tnt_role_camp_p_sheet"
+			blockoverride "tnt_sheet_visible" { visible = "[TntOn('tnt_role_camp_p')]" }
+			blockoverride "tnt_sheet_icon" { texture = "gfx/interface/icons/character_interactions/alliance.dds" }
+			blockoverride "tnt_role_sheet_label" { text = "game_concept_mercenary_contract" }
+			blockoverride "tnt_sheet_points" { text = "[TntSV('tnt_role_camp_p_adjusted_value')|0]" }
+			blockoverride "tnt_sheet_tooltip" { tooltip = "tnt_role_camp_p_tip" }
+			blockoverride "tnt_role_remove" { onclick = "[TntExec('tnt_role_camp_p_toggle')]" }
+		}
+		tnt_role_sheet_row = {
+			name = "tnt_role_city_p_sheet"
+			blockoverride "tnt_sheet_visible" { visible = "[TntOn('tnt_role_city_p')]" }
+			blockoverride "tnt_sheet_icon" { texture = "gfx/interface/icons/character_interactions/icon_free_city_grant.dds" }
+			blockoverride "tnt_role_sheet_label" { text = "grant_free_city_status_interaction" }
+			blockoverride "tnt_sheet_points" { text = "[TntSV('tnt_role_city_p_adjusted_value')|0]" }
+			blockoverride "tnt_sheet_tooltip" { tooltip = "tnt_role_city_desc" }
+			blockoverride "tnt_role_remove" { onclick = "[TntExec('tnt_role_city_p_toggle')]" }
+		}
+		tnt_role_sheet_row = {
+			name = "tnt_role_family_p_sheet"
+			blockoverride "tnt_sheet_visible" { visible = "[TntOn('tnt_role_family_p')]" }
+			blockoverride "tnt_sheet_icon" { texture = "gfx/interface/icons/character_interactions/icon_boost_efficiency.dds" }
+			blockoverride "tnt_role_sheet_label" { text = "boost_efficiency_interaction" }
+			blockoverride "tnt_sheet_points" { text = "[TntSV('tnt_role_family_p_adjusted_value')|0]" }
+			blockoverride "tnt_sheet_tooltip" { tooltip = "tnt_role_family_p_tip" }
+			blockoverride "tnt_role_remove" { onclick = "[TntExec('tnt_role_family_p_toggle')]" }
+		}
+		tnt_role_sheet_row = {
+			name = "tnt_role_clergy_p_sheet"
+			blockoverride "tnt_sheet_visible" { visible = "[TntOn('tnt_role_clergy_p')]" }
+			blockoverride "tnt_sheet_icon" { texture = "gfx/interface/icons/character_interactions/excommunication.dds" }
+			blockoverride "tnt_role_sheet_label" { text = "lift_excommunication_interaction" }
+			blockoverride "tnt_sheet_points" { text = "[TntSV('tnt_role_clergy_p_adjusted_value')|0]" }
+			blockoverride "tnt_sheet_tooltip" { tooltip = "tnt_role_clergy_p_tip" }
+			blockoverride "tnt_role_remove" { onclick = "[TntExec('tnt_role_clergy_p_toggle')]" }
+		}
+		tnt_role_sheet_row = {
+			name = "tnt_role_merit_p_sheet"
+			blockoverride "tnt_sheet_visible" { visible = "[TntOn('tnt_role_merit_p')]" }
+			blockoverride "tnt_sheet_icon" { texture = "gfx/interface/icons/character_interactions/icon_boost_efficiency.dds" }
+			blockoverride "tnt_role_sheet_label" { text = "set_favored_minister_interaction" }
+			blockoverride "tnt_sheet_points" { text = "[TntSV('tnt_role_merit_p_adjusted_value')|0]" }
+			blockoverride "tnt_sheet_tooltip" { tooltip = "tnt_role_merit_desc" }
+			blockoverride "tnt_role_remove" { onclick = "[TntExec('tnt_role_merit_p_toggle')]" }
+		}
+	}
+
+	type tnt_role_letter_p = vbox {
+		layoutpolicy_horizontal = expanding
+		ignoreinvisible = yes
+		visible = "[Or( TntOn('tnt_role_charter_p'), Or( TntOn('tnt_role_camp_p'), Or( TntOn('tnt_role_city_p'), Or( TntOn('tnt_role_family_p'), Or( TntOn('tnt_role_clergy_p'), TntOn('tnt_role_merit_p') ) ) ) ) )]"
+		tnt_role_letter_row = {
+			name = "tnt_role_charter_p_letter"
+			visible = "[TntOn('tnt_role_charter_p')]"
+			raw_text = "[Localize('tnt_sheet_you_give')] — [Localize('grant_merchant_charter_interaction')]"
+			tooltip = "tnt_role_charter_p_tip"
+		}
+		tnt_role_letter_row = {
+			name = "tnt_role_camp_p_letter"
+			visible = "[TntOn('tnt_role_camp_p')]"
+			raw_text = "[Localize('tnt_sheet_you_give')] — [Localize('game_concept_mercenary_contract')]"
+			tooltip = "tnt_role_camp_p_tip"
+		}
+		tnt_role_letter_row = {
+			name = "tnt_role_city_p_letter"
+			visible = "[TntOn('tnt_role_city_p')]"
+			raw_text = "[Localize('tnt_sheet_you_give')] — [Localize('grant_free_city_status_interaction')]"
+			tooltip = "tnt_role_city_desc"
+		}
+		tnt_role_letter_row = {
+			name = "tnt_role_family_p_letter"
+			visible = "[TntOn('tnt_role_family_p')]"
+			raw_text = "[Localize('tnt_sheet_you_give')] — [Localize('boost_efficiency_interaction')]"
+			tooltip = "tnt_role_family_p_tip"
+		}
+		tnt_role_letter_row = {
+			name = "tnt_role_clergy_p_letter"
+			visible = "[TntOn('tnt_role_clergy_p')]"
+			raw_text = "[Localize('tnt_sheet_you_give')] — [Localize('lift_excommunication_interaction')]"
+			tooltip = "tnt_role_clergy_p_tip"
+		}
+		tnt_role_letter_row = {
+			name = "tnt_role_merit_p_letter"
+			visible = "[TntOn('tnt_role_merit_p')]"
+			raw_text = "[Localize('tnt_sheet_you_give')] — [Localize('set_favored_minister_interaction')]"
+			tooltip = "tnt_role_merit_desc"
+		}
+	}
+
+	type tnt_role_section_r = vbox {
+		layoutpolicy_horizontal = expanding
+		ignoreinvisible = yes
+		spacing = 3
+		visible = "[TntOn('tnt_role_show_r')]"
+		button_standard = {
+			name = "tnt_role_header_r"
+			layoutpolicy_horizontal = expanding
+			size = { 0 32 }
+			text = "[Select_CString( TntOn('tnt_role_expanded_r'), Localize('tnt_role_collapse'), Localize('tnt_role_expand') )]"
+			onclick = "[TntExec('tnt_role_expand_r')]"
+		}
+		vbox = {
+			name = "tnt_role_rows_r"
+			layoutpolicy_horizontal = expanding
+			visible = "[TntOn('tnt_role_expanded_r')]"
+			ignoreinvisible = yes
+			spacing = 3
+			tnt_item_row_toggle = {
+				name = "tnt_role_charter_r_row"
+				visible = "[TntOn('tnt_role_show_charter_r')]"
+				layoutpolicy_horizontal = expanding
+				blockoverride "tnt_row_icon" { texture = "gfx/interface/icons/character_interactions/grant_merchant_charter_interaction.dds" }
+				blockoverride "tnt_row_name" { text = "grant_merchant_charter_interaction" }
+				blockoverride "tnt_row_tooltip" { tooltip = "tnt_role_charter_r_tip" }
+				blockoverride "tnt_toggle_sgui" { onclick = "[TntExec('tnt_role_charter_r_toggle')]" }
+				blockoverride "tnt_toggle_var" { checked = "[TntOn('tnt_role_charter_r')]" }
+				blockoverride "tnt_toggle_enabled" { enabled = "[TntValid('tnt_role_charter_r_toggle')]" }
+				blockoverride "tnt_toggle_tooltip" { tooltip = "[Select_CString( TntValid('tnt_role_charter_r_toggle'), Localize('tnt_role_charter_r_tip'), TntTip('tnt_role_charter_r_toggle') )]" }
+				blockoverride "tnt_row_interest" {
+					tnt_interest_badge = {
+						blockoverride "tnt_interest_state" { visible = "[TntPos('tnt_interests_enabled_value')]" }
+						blockoverride "tnt_interest_value" { raw_text = "[TntSV('tnt_role_charter_r_percent_value')|0]%" fontcolor = "[TntInterestColor('tnt_role_charter_r_percent_value')]" }
+						blockoverride "tnt_interest_tooltip" {
+							tooltipwidget = {
+								tnt_interest_tooltip = {
+									blockoverride "tnt_interest_heading" { text = "tnt_interest_surrender" }
+									blockoverride "tnt_interest_detail" { text = "grant_merchant_charter_interaction" }
+									blockoverride "tnt_interest_breakdown" { visible = yes datacontext = "[TntBreakdown('tnt_role_charter_r_percent_value')]" }
+									blockoverride "tnt_interest_points_effective" { raw_text = "[Localize('tnt_interest_effective_percent')]: [TntSV('tnt_role_charter_r_percent_value')|2]%" }
+									blockoverride "tnt_interest_points" { visible = "[TntOn('tnt_role_charter_r')]" }
+									blockoverride "tnt_interest_points_base" { raw_text = "[Localize('tnt_interest_base_points')]: [TntSV('tnt_role_charter_r_base_value')|3]" }
+									blockoverride "tnt_interest_points_adjusted" { raw_text = "[Localize('tnt_interest_adjusted_points')]: [TntSV('tnt_role_charter_r_adjusted_value')|3]" }
+								}
+							}
+						}
+					}
+				}
+			}
+			tnt_item_row_toggle = {
+				name = "tnt_role_camp_r_row"
+				visible = "[TntOn('tnt_role_show_camp_r')]"
+				layoutpolicy_horizontal = expanding
+				blockoverride "tnt_row_icon" { texture = "gfx/interface/icons/character_interactions/alliance.dds" }
+				blockoverride "tnt_row_name" { text = "game_concept_mercenary_contract" }
+				blockoverride "tnt_row_tooltip" { tooltip = "tnt_role_camp_r_tip" }
+				blockoverride "tnt_toggle_sgui" { onclick = "[TntExec('tnt_role_camp_r_toggle')]" }
+				blockoverride "tnt_toggle_var" { checked = "[TntOn('tnt_role_camp_r')]" }
+				blockoverride "tnt_toggle_enabled" { enabled = "[TntValid('tnt_role_camp_r_toggle')]" }
+				blockoverride "tnt_toggle_tooltip" { tooltip = "[Select_CString( TntValid('tnt_role_camp_r_toggle'), Localize('tnt_role_camp_r_tip'), TntTip('tnt_role_camp_r_toggle') )]" }
+				blockoverride "tnt_row_interest" {
+					tnt_interest_badge = {
+						blockoverride "tnt_interest_state" { visible = "[TntPos('tnt_interests_enabled_value')]" }
+						blockoverride "tnt_interest_value" { raw_text = "[TntSV('tnt_role_camp_r_percent_value')|0]%" fontcolor = "[TntInterestColor('tnt_role_camp_r_percent_value')]" }
+						blockoverride "tnt_interest_tooltip" {
+							tooltipwidget = {
+								tnt_interest_tooltip = {
+									blockoverride "tnt_interest_heading" { text = "tnt_interest_surrender" }
+									blockoverride "tnt_interest_detail" { text = "game_concept_mercenary_contract" }
+									blockoverride "tnt_interest_breakdown" { visible = yes datacontext = "[TntBreakdown('tnt_role_camp_r_percent_value')]" }
+									blockoverride "tnt_interest_points_effective" { raw_text = "[Localize('tnt_interest_effective_percent')]: [TntSV('tnt_role_camp_r_percent_value')|2]%" }
+									blockoverride "tnt_interest_points" { visible = "[TntOn('tnt_role_camp_r')]" }
+									blockoverride "tnt_interest_points_base" { raw_text = "[Localize('tnt_interest_base_points')]: [TntSV('tnt_role_camp_r_base_value')|3]" }
+									blockoverride "tnt_interest_points_adjusted" { raw_text = "[Localize('tnt_interest_adjusted_points')]: [TntSV('tnt_role_camp_r_adjusted_value')|3]" }
+								}
+							}
+						}
+					}
+				}
+			}
+			tnt_item_row_toggle = {
+				name = "tnt_role_city_r_row"
+				visible = "[TntOn('tnt_role_show_city_r')]"
+				layoutpolicy_horizontal = expanding
+				blockoverride "tnt_row_icon" { texture = "gfx/interface/icons/character_interactions/icon_free_city_grant.dds" }
+				blockoverride "tnt_row_name" { text = "grant_free_city_status_interaction" }
+				blockoverride "tnt_row_tooltip" { tooltip = "tnt_role_city_desc" }
+				blockoverride "tnt_toggle_sgui" { onclick = "[TntExec('tnt_role_city_r_toggle')]" }
+				blockoverride "tnt_toggle_var" { checked = "[TntOn('tnt_role_city_r')]" }
+				blockoverride "tnt_toggle_enabled" { enabled = "[TntValid('tnt_role_city_r_toggle')]" }
+				blockoverride "tnt_toggle_tooltip" { tooltip = "[Select_CString( TntValid('tnt_role_city_r_toggle'), Localize('tnt_role_city_desc'), TntTip('tnt_role_city_r_toggle') )]" }
+				blockoverride "tnt_row_interest" {
+					tnt_interest_badge = {
+						blockoverride "tnt_interest_state" { visible = "[TntPos('tnt_interests_enabled_value')]" }
+						blockoverride "tnt_interest_value" { raw_text = "[TntSV('tnt_role_city_r_percent_value')|0]%" fontcolor = "[TntInterestColor('tnt_role_city_r_percent_value')]" }
+						blockoverride "tnt_interest_tooltip" {
+							tooltipwidget = {
+								tnt_interest_tooltip = {
+									blockoverride "tnt_interest_heading" { text = "tnt_interest_surrender" }
+									blockoverride "tnt_interest_detail" { text = "grant_free_city_status_interaction" }
+									blockoverride "tnt_interest_breakdown" { visible = yes datacontext = "[TntBreakdown('tnt_role_city_r_percent_value')]" }
+									blockoverride "tnt_interest_points_effective" { raw_text = "[Localize('tnt_interest_effective_percent')]: [TntSV('tnt_role_city_r_percent_value')|2]%" }
+									blockoverride "tnt_interest_points" { visible = "[TntOn('tnt_role_city_r')]" }
+									blockoverride "tnt_interest_points_base" { raw_text = "[Localize('tnt_interest_base_points')]: [TntSV('tnt_role_city_r_base_value')|3]" }
+									blockoverride "tnt_interest_points_adjusted" { raw_text = "[Localize('tnt_interest_adjusted_points')]: [TntSV('tnt_role_city_r_adjusted_value')|3]" }
+								}
+							}
+						}
+					}
+				}
+			}
+			tnt_item_row_toggle = {
+				name = "tnt_role_family_r_row"
+				visible = "[TntOn('tnt_role_show_family_r')]"
+				layoutpolicy_horizontal = expanding
+				blockoverride "tnt_row_icon" { texture = "gfx/interface/icons/character_interactions/icon_boost_efficiency.dds" }
+				blockoverride "tnt_row_name" { text = "boost_efficiency_interaction" }
+				blockoverride "tnt_row_tooltip" { tooltip = "tnt_role_family_r_tip" }
+				blockoverride "tnt_toggle_sgui" { onclick = "[TntExec('tnt_role_family_r_toggle')]" }
+				blockoverride "tnt_toggle_var" { checked = "[TntOn('tnt_role_family_r')]" }
+				blockoverride "tnt_toggle_enabled" { enabled = "[TntValid('tnt_role_family_r_toggle')]" }
+				blockoverride "tnt_toggle_tooltip" { tooltip = "[Select_CString( TntValid('tnt_role_family_r_toggle'), Localize('tnt_role_family_r_tip'), TntTip('tnt_role_family_r_toggle') )]" }
+				blockoverride "tnt_row_interest" {
+					tnt_interest_badge = {
+						blockoverride "tnt_interest_state" { visible = "[TntPos('tnt_interests_enabled_value')]" }
+						blockoverride "tnt_interest_value" { raw_text = "[TntSV('tnt_role_family_r_percent_value')|0]%" fontcolor = "[TntInterestColor('tnt_role_family_r_percent_value')]" }
+						blockoverride "tnt_interest_tooltip" {
+							tooltipwidget = {
+								tnt_interest_tooltip = {
+									blockoverride "tnt_interest_heading" { text = "tnt_interest_surrender" }
+									blockoverride "tnt_interest_detail" { text = "boost_efficiency_interaction" }
+									blockoverride "tnt_interest_breakdown" { visible = yes datacontext = "[TntBreakdown('tnt_role_family_r_percent_value')]" }
+									blockoverride "tnt_interest_points_effective" { raw_text = "[Localize('tnt_interest_effective_percent')]: [TntSV('tnt_role_family_r_percent_value')|2]%" }
+									blockoverride "tnt_interest_points" { visible = "[TntOn('tnt_role_family_r')]" }
+									blockoverride "tnt_interest_points_base" { raw_text = "[Localize('tnt_interest_base_points')]: [TntSV('tnt_role_family_r_base_value')|3]" }
+									blockoverride "tnt_interest_points_adjusted" { raw_text = "[Localize('tnt_interest_adjusted_points')]: [TntSV('tnt_role_family_r_adjusted_value')|3]" }
+								}
+							}
+						}
+					}
+				}
+			}
+			tnt_item_row_toggle = {
+				name = "tnt_role_clergy_r_row"
+				visible = "[TntOn('tnt_role_show_clergy_r')]"
+				layoutpolicy_horizontal = expanding
+				blockoverride "tnt_row_icon" { texture = "gfx/interface/icons/character_interactions/excommunication.dds" }
+				blockoverride "tnt_row_name" { text = "lift_excommunication_interaction" }
+				blockoverride "tnt_row_tooltip" { tooltip = "tnt_role_clergy_r_tip" }
+				blockoverride "tnt_toggle_sgui" { onclick = "[TntExec('tnt_role_clergy_r_toggle')]" }
+				blockoverride "tnt_toggle_var" { checked = "[TntOn('tnt_role_clergy_r')]" }
+				blockoverride "tnt_toggle_enabled" { enabled = "[TntValid('tnt_role_clergy_r_toggle')]" }
+				blockoverride "tnt_toggle_tooltip" { tooltip = "[Select_CString( TntValid('tnt_role_clergy_r_toggle'), Localize('tnt_role_clergy_r_tip'), TntTip('tnt_role_clergy_r_toggle') )]" }
+				blockoverride "tnt_row_interest" {
+					tnt_interest_badge = {
+						blockoverride "tnt_interest_state" { visible = "[TntPos('tnt_interests_enabled_value')]" }
+						blockoverride "tnt_interest_value" { raw_text = "[TntSV('tnt_role_clergy_r_percent_value')|0]%" fontcolor = "[TntInterestColor('tnt_role_clergy_r_percent_value')]" }
+						blockoverride "tnt_interest_tooltip" {
+							tooltipwidget = {
+								tnt_interest_tooltip = {
+									blockoverride "tnt_interest_heading" { text = "tnt_interest_surrender" }
+									blockoverride "tnt_interest_detail" { text = "lift_excommunication_interaction" }
+									blockoverride "tnt_interest_breakdown" { visible = yes datacontext = "[TntBreakdown('tnt_role_clergy_r_percent_value')]" }
+									blockoverride "tnt_interest_points_effective" { raw_text = "[Localize('tnt_interest_effective_percent')]: [TntSV('tnt_role_clergy_r_percent_value')|2]%" }
+									blockoverride "tnt_interest_points" { visible = "[TntOn('tnt_role_clergy_r')]" }
+									blockoverride "tnt_interest_points_base" { raw_text = "[Localize('tnt_interest_base_points')]: [TntSV('tnt_role_clergy_r_base_value')|3]" }
+									blockoverride "tnt_interest_points_adjusted" { raw_text = "[Localize('tnt_interest_adjusted_points')]: [TntSV('tnt_role_clergy_r_adjusted_value')|3]" }
+								}
+							}
+						}
+					}
+				}
+			}
+			tnt_item_row_toggle = {
+				name = "tnt_role_merit_r_row"
+				visible = "[TntOn('tnt_role_show_merit_r')]"
+				layoutpolicy_horizontal = expanding
+				blockoverride "tnt_row_icon" { texture = "gfx/interface/icons/character_interactions/icon_boost_efficiency.dds" }
+				blockoverride "tnt_row_name" { text = "set_favored_minister_interaction" }
+				blockoverride "tnt_row_tooltip" { tooltip = "tnt_role_merit_desc" }
+				blockoverride "tnt_toggle_sgui" { onclick = "[TntExec('tnt_role_merit_r_toggle')]" }
+				blockoverride "tnt_toggle_var" { checked = "[TntOn('tnt_role_merit_r')]" }
+				blockoverride "tnt_toggle_enabled" { enabled = "[TntValid('tnt_role_merit_r_toggle')]" }
+				blockoverride "tnt_toggle_tooltip" { tooltip = "[Select_CString( TntValid('tnt_role_merit_r_toggle'), Localize('tnt_role_merit_desc'), TntTip('tnt_role_merit_r_toggle') )]" }
+				blockoverride "tnt_row_interest" {
+					tnt_interest_badge = {
+						blockoverride "tnt_interest_state" { visible = "[TntPos('tnt_interests_enabled_value')]" }
+						blockoverride "tnt_interest_value" { raw_text = "[TntSV('tnt_role_merit_r_percent_value')|0]%" fontcolor = "[TntInterestColor('tnt_role_merit_r_percent_value')]" }
+						blockoverride "tnt_interest_tooltip" {
+							tooltipwidget = {
+								tnt_interest_tooltip = {
+									blockoverride "tnt_interest_heading" { text = "tnt_interest_surrender" }
+									blockoverride "tnt_interest_detail" { text = "set_favored_minister_interaction" }
+									blockoverride "tnt_interest_breakdown" { visible = yes datacontext = "[TntBreakdown('tnt_role_merit_r_percent_value')]" }
+									blockoverride "tnt_interest_points_effective" { raw_text = "[Localize('tnt_interest_effective_percent')]: [TntSV('tnt_role_merit_r_percent_value')|2]%" }
+									blockoverride "tnt_interest_points" { visible = "[TntOn('tnt_role_merit_r')]" }
+									blockoverride "tnt_interest_points_base" { raw_text = "[Localize('tnt_interest_base_points')]: [TntSV('tnt_role_merit_r_base_value')|3]" }
+									blockoverride "tnt_interest_points_adjusted" { raw_text = "[Localize('tnt_interest_adjusted_points')]: [TntSV('tnt_role_merit_r_adjusted_value')|3]" }
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	type tnt_role_sheet_r = vbox {
+		layoutpolicy_horizontal = expanding
+		ignoreinvisible = yes
+		visible = "[Or( TntOn('tnt_role_charter_r'), Or( TntOn('tnt_role_camp_r'), Or( TntOn('tnt_role_city_r'), Or( TntOn('tnt_role_family_r'), Or( TntOn('tnt_role_clergy_r'), TntOn('tnt_role_merit_r') ) ) ) ) )]"
+		tnt_role_sheet_row = {
+			name = "tnt_role_charter_r_sheet"
+			blockoverride "tnt_sheet_visible" { visible = "[TntOn('tnt_role_charter_r')]" }
+			blockoverride "tnt_sheet_icon" { texture = "gfx/interface/icons/character_interactions/grant_merchant_charter_interaction.dds" }
+			blockoverride "tnt_role_sheet_label" { text = "grant_merchant_charter_interaction" }
+			blockoverride "tnt_sheet_points" { text = "[TntSV('tnt_role_charter_r_adjusted_value')|0]" }
+			blockoverride "tnt_sheet_tooltip" { tooltip = "tnt_role_charter_r_tip" }
+			blockoverride "tnt_role_remove" { onclick = "[TntExec('tnt_role_charter_r_toggle')]" }
+		}
+		tnt_role_sheet_row = {
+			name = "tnt_role_camp_r_sheet"
+			blockoverride "tnt_sheet_visible" { visible = "[TntOn('tnt_role_camp_r')]" }
+			blockoverride "tnt_sheet_icon" { texture = "gfx/interface/icons/character_interactions/alliance.dds" }
+			blockoverride "tnt_role_sheet_label" { text = "game_concept_mercenary_contract" }
+			blockoverride "tnt_sheet_points" { text = "[TntSV('tnt_role_camp_r_adjusted_value')|0]" }
+			blockoverride "tnt_sheet_tooltip" { tooltip = "tnt_role_camp_r_tip" }
+			blockoverride "tnt_role_remove" { onclick = "[TntExec('tnt_role_camp_r_toggle')]" }
+		}
+		tnt_role_sheet_row = {
+			name = "tnt_role_city_r_sheet"
+			blockoverride "tnt_sheet_visible" { visible = "[TntOn('tnt_role_city_r')]" }
+			blockoverride "tnt_sheet_icon" { texture = "gfx/interface/icons/character_interactions/icon_free_city_grant.dds" }
+			blockoverride "tnt_role_sheet_label" { text = "grant_free_city_status_interaction" }
+			blockoverride "tnt_sheet_points" { text = "[TntSV('tnt_role_city_r_adjusted_value')|0]" }
+			blockoverride "tnt_sheet_tooltip" { tooltip = "tnt_role_city_desc" }
+			blockoverride "tnt_role_remove" { onclick = "[TntExec('tnt_role_city_r_toggle')]" }
+		}
+		tnt_role_sheet_row = {
+			name = "tnt_role_family_r_sheet"
+			blockoverride "tnt_sheet_visible" { visible = "[TntOn('tnt_role_family_r')]" }
+			blockoverride "tnt_sheet_icon" { texture = "gfx/interface/icons/character_interactions/icon_boost_efficiency.dds" }
+			blockoverride "tnt_role_sheet_label" { text = "boost_efficiency_interaction" }
+			blockoverride "tnt_sheet_points" { text = "[TntSV('tnt_role_family_r_adjusted_value')|0]" }
+			blockoverride "tnt_sheet_tooltip" { tooltip = "tnt_role_family_r_tip" }
+			blockoverride "tnt_role_remove" { onclick = "[TntExec('tnt_role_family_r_toggle')]" }
+		}
+		tnt_role_sheet_row = {
+			name = "tnt_role_clergy_r_sheet"
+			blockoverride "tnt_sheet_visible" { visible = "[TntOn('tnt_role_clergy_r')]" }
+			blockoverride "tnt_sheet_icon" { texture = "gfx/interface/icons/character_interactions/excommunication.dds" }
+			blockoverride "tnt_role_sheet_label" { text = "lift_excommunication_interaction" }
+			blockoverride "tnt_sheet_points" { text = "[TntSV('tnt_role_clergy_r_adjusted_value')|0]" }
+			blockoverride "tnt_sheet_tooltip" { tooltip = "tnt_role_clergy_r_tip" }
+			blockoverride "tnt_role_remove" { onclick = "[TntExec('tnt_role_clergy_r_toggle')]" }
+		}
+		tnt_role_sheet_row = {
+			name = "tnt_role_merit_r_sheet"
+			blockoverride "tnt_sheet_visible" { visible = "[TntOn('tnt_role_merit_r')]" }
+			blockoverride "tnt_sheet_icon" { texture = "gfx/interface/icons/character_interactions/icon_boost_efficiency.dds" }
+			blockoverride "tnt_role_sheet_label" { text = "set_favored_minister_interaction" }
+			blockoverride "tnt_sheet_points" { text = "[TntSV('tnt_role_merit_r_adjusted_value')|0]" }
+			blockoverride "tnt_sheet_tooltip" { tooltip = "tnt_role_merit_desc" }
+			blockoverride "tnt_role_remove" { onclick = "[TntExec('tnt_role_merit_r_toggle')]" }
+		}
+	}
+
+	type tnt_role_letter_r = vbox {
+		layoutpolicy_horizontal = expanding
+		ignoreinvisible = yes
+		visible = "[Or( TntOn('tnt_role_charter_r'), Or( TntOn('tnt_role_camp_r'), Or( TntOn('tnt_role_city_r'), Or( TntOn('tnt_role_family_r'), Or( TntOn('tnt_role_clergy_r'), TntOn('tnt_role_merit_r') ) ) ) ) )]"
+		tnt_role_letter_row = {
+			name = "tnt_role_charter_r_letter"
+			visible = "[TntOn('tnt_role_charter_r')]"
+			raw_text = "[Localize('tnt_sheet_they_give')] — [Localize('grant_merchant_charter_interaction')]"
+			tooltip = "tnt_role_charter_r_tip"
+		}
+		tnt_role_letter_row = {
+			name = "tnt_role_camp_r_letter"
+			visible = "[TntOn('tnt_role_camp_r')]"
+			raw_text = "[Localize('tnt_sheet_they_give')] — [Localize('game_concept_mercenary_contract')]"
+			tooltip = "tnt_role_camp_r_tip"
+		}
+		tnt_role_letter_row = {
+			name = "tnt_role_city_r_letter"
+			visible = "[TntOn('tnt_role_city_r')]"
+			raw_text = "[Localize('tnt_sheet_they_give')] — [Localize('grant_free_city_status_interaction')]"
+			tooltip = "tnt_role_city_desc"
+		}
+		tnt_role_letter_row = {
+			name = "tnt_role_family_r_letter"
+			visible = "[TntOn('tnt_role_family_r')]"
+			raw_text = "[Localize('tnt_sheet_they_give')] — [Localize('boost_efficiency_interaction')]"
+			tooltip = "tnt_role_family_r_tip"
+		}
+		tnt_role_letter_row = {
+			name = "tnt_role_clergy_r_letter"
+			visible = "[TntOn('tnt_role_clergy_r')]"
+			raw_text = "[Localize('tnt_sheet_they_give')] — [Localize('lift_excommunication_interaction')]"
+			tooltip = "tnt_role_clergy_r_tip"
+		}
+		tnt_role_letter_row = {
+			name = "tnt_role_merit_r_letter"
+			visible = "[TntOn('tnt_role_merit_r')]"
+			raw_text = "[Localize('tnt_sheet_they_give')] — [Localize('set_favored_minister_interaction')]"
+			tooltip = "tnt_role_merit_desc"
+		}
+	}
+}

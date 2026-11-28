@@ -170,6 +170,39 @@ def unlimited_ai_cooldown_ast(nodes):
     return result
 
 
+def corrected_preflight_reference(nodes):
+    """Project only the seven audited predicate operators onto the frozen AST."""
+    expected = {
+        "tnt_sel_artifact_p": 2, "tnt_sel_artifact_r": 2,
+        "tnt_sel_courtier_p": 2, "tnt_sel_courtier_r": 2,
+        "tnt_sel_subject_p": 2, "tnt_sel_subject_r": 2, "tnt_wed_list": 4,
+    }
+    pending = expected.copy()
+    route = ("tnt_deal_preflight_trigger", "trigger_if", "$PLAYER$", "trigger_if", "NOT")
+
+    def visit(block, parents):
+        for key, op, value in block:
+            if not isinstance(value, list):
+                continue
+            if parents == route and (key, op) == ("any_in_list", "=") and len(value) == 2:
+                variable, predicate = value
+                list_name = variable[2]
+                if variable[:2] == ("variable", "=") and list_name in expected:
+                    name, operator, requirements = predicate
+                    if (name, operator) == ("NOT", "=") and len(requirements) == expected[list_name]:
+                        if list_name not in pending:
+                            raise AssertionError(f"Duplicate preflight reference for {list_name}")
+                        del pending[list_name]
+                        value[1] = ("NAND", "=", requirements)
+            visit(value, parents + (key,))
+
+    reference = deepcopy(nodes)
+    visit(reference, ())
+    if pending:
+        raise AssertionError(f"Missing compound predicates in the frozen preflight: {sorted(pending)}")
+    return reference
+
+
 class ScaledPeopleTests(unittest.TestCase):
     def table(self, rule="scaled", count=12):
         world = PeopleWorld(rule=rule)
@@ -411,10 +444,14 @@ class ScaledPeopleTests(unittest.TestCase):
         for relative in ("common/script_values/tnt_58_person_values.txt", "common/scripted_effects/tnt_37_ai_offer.txt", "common/scripted_triggers/tnt_43_preflight.txt"):
             path = shared.SOURCE / relative
             previous = subprocess.check_output(["git", "show", f"{shared.CLASSIC_BASELINE}:{path.relative_to(repo).as_posix()}"], cwd=repo)
-            current = classic_ast(shared.without_currency_exclusivity(parse(path.read_text(encoding="utf-8-sig"))))
+            original_terms = shared.without_role_terms(parse(path.read_text(encoding="utf-8-sig")), shared.SOURCE)
+            current = classic_ast(shared.without_currency_exclusivity(original_terms))
             if relative == "common/scripted_effects/tnt_37_ai_offer.txt":
                 current = unlimited_ai_cooldown_ast(current)
-            self.assertEqual(current, parse(previous.decode("utf-8-sig")))
+            reference = parse(previous.decode("utf-8-sig"))
+            if relative == "common/scripted_triggers/tnt_43_preflight.txt":
+                reference = corrected_preflight_reference(reference)
+            self.assertEqual(current, reference)
 
     def test_classic_normalization_rejects_misplaced_or_extra_cooldown_calls(self):
         path = shared.SOURCE / "common/scripted_effects/tnt_37_ai_offer.txt"

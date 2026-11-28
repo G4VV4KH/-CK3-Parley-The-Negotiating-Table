@@ -1,0 +1,144 @@
+﻿# Quote the same native fee the settlement reserves, from the deal owner's UI scope.
+tnt_role_charter_p_gold_quote_value = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:tnt_partner
+			OR = { has_variable = tnt_role_show_charter_p has_variable = tnt_role_charter_p }
+		}
+		var:tnt_partner = { save_temporary_scope_as = tnt_role_receiver }
+		add = tnt_role_charter_gold_cost_value
+	}
+}
+
+tnt_role_charter_p_prestige_quote_value = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:tnt_partner
+			OR = { has_variable = tnt_role_show_charter_p has_variable = tnt_role_charter_p }
+		}
+		var:tnt_partner = { save_temporary_scope_as = tnt_role_receiver }
+		add = tnt_role_charter_prestige_cost_value
+	}
+}
+
+tnt_role_camp_p_gold_quote_value = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:tnt_partner
+			OR = { has_variable = tnt_role_show_camp_p has_variable = tnt_role_camp_p }
+		}
+		var:tnt_partner = { save_temporary_scope_as = tnt_role_receiver }
+		add = tnt_role_camp_gold_cost_value
+	}
+}
+
+tnt_role_camp_p_treasury_quote_value = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:tnt_partner
+			OR = { has_variable = tnt_role_show_camp_p has_variable = tnt_role_camp_p }
+		}
+		var:tnt_partner = { save_temporary_scope_as = tnt_role_receiver }
+		add = tnt_role_camp_treasury_cost_value
+	}
+}
+
+tnt_role_family_p_influence_quote_value = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:tnt_partner
+			OR = { has_variable = tnt_role_show_family_p has_variable = tnt_role_family_p }
+		}
+		var:tnt_partner = { save_temporary_scope_as = tnt_role_receiver }
+		add = tnt_role_family_influence_cost_value
+	}
+}
+
+tnt_role_clergy_p_piety_quote_value = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:tnt_partner
+			OR = { has_variable = tnt_role_show_clergy_p has_variable = tnt_role_clergy_p }
+		}
+		var:tnt_partner = { save_temporary_scope_as = tnt_role_receiver }
+		add = tnt_role_clergy_piety_cost_value
+	}
+}
+
+tnt_role_charter_r_gold_quote_value = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:tnt_partner
+			OR = { has_variable = tnt_role_show_charter_r has_variable = tnt_role_charter_r }
+		}
+		save_temporary_scope_as = tnt_role_receiver
+		var:tnt_partner = { add = tnt_role_charter_gold_cost_value }
+	}
+}
+
+tnt_role_charter_r_prestige_quote_value = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:tnt_partner
+			OR = { has_variable = tnt_role_show_charter_r has_variable = tnt_role_charter_r }
+		}
+		save_temporary_scope_as = tnt_role_receiver
+		var:tnt_partner = { add = tnt_role_charter_prestige_cost_value }
+	}
+}
+
+tnt_role_camp_r_gold_quote_value = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:tnt_partner
+			OR = { has_variable = tnt_role_show_camp_r has_variable = tnt_role_camp_r }
+		}
+		save_temporary_scope_as = tnt_role_receiver
+		var:tnt_partner = { add = tnt_role_camp_gold_cost_value }
+	}
+}
+
+tnt_role_camp_r_treasury_quote_value = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:tnt_partner
+			OR = { has_variable = tnt_role_show_camp_r has_variable = tnt_role_camp_r }
+		}
+		save_temporary_scope_as = tnt_role_receiver
+		var:tnt_partner = { add = tnt_role_camp_treasury_cost_value }
+	}
+}
+
+tnt_role_family_r_influence_quote_value = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:tnt_partner
+			OR = { has_variable = tnt_role_show_family_r has_variable = tnt_role_family_r }
+		}
+		save_temporary_scope_as = tnt_role_receiver
+		var:tnt_partner = { add = tnt_role_family_influence_cost_value }
+	}
+}
+
+tnt_role_clergy_r_piety_quote_value = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:tnt_partner
+			OR = { has_variable = tnt_role_show_clergy_r has_variable = tnt_role_clergy_r }
+		}
+		save_temporary_scope_as = tnt_role_receiver
+		var:tnt_partner = { add = tnt_role_clergy_piety_cost_value }
+	}
+}

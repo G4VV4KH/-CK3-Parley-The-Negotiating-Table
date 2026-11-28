@@ -1,0 +1,81 @@
+﻿# The current character grants the term to OTHER. Let the native interaction
+# decide jurisdiction, cooldowns, restrictions on the AI and target eligibility.
+tnt_role_family_visible_trigger = {
+	government_has_mechanic = administrative
+	house.house_head ?= { any_held_title = { is_noble_family_title = yes } }
+	$OTHER$ = { is_governor = yes }
+	is_character_interaction_shown = {
+		interaction = boost_efficiency_interaction
+		recipient = $OTHER$
+	}
+}
+
+tnt_role_family_valid_trigger = {
+	tnt_role_family_visible_trigger = { OTHER = $OTHER$ }
+	is_character_interaction_valid = {
+		interaction = boost_efficiency_interaction
+		recipient = $OTHER$
+	}
+	# At the native five-stack cap this would only refresh the modifier.
+	$OTHER$ = { tnt_role_family_efficiency_stacks_value < 5 }
+	influence >= tnt_role_family_influence_cost_value
+}
+
+tnt_role_family_done_trigger = {
+	exists = scope:tnt_role_family_previous_stacks
+	save_temporary_scope_as = tnt_role_family_grantor
+	$OTHER$ = {
+		is_target_in_variable_list = {
+			name = efficiency_boosters
+			target = scope:tnt_role_family_grantor
+		}
+		tnt_role_family_efficiency_stacks_value > scope:tnt_role_family_previous_stacks
+	}
+}
+
+tnt_role_clergy_visible_trigger = {
+	$OTHER$ = { has_trait = excommunicated }
+	is_character_interaction_shown = {
+		interaction = lift_excommunication_interaction
+		recipient = $OTHER$
+	}
+}
+
+tnt_role_clergy_valid_trigger = {
+	tnt_role_clergy_visible_trigger = { OTHER = $OTHER$ }
+	is_character_interaction_valid = {
+		interaction = lift_excommunication_interaction
+		recipient = $OTHER$
+	}
+	piety >= tnt_role_clergy_piety_cost_value
+}
+
+tnt_role_clergy_done_trigger = {
+	$OTHER$ = {
+		NOT = { has_trait = excommunicated }
+		has_character_modifier = excommunication_recently_lifted
+	}
+}
+
+tnt_role_merit_visible_trigger = {
+	government_has_flag = government_is_celestial
+	is_character_interaction_shown = {
+		interaction = set_favored_minister_interaction
+		recipient = $OTHER$
+	}
+}
+
+tnt_role_merit_valid_trigger = {
+	tnt_role_merit_visible_trigger = { OTHER = $OTHER$ }
+	# A bilateral bargain may fill a vacancy. Replacing a third party is a
+	# separate political decision available in the original interaction.
+	NOT = { employs_court_position = favored_minister_court_position }
+	is_character_interaction_valid = {
+		interaction = set_favored_minister_interaction
+		recipient = $OTHER$
+	}
+}
+
+tnt_role_merit_done_trigger = {
+	court_position:favored_minister_court_position ?= $OTHER$
+}

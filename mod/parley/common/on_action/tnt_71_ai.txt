@@ -174,11 +174,13 @@ tnt_ai_offer_pulse = {
 	trigger = {
 		is_ai = yes
 		NOT = { exists = var:tnt_ai_offer_cooldown }
-		is_landed = yes
-		highest_held_title_tier >= tier_county
-		NOR = {
-			government_has_flag = cannot_be_vassal_or_liege
-			government_has_flag = government_is_landless_adventurer
+		OR = {
+			AND = {
+				is_landed = yes
+				highest_held_title_tier >= tier_county
+				NOR = { government_has_flag = cannot_be_vassal_or_liege government_has_flag = government_is_landless_adventurer }
+			}
+			tnt_role_special_participant_trigger = yes
 		}
 		# AGOT SUSPENDED (CK3 1.20): compatibility guard parked; awaiting the AGOT update.
 		# tnt_not_the_watch_trigger = { WHO = this }		# V15, USER ITEM 3: the Wall writes to nobody. See T48, tnt_40_triggers.txt.

@@ -2367,6 +2367,7 @@ tnt_ai_poverty_line_value = {
 tnt_ai_pay_cap_value = {
 	value = 0
 	var:tnt_partner ?= { add = gold }
+	subtract = tnt_role_r_gold_reserve_value
 	multiply = tnt_reserve_fraction_value
 	min = 0
 }
@@ -2374,6 +2375,7 @@ tnt_ai_pay_cap_value = {
 tnt_ai_pay_cap_prestige_value = {
 	value = 0
 	var:tnt_partner ?= { add = prestige }
+	subtract = tnt_role_r_prestige_reserve_value
 	multiply = tnt_reserve_fraction_value
 	min = 0
 }
@@ -2381,6 +2383,7 @@ tnt_ai_pay_cap_prestige_value = {
 tnt_ai_pay_cap_piety_value = {
 	value = 0
 	var:tnt_partner ?= { add = piety }
+	subtract = tnt_role_r_piety_reserve_value
 	multiply = tnt_reserve_fraction_value
 	min = 0
 }
@@ -2388,6 +2391,7 @@ tnt_ai_pay_cap_piety_value = {
 tnt_ai_pay_cap_influence_value = {
 	value = 0
 	var:tnt_partner ?= { add = influence }
+	subtract = tnt_role_r_influence_reserve_value
 	multiply = tnt_reserve_fraction_value
 	min = 0
 }
@@ -2419,24 +2423,28 @@ tnt_ai_pay_cap_influence_value = {
 ###############################################################################
 tnt_player_pay_cap_value = {
 	value = gold
+	subtract = tnt_role_p_gold_reserve_value
 	multiply = tnt_reserve_fraction_value
 	min = 0
 }
 
 tnt_player_pay_cap_prestige_value = {
 	value = prestige
+	subtract = tnt_role_p_prestige_reserve_value
 	multiply = tnt_reserve_fraction_value
 	min = 0
 }
 
 tnt_player_pay_cap_piety_value = {
 	value = piety
+	subtract = tnt_role_p_piety_reserve_value
 	multiply = tnt_reserve_fraction_value
 	min = 0
 }
 
 tnt_player_pay_cap_influence_value = {
 	value = influence
+	subtract = tnt_role_p_influence_reserve_value
 	multiply = tnt_reserve_fraction_value
 	min = 0
 }

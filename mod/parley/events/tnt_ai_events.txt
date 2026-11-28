@@ -1167,6 +1167,10 @@ tnt_ai_offer.0002 = {
 				}
 				desc = tnt_ai_offer_desc_a20
 			}
+			triggered_desc = {
+				trigger = { var:tnt_ai_offer_arch ?= 22 }
+				desc = tnt_role_deal
+			}
 			desc = tnt_ai_offer_desc_generic
 		}
 		desc = tnt_ai_offer_desc_outro

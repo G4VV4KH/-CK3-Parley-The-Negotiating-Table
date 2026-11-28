@@ -1,0 +1,6 @@
+﻿tnt_role_terms = {
+	categories = { game_modes ai tweaks }
+	default = tnt_role_terms_on
+	tnt_role_terms_on = { }
+	tnt_role_terms_off = { }
+}

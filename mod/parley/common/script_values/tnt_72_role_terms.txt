@@ -1,0 +1,513 @@
+﻿tnt_role_count_value = {
+	value = 0
+	if = { limit = { has_variable = tnt_role_charter_p } add = 1 }
+	if = { limit = { has_variable = tnt_role_camp_p } add = 1 }
+	if = { limit = { has_variable = tnt_role_city_p } add = 1 }
+	if = { limit = { has_variable = tnt_role_family_p } add = 1 }
+	if = { limit = { has_variable = tnt_role_clergy_p } add = 1 }
+	if = { limit = { has_variable = tnt_role_merit_p } add = 1 }
+	if = { limit = { has_variable = tnt_role_charter_r } add = 1 }
+	if = { limit = { has_variable = tnt_role_camp_r } add = 1 }
+	if = { limit = { has_variable = tnt_role_city_r } add = 1 }
+	if = { limit = { has_variable = tnt_role_family_r } add = 1 }
+	if = { limit = { has_variable = tnt_role_clergy_r } add = 1 }
+	if = { limit = { has_variable = tnt_role_merit_r } add = 1 }
+}
+
+tnt_role_charter_p_percent_value = {
+	value = { value = 100 desc = tnt_interest_bd_base }
+	if = {
+		limit = { tnt_interests_enabled_value > 0 exists = var:tnt_partner }
+		subtract = { value = 25 multiply = tnt_interest_strength_value desc = tnt_interest_bd_rule_strength }
+		var:tnt_partner ?= {
+			add = { value = ai_greed multiply = 0.15 multiply = root.tnt_interest_strength_value desc = player_facing_ai_greed }
+		}
+	}
+	min = 5
+	max = 100
+	round = yes
+}
+
+tnt_role_charter_p_base_value = {
+	value = 0
+	if = { limit = { has_variable = tnt_role_charter_p } add = 80 }
+}
+
+tnt_role_charter_p_adjusted_value = {
+	value = tnt_role_charter_p_base_value
+	if = {
+		limit = { has_variable = tnt_role_charter_p }
+		multiply = tnt_role_charter_p_percent_value
+		divide = 100
+	}
+}
+
+tnt_role_camp_p_percent_value = {
+	value = { value = 100 desc = tnt_interest_bd_base }
+	if = {
+		limit = { tnt_interests_enabled_value > 0 exists = var:tnt_partner }
+		subtract = { value = 25 multiply = tnt_interest_strength_value desc = tnt_interest_bd_rule_strength }
+		var:tnt_partner ?= {
+			add = { value = ai_boldness multiply = 0.15 multiply = root.tnt_interest_strength_value desc = player_facing_ai_boldness }
+		}
+	}
+	min = 5
+	max = 100
+	round = yes
+}
+
+tnt_role_camp_p_base_value = {
+	value = 0
+	if = { limit = { has_variable = tnt_role_camp_p } add = 95 }
+}
+
+tnt_role_camp_p_adjusted_value = {
+	value = tnt_role_camp_p_base_value
+	if = {
+		limit = { has_variable = tnt_role_camp_p }
+		multiply = tnt_role_camp_p_percent_value
+		divide = 100
+	}
+}
+
+tnt_role_city_p_percent_value = {
+	value = { value = 100 desc = tnt_interest_bd_base }
+	if = {
+		limit = { tnt_interests_enabled_value > 0 exists = var:tnt_partner }
+		subtract = { value = 25 multiply = tnt_interest_strength_value desc = tnt_interest_bd_rule_strength }
+		var:tnt_partner ?= {
+			add = { value = ai_boldness multiply = 0.15 multiply = root.tnt_interest_strength_value desc = player_facing_ai_boldness }
+		}
+	}
+	min = 5
+	max = 100
+	round = yes
+}
+
+tnt_role_city_p_base_value = {
+	value = 0
+	if = { limit = { has_variable = tnt_role_city_p } add = 100 }
+}
+
+tnt_role_city_p_adjusted_value = {
+	value = tnt_role_city_p_base_value
+	if = {
+		limit = { has_variable = tnt_role_city_p }
+		multiply = tnt_role_city_p_percent_value
+		divide = 100
+	}
+}
+
+tnt_role_family_p_percent_value = {
+	value = { value = 100 desc = tnt_interest_bd_base }
+	if = {
+		limit = { tnt_interests_enabled_value > 0 exists = var:tnt_partner }
+		subtract = { value = 25 multiply = tnt_interest_strength_value desc = tnt_interest_bd_rule_strength }
+		var:tnt_partner ?= {
+			add = { value = ai_rationality multiply = 0.15 multiply = root.tnt_interest_strength_value desc = player_facing_ai_rationality }
+		}
+	}
+	min = 5
+	max = 100
+	round = yes
+}
+
+tnt_role_family_p_base_value = {
+	value = 0
+	if = { limit = { has_variable = tnt_role_family_p } add = 35 }
+}
+
+tnt_role_family_p_adjusted_value = {
+	value = tnt_role_family_p_base_value
+	if = {
+		limit = { has_variable = tnt_role_family_p }
+		multiply = tnt_role_family_p_percent_value
+		divide = 100
+	}
+}
+
+tnt_role_clergy_p_percent_value = {
+	value = { value = 100 desc = tnt_interest_bd_base }
+	if = {
+		limit = { tnt_interests_enabled_value > 0 exists = var:tnt_partner }
+		subtract = { value = 25 multiply = tnt_interest_strength_value desc = tnt_interest_bd_rule_strength }
+		var:tnt_partner ?= {
+			add = { value = ai_zeal multiply = 0.15 multiply = root.tnt_interest_strength_value desc = player_facing_ai_zeal }
+		}
+	}
+	min = 5
+	max = 100
+	round = yes
+}
+
+tnt_role_clergy_p_base_value = {
+	value = 0
+	if = { limit = { has_variable = tnt_role_clergy_p } add = 80 }
+}
+
+tnt_role_clergy_p_adjusted_value = {
+	value = tnt_role_clergy_p_base_value
+	if = {
+		limit = { has_variable = tnt_role_clergy_p }
+		multiply = tnt_role_clergy_p_percent_value
+		divide = 100
+	}
+}
+
+tnt_role_merit_p_percent_value = {
+	value = { value = 100 desc = tnt_interest_bd_base }
+	if = {
+		limit = { tnt_interests_enabled_value > 0 exists = var:tnt_partner }
+		subtract = { value = 25 multiply = tnt_interest_strength_value desc = tnt_interest_bd_rule_strength }
+		var:tnt_partner ?= {
+			add = { value = ai_rationality multiply = 0.15 multiply = root.tnt_interest_strength_value desc = player_facing_ai_rationality }
+		}
+	}
+	min = 5
+	max = 100
+	round = yes
+}
+
+tnt_role_merit_p_base_value = {
+	value = 0
+	if = { limit = { has_variable = tnt_role_merit_p } add = 95 }
+}
+
+tnt_role_merit_p_adjusted_value = {
+	value = tnt_role_merit_p_base_value
+	if = {
+		limit = { has_variable = tnt_role_merit_p }
+		multiply = tnt_role_merit_p_percent_value
+		divide = 100
+	}
+}
+
+tnt_role_charter_r_percent_value = {
+	value = { value = 100 desc = tnt_interest_bd_base }
+	if = {
+		limit = { tnt_interests_enabled_value > 0 exists = var:tnt_partner }
+		subtract = { value = 50 multiply = tnt_interest_strength_value desc = tnt_interest_bd_rule_strength }
+		var:tnt_partner ?= {
+			add = { value = ai_greed multiply = -0.15 multiply = root.tnt_interest_strength_value desc = player_facing_ai_greed }
+		}
+	}
+	min = 5
+	max = 100
+	round = yes
+}
+
+tnt_role_charter_r_base_value = {
+	value = 0
+	if = { limit = { has_variable = tnt_role_charter_r } add = 80 }
+}
+
+tnt_role_charter_r_adjusted_value = {
+	value = tnt_role_charter_r_base_value
+	if = {
+		limit = { has_variable = tnt_role_charter_r }
+		multiply = 100
+		divide = tnt_role_charter_r_percent_value
+	}
+}
+
+tnt_role_camp_r_percent_value = {
+	value = { value = 100 desc = tnt_interest_bd_base }
+	if = {
+		limit = { tnt_interests_enabled_value > 0 exists = var:tnt_partner }
+		subtract = { value = 50 multiply = tnt_interest_strength_value desc = tnt_interest_bd_rule_strength }
+		var:tnt_partner ?= {
+			add = { value = ai_boldness multiply = -0.15 multiply = root.tnt_interest_strength_value desc = player_facing_ai_boldness }
+		}
+	}
+	min = 5
+	max = 100
+	round = yes
+}
+
+tnt_role_camp_r_base_value = {
+	value = 0
+	if = { limit = { has_variable = tnt_role_camp_r } add = 95 }
+}
+
+tnt_role_camp_r_adjusted_value = {
+	value = tnt_role_camp_r_base_value
+	if = {
+		limit = { has_variable = tnt_role_camp_r }
+		multiply = 100
+		divide = tnt_role_camp_r_percent_value
+	}
+}
+
+tnt_role_city_r_percent_value = {
+	value = { value = 100 desc = tnt_interest_bd_base }
+	if = {
+		limit = { tnt_interests_enabled_value > 0 exists = var:tnt_partner }
+		subtract = { value = 50 multiply = tnt_interest_strength_value desc = tnt_interest_bd_rule_strength }
+		var:tnt_partner ?= {
+			add = { value = ai_boldness multiply = -0.15 multiply = root.tnt_interest_strength_value desc = player_facing_ai_boldness }
+		}
+	}
+	min = 5
+	max = 100
+	round = yes
+}
+
+tnt_role_city_r_base_value = {
+	value = 0
+	if = { limit = { has_variable = tnt_role_city_r } add = 100 }
+}
+
+tnt_role_city_r_adjusted_value = {
+	value = tnt_role_city_r_base_value
+	if = {
+		limit = { has_variable = tnt_role_city_r }
+		multiply = 100
+		divide = tnt_role_city_r_percent_value
+	}
+}
+
+tnt_role_family_r_percent_value = {
+	value = { value = 100 desc = tnt_interest_bd_base }
+	if = {
+		limit = { tnt_interests_enabled_value > 0 exists = var:tnt_partner }
+		subtract = { value = 50 multiply = tnt_interest_strength_value desc = tnt_interest_bd_rule_strength }
+		var:tnt_partner ?= {
+			add = { value = ai_rationality multiply = -0.15 multiply = root.tnt_interest_strength_value desc = player_facing_ai_rationality }
+		}
+	}
+	min = 5
+	max = 100
+	round = yes
+}
+
+tnt_role_family_r_base_value = {
+	value = 0
+	if = { limit = { has_variable = tnt_role_family_r } add = 35 }
+}
+
+tnt_role_family_r_adjusted_value = {
+	value = tnt_role_family_r_base_value
+	if = {
+		limit = { has_variable = tnt_role_family_r }
+		multiply = 100
+		divide = tnt_role_family_r_percent_value
+	}
+}
+
+tnt_role_clergy_r_percent_value = {
+	value = { value = 100 desc = tnt_interest_bd_base }
+	if = {
+		limit = { tnt_interests_enabled_value > 0 exists = var:tnt_partner }
+		subtract = { value = 50 multiply = tnt_interest_strength_value desc = tnt_interest_bd_rule_strength }
+		var:tnt_partner ?= {
+			add = { value = ai_zeal multiply = -0.15 multiply = root.tnt_interest_strength_value desc = player_facing_ai_zeal }
+		}
+	}
+	min = 5
+	max = 100
+	round = yes
+}
+
+tnt_role_clergy_r_base_value = {
+	value = 0
+	if = { limit = { has_variable = tnt_role_clergy_r } add = 80 }
+}
+
+tnt_role_clergy_r_adjusted_value = {
+	value = tnt_role_clergy_r_base_value
+	if = {
+		limit = { has_variable = tnt_role_clergy_r }
+		multiply = 100
+		divide = tnt_role_clergy_r_percent_value
+	}
+}
+
+tnt_role_merit_r_percent_value = {
+	value = { value = 100 desc = tnt_interest_bd_base }
+	if = {
+		limit = { tnt_interests_enabled_value > 0 exists = var:tnt_partner }
+		subtract = { value = 50 multiply = tnt_interest_strength_value desc = tnt_interest_bd_rule_strength }
+		var:tnt_partner ?= {
+			add = { value = ai_rationality multiply = -0.15 multiply = root.tnt_interest_strength_value desc = player_facing_ai_rationality }
+		}
+	}
+	min = 5
+	max = 100
+	round = yes
+}
+
+tnt_role_merit_r_base_value = {
+	value = 0
+	if = { limit = { has_variable = tnt_role_merit_r } add = 95 }
+}
+
+tnt_role_merit_r_adjusted_value = {
+	value = tnt_role_merit_r_base_value
+	if = {
+		limit = { has_variable = tnt_role_merit_r }
+		multiply = 100
+		divide = tnt_role_merit_r_percent_value
+	}
+}
+
+tnt_role_p_base_value = {
+	value = 0
+	add = tnt_role_charter_p_base_value
+	add = tnt_role_camp_p_base_value
+	add = tnt_role_city_p_base_value
+	add = tnt_role_family_p_base_value
+	add = tnt_role_clergy_p_base_value
+	add = tnt_role_merit_p_base_value
+}
+
+tnt_role_p_adjusted_value = {
+	value = 0
+	add = tnt_role_charter_p_adjusted_value
+	add = tnt_role_camp_p_adjusted_value
+	add = tnt_role_city_p_adjusted_value
+	add = tnt_role_family_p_adjusted_value
+	add = tnt_role_clergy_p_adjusted_value
+	add = tnt_role_merit_p_adjusted_value
+}
+
+tnt_role_r_base_value = {
+	value = 0
+	add = tnt_role_charter_r_base_value
+	add = tnt_role_camp_r_base_value
+	add = tnt_role_city_r_base_value
+	add = tnt_role_family_r_base_value
+	add = tnt_role_clergy_r_base_value
+	add = tnt_role_merit_r_base_value
+}
+
+tnt_role_r_adjusted_value = {
+	value = 0
+	add = tnt_role_charter_r_adjusted_value
+	add = tnt_role_camp_r_adjusted_value
+	add = tnt_role_city_r_adjusted_value
+	add = tnt_role_family_r_adjusted_value
+	add = tnt_role_clergy_r_adjusted_value
+	add = tnt_role_merit_r_adjusted_value
+}
+
+tnt_role_p_gold_reserve_value = {
+	value = 0
+	if = {
+		limit = { has_variable = tnt_role_charter_p exists = var:tnt_partner }
+		var:tnt_partner = { save_temporary_scope_as = tnt_role_receiver }
+		add = tnt_role_charter_gold_cost_value
+	}
+	if = {
+		limit = { has_variable = tnt_role_camp_r exists = var:tnt_partner }
+		save_temporary_scope_as = tnt_role_receiver
+		var:tnt_partner = { add = tnt_role_camp_gold_cost_value }
+	}
+}
+
+tnt_role_p_gold_required_value = {
+	value = tnt_role_p_gold_reserve_value
+	if = { limit = { has_variable = tnt_gold_p } add = var:tnt_gold_p }
+}
+
+tnt_role_p_prestige_reserve_value = {
+	value = 0
+	if = {
+		limit = { has_variable = tnt_role_charter_p exists = var:tnt_partner }
+		var:tnt_partner = { save_temporary_scope_as = tnt_role_receiver }
+		add = tnt_role_charter_prestige_cost_value
+	}
+}
+
+tnt_role_p_prestige_required_value = {
+	value = tnt_role_p_prestige_reserve_value
+	if = { limit = { has_variable = tnt_prestige_p } add = var:tnt_prestige_p }
+}
+
+tnt_role_p_piety_reserve_value = {
+	value = 0
+	if = {
+		limit = { has_variable = tnt_role_clergy_p exists = var:tnt_partner }
+		var:tnt_partner = { save_temporary_scope_as = tnt_role_receiver }
+		add = tnt_role_clergy_piety_cost_value
+	}
+}
+
+tnt_role_p_piety_required_value = {
+	value = tnt_role_p_piety_reserve_value
+	if = { limit = { has_variable = tnt_piety_p } add = var:tnt_piety_p }
+}
+
+tnt_role_p_influence_reserve_value = {
+	value = 0
+	if = {
+		limit = { has_variable = tnt_role_family_p exists = var:tnt_partner }
+		var:tnt_partner = { save_temporary_scope_as = tnt_role_receiver }
+		add = tnt_role_family_influence_cost_value
+	}
+}
+
+tnt_role_p_influence_required_value = {
+	value = tnt_role_p_influence_reserve_value
+	if = { limit = { has_variable = tnt_influence_p } add = var:tnt_influence_p }
+}
+
+tnt_role_r_gold_reserve_value = {
+	value = 0
+	if = {
+		limit = { has_variable = tnt_role_charter_r exists = var:tnt_partner }
+		save_temporary_scope_as = tnt_role_receiver
+		var:tnt_partner = { add = tnt_role_charter_gold_cost_value }
+	}
+	if = {
+		limit = { has_variable = tnt_role_camp_p exists = var:tnt_partner }
+		var:tnt_partner = { save_temporary_scope_as = tnt_role_receiver }
+		add = tnt_role_camp_gold_cost_value
+	}
+}
+
+tnt_role_r_gold_required_value = {
+	value = tnt_role_r_gold_reserve_value
+	if = { limit = { has_variable = tnt_gold_r } add = var:tnt_gold_r }
+}
+
+tnt_role_r_prestige_reserve_value = {
+	value = 0
+	if = {
+		limit = { has_variable = tnt_role_charter_r exists = var:tnt_partner }
+		save_temporary_scope_as = tnt_role_receiver
+		var:tnt_partner = { add = tnt_role_charter_prestige_cost_value }
+	}
+}
+
+tnt_role_r_prestige_required_value = {
+	value = tnt_role_r_prestige_reserve_value
+	if = { limit = { has_variable = tnt_prestige_r } add = var:tnt_prestige_r }
+}
+
+tnt_role_r_piety_reserve_value = {
+	value = 0
+	if = {
+		limit = { has_variable = tnt_role_clergy_r exists = var:tnt_partner }
+		save_temporary_scope_as = tnt_role_receiver
+		var:tnt_partner = { add = tnt_role_clergy_piety_cost_value }
+	}
+}
+
+tnt_role_r_piety_required_value = {
+	value = tnt_role_r_piety_reserve_value
+	if = { limit = { has_variable = tnt_piety_r } add = var:tnt_piety_r }
+}
+
+tnt_role_r_influence_reserve_value = {
+	value = 0
+	if = {
+		limit = { has_variable = tnt_role_family_r exists = var:tnt_partner }
+		save_temporary_scope_as = tnt_role_receiver
+		var:tnt_partner = { add = tnt_role_family_influence_cost_value }
+	}
+}
+
+tnt_role_r_influence_required_value = {
+	value = tnt_role_r_influence_reserve_value
+	if = { limit = { has_variable = tnt_influence_r } add = var:tnt_influence_r }
+}

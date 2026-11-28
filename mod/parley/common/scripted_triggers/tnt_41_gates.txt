@@ -1197,6 +1197,79 @@ tnt_show_piety_r_trigger = {
 # deliberately, so that the gate remains correct on its own if the GUI ever drops
 # the AND.
 # =============================================================================
+# Vanilla grants a merchant or adventurer a single cross-household marriage.
+# Parley stages new matches between different rulers, so fulfilling an old
+# betrothal or a match entirely inside one camp is outside this picker.
+tnt_marriage_role_permission_trigger = {
+	trigger_if = {
+		limit = { government_has_flag = government_is_merchant }
+		custom_tooltip = {
+			text = merchant_marriage_need_request
+			OR = {
+				$OTHER$ ?= { government_has_flag = government_is_merchant }
+				is_target_in_variable_list = { name = patron_marriage target = $OTHER$ }
+			}
+		}
+	}
+	trigger_if = {
+		limit = { government_has_flag = government_is_landless_adventurer }
+		custom_tooltip = {
+			text = tnt_wed_contact_permission
+			is_target_in_variable_list = { name = contact_list_marriage target = $OTHER$ }
+		}
+	}
+}
+
+tnt_marriage_role_capacity_trigger = {
+	tnt_marriage_role_permission_trigger = { OTHER = $OTHER$ }
+	trigger_if = {
+		limit = {
+			has_variable_list = tnt_wed_list
+			OR = {
+				government_has_flag = government_is_landless_adventurer
+				AND = {
+					government_has_flag = government_is_merchant
+					NOT = { $OTHER$ ?= { government_has_flag = government_is_merchant } }
+				}
+			}
+		}
+		custom_tooltip = {
+			text = tnt_wed_permission_one_pair
+			variable_list_size = { name = tnt_wed_list value <= $MAX_EXISTING$ }
+		}
+	}
+}
+
+tnt_marriage_role_slot_trigger = {
+	tnt_marriage_role_capacity_trigger = { OTHER = var:tnt_partner MAX_EXISTING = 0 }
+}
+
+# The native marriage window asks for spouses after it opens. Both launch buttons
+# can explain a missing household pool before either spouse has been selected.
+tnt_marriage_picker_ready_trigger = {
+	tnt_marriage_role_slot_trigger = yes
+	custom_tooltip = {
+		text = tnt_err_advanced_off
+		exists = var:tnt_advanced
+	}
+	custom_tooltip = {
+		text = tnt_err_no_wed_cand_p
+		trigger_if = {
+			limit = { has_variable_list = tnt_list_spouse_p }
+			variable_list_size = { name = tnt_list_spouse_p value > 0 }
+		}
+		trigger_else = { always = no }
+	}
+	custom_tooltip = {
+		text = tnt_err_no_wed_cand_r
+		trigger_if = {
+			limit = { has_variable_list = tnt_list_spouse_r }
+			variable_list_size = { name = tnt_list_spouse_r value > 0 }
+		}
+		trigger_else = { always = no }
+	}
+}
+
 tnt_show_marriage_p_trigger = {
 	trigger_if = {
 		limit = {
@@ -1752,6 +1825,7 @@ tnt_show_vassal_r_trigger = {
 #   * anything about the grand wedding. That is T44.
 # =============================================================================
 tnt_can_stage_pair_trigger = {
+	tnt_marriage_role_slot_trigger = yes
 	trigger_if = {
 		limit = {
 			exists = $P$
@@ -1833,6 +1907,7 @@ tnt_can_stage_pair_trigger = {
 #                                              be a lie.
 # =============================================================================
 tnt_stage_pair_available_trigger = {
+	tnt_marriage_role_slot_trigger = yes
 	custom_description = {
 		text = tnt_err_no_spouse_p
 		exists = $P$
@@ -3346,4 +3421,33 @@ tnt_pair_yields_alliance_trigger = {
 		}
 	}
 	trigger_else = { always = no }
+}
+
+# Both reading and executing Auto-balance start with the same table. A threat
+# alone may start balancing even though the treaty cannot yet be sent.
+tnt_autobalance_ready_trigger = {
+	custom_description = {
+		text = tnt_err_no_partner
+		exists = var:tnt_open
+		exists = var:tnt_partner
+	}
+	trigger_if = {
+		limit = { exists = var:tnt_open exists = var:tnt_partner }
+		custom_description = {
+			text = tnt_err_ab_empty
+			OR = {
+				tnt_offer_nonempty_trigger = yes
+				AND = {
+					exists = var:tnt_threat_p
+					var:tnt_threat_p > 0
+					tnt_val_threat_p_value > 0
+				}
+			}
+		}
+		custom_description = { text = tnt_ab_lumpy_hint always = yes }
+		trigger_if = {
+			limit = { exists = var:tnt_ab_lumpy_n var:tnt_ab_lumpy_n > 0 }
+			custom_description = { text = tnt_ab_lumpy_line always = yes }
+		}
+	}
 }

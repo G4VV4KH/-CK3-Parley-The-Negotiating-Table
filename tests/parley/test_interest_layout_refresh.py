@@ -8,6 +8,8 @@ from collections import Counter
 import re
 import unittest
 
+from audit_tooltip_localization import LANGUAGES, localization_files
+
 from test_autobalance import parse
 from test_interest_ui import SOURCE, TOKEN, body_containing, text
 
@@ -294,12 +296,12 @@ class InterestLayoutRefreshTests(unittest.TestCase):
         keys = {"tnt_interest_preview_currency", "tnt_interest_preview_context", "tnt_interest_preview_contract",
                 "tnt_err_currency_opposite_selected"}
         keys.update(re.findall(r"desc\s*=\s*(tnt_interest_bd_preview_\w+)", text(SOURCE / "common/script_values/tnt_65_interest_preview_values.txt")))
-        locales = list((SOURCE / "localization").glob("*/*.yml"))
-        self.assertEqual(len(locales), 9)
-        for path in locales:
-            content = text(path)
+        locales = localization_files(SOURCE)
+        self.assertEqual(set(locales), set(LANGUAGES))
+        for language, files in locales.items():
+            content = "\n".join(text(path) for path in files)
             for key in keys:
-                self.assertEqual(len(re.findall(r"^ " + re.escape(key) + r':\d+ "[^\n]+"', content, re.M)), 1, (path, key))
+                self.assertEqual(len(re.findall(r"^ " + re.escape(key) + r':\d+ "[^\n]+"', content, re.M)), 1, (language, key))
 
 
 if __name__ == "__main__":

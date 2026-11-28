@@ -46,7 +46,7 @@ tnt_deal_preflight_trigger = {
 		NOT = { $PLAYER$ = { this = $PARTNER$ } }
 		$PLAYER$ = {
 			is_alive = yes
-			is_landed = yes
+			tnt_role_actor_trigger = yes
 			tnt_partner_valid_trigger = { CHARACTER = $PARTNER$ }
 			trigger_if = {
 				limit = { exists = var:tnt_partner }
@@ -59,6 +59,7 @@ tnt_deal_preflight_trigger = {
 		$PLAYER$ = {
 			# A package must still contain an executable term.
 			tnt_offer_nonempty_trigger = yes
+			tnt_role_preflight_trigger = yes
 
 			# -------------------------------------------------------------
 			# Scalar shape. Currency sliders may legitimately leave a zero
@@ -279,7 +280,7 @@ tnt_deal_preflight_trigger = {
 				NOT = {
 					any_in_list = {
 						variable = tnt_sel_artifact_p
-						NOT = {
+						NAND = {
 							artifact_owner = $PLAYER$
 							tnt_artifact_giftable_trigger = { RECEIVER = $PARTNER$ }
 						}
@@ -291,7 +292,7 @@ tnt_deal_preflight_trigger = {
 				NOT = {
 					any_in_list = {
 						variable = tnt_sel_artifact_r
-						NOT = {
+						NAND = {
 							artifact_owner = $PARTNER$
 							tnt_artifact_giftable_trigger = { RECEIVER = $PLAYER$ }
 						}
@@ -372,7 +373,7 @@ tnt_deal_preflight_trigger = {
 				NOT = {
 					any_in_list = {
 						variable = tnt_sel_courtier_p
-						NOT = {
+						NAND = {
 							is_alive = yes
 							tnt_courtier_candidate_trigger = { SENDER = $PLAYER$  RECEIVER = $PARTNER$ }
 						}
@@ -388,7 +389,7 @@ tnt_deal_preflight_trigger = {
 				NOT = {
 					any_in_list = {
 						variable = tnt_sel_courtier_r
-						NOT = {
+						NAND = {
 							is_alive = yes
 							tnt_courtier_candidate_trigger = { SENDER = $PARTNER$  RECEIVER = $PLAYER$ }
 						}
@@ -538,7 +539,7 @@ tnt_deal_preflight_trigger = {
 				NOT = {
 					any_in_list = {
 						variable = tnt_sel_subject_p
-						NOT = {
+						NAND = {
 							is_alive = yes
 							tnt_subject_candidate_trigger = { GIVER = $PLAYER$  RECEIVER = $PARTNER$ }
 						}
@@ -554,7 +555,7 @@ tnt_deal_preflight_trigger = {
 				NOT = {
 					any_in_list = {
 						variable = tnt_sel_subject_r
-						NOT = {
+						NAND = {
 							is_alive = yes
 							tnt_subject_candidate_trigger = { GIVER = $PARTNER$  RECEIVER = $PLAYER$ }
 						}
@@ -701,6 +702,7 @@ tnt_deal_preflight_trigger = {
 
 			trigger_if = {
 				limit = { exists = var:tnt_marriage_p }
+				tnt_marriage_role_capacity_trigger = { OTHER = $PARTNER$ MAX_EXISTING = 1 }
 				trigger_if = {
 					limit = { has_variable_list = tnt_wed_list }
 					variable_list_size = { name = tnt_wed_list  value > 0 }
@@ -720,7 +722,7 @@ tnt_deal_preflight_trigger = {
 				NOT = {
 					any_in_list = {
 						variable = tnt_wed_list
-						NOT = {
+						NAND = {
 							is_alive = yes
 							trigger_if = {
 								limit = { exists = var:tnt_wed_matri }

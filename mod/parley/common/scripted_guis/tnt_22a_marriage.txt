@@ -132,6 +132,12 @@
 # (tnt_21_pickers.txt:85-90).
 ######################################################################################
 
+tnt_marriage_picker_ready = {
+	scope = character
+	is_valid = { tnt_marriage_picker_ready_trigger = yes }
+	effect = { }
+}
+
 # THE PRIMARY ENTRY POINT. Both marriage rows of the window call this one
 # (tnt_diplomacy_window.gui:499 and :1076), because index 5 is a single panel.
 # tnt_picker_side is written to 0 rather than left alone so that the state the
@@ -514,6 +520,7 @@ tnt_wed_add = {
 	scope = character
 
 	is_valid = {
+		tnt_marriage_role_slot_trigger = yes
 		custom_tooltip = {
 			text = tnt_err_advanced_off
 			exists = var:tnt_advanced

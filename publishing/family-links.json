@@ -36,9 +36,37 @@
     "TCA_NEXUS_URL": "https://www.nexusmods.com/crusaderkings3/mods/410",
     "TCA_GITHUB_URL": "https://github.com/G4VV4KH/-CK3-Tax-Collection-Automation",
     "CAA_STEAM_URL": "https://steamcommunity.com/sharedfiles/filedetails/?id=3815689627",
-    "CAA_GITHUB_URL": "https://github.com/G4VV4KH/council_assignment_automation",
+    "CAA_GITHUB_URL": "https://github.com/G4VV4KH/-CK3-Council-Assignment-Automation",
     "CAA_PARADOX_URL": "https://mods.paradoxplaza.com/mods/162417/Any",
-    "CAA_NEXUS_URL": "https://www.nexusmods.com/crusaderkings3/mods/413"
+    "CAA_NEXUS_URL": "https://www.nexusmods.com/crusaderkings3/mods/413",
+    "CAA_CA_STEAM_URL": "https://steamcommunity.com/sharedfiles/filedetails/?id=3816373375",
+    "CAA_CA_PARADOX_URL": "https://mods.paradoxplaza.com/mods/162552/Any",
+    "CAA_CA_NEXUS_URL": "https://www.nexusmods.com/crusaderkings3/mods/414",
+    "CAA_CA_GITHUB_URL": "https://github.com/G4VV4KH/-CK3-Council-Assignment-Autopilot-Compatch",
+    "STRATEGIST_STEAM_URL": "https://steamcommunity.com/sharedfiles/filedetails/?id=3827659479",
+    "STRATEGIST_GITHUB_URL": "https://github.com/G4VV4KH/-CK3-Strategist-Assistant",
+    "STRATEGIST_PARADOX_URL": "https://mods.paradoxplaza.com/mods/165007/Any",
+    "STRATEGIST_NEXUS_URL": "https://www.nexusmods.com/crusaderkings3/mods/431",
+    "TITLE_DOMINATION_STEAM_URL": "https://steamcommunity.com/sharedfiles/filedetails/?id=3828276945",
+    "TITLE_DOMINATION_GITHUB_URL": "https://github.com/G4VV4KH/-CK3-Title-Domination",
+    "TITLE_DOMINATION_PARADOX_URL": "https://mods.paradoxplaza.com/mods/165141/Any",
+    "TITLE_DOMINATION_NEXUS_URL": "https://www.nexusmods.com/crusaderkings3/mods/434",
+    "ACCOLADE_WORKSHOP_STEAM_URL": "https://steamcommunity.com/sharedfiles/filedetails/?id=3836819350",
+    "ACCOLADE_WORKSHOP_GITHUB_URL": "https://github.com/G4VV4KH/-CK3-Accolade-Workshop",
+    "ACCOLADE_WORKSHOP_PARADOX_URL": "https://mods.paradoxplaza.com/mods/167282/Any",
+    "ACCOLADE_WORKSHOP_NEXUS_URL": "https://www.nexusmods.com/crusaderkings3/mods/443",
+    "TRAITOR_TRIALS_STEAM_URL": "https://steamcommunity.com/sharedfiles/filedetails/?id=3843236809",
+    "TRAITOR_TRIALS_GITHUB_URL": "https://github.com/G4VV4KH/-CK3-Traitor-Trials",
+    "TRAITOR_TRIALS_NEXUS_URL": "https://www.nexusmods.com/crusaderkings3/mods/454",
+    "TRAITOR_TRIALS_PARADOX_URL": "https://mods.paradoxplaza.com/mods/168452/Any",
+    "STRATEGIST_ASSISTANT_NOMAD_AUTOREFILL_COMPATCH_STEAM_URL": "https://steamcommunity.com/sharedfiles/filedetails/?id=3846587662",
+    "STRATEGIST_ASSISTANT_NOMAD_AUTOREFILL_COMPATCH_NEXUS_URL": "https://www.nexusmods.com/crusaderkings3/mods/468",
+    "STRATEGIST_ASSISTANT_NOMAD_AUTOREFILL_COMPATCH_GITHUB_URL": "https://github.com/G4VV4KH/-CK3-Strategist-Assistant-Nomad-Autorefill-Compatch",
+    "STRATEGIST_ASSISTANT_NOMAD_AUTOREFILL_COMPATCH_PARADOX_URL": "https://mods.paradoxplaza.com/mods/169835/Any",
+    "SIEGE_REWORKED_STEAM_URL": "https://steamcommunity.com/sharedfiles/filedetails/?id=3847315392",
+    "SIEGE_REWORKED_GITHUB_URL": "https://github.com/G4VV4KH/-CK3-Siege-Reworked",
+    "SIEGE_REWORKED_PARADOX_URL": "https://mods.paradoxplaza.com/mods/170008/Any",
+    "SIEGE_REWORKED_NEXUS_URL": "https://www.nexusmods.com/crusaderkings3/mods/474"
   },
   "workshop_ids": {
     "parley": "3811090081",
@@ -49,7 +77,14 @@
     "court_automation": "3814028714",
     "nomad_autorefill": "3814793283",
     "tax_collection_automation": "3815381275",
-    "council_assignment_automation": "3815689627"
+    "council_assignment_automation": "3815689627",
+    "council_assignment_autopilot_compatch": "3816373375",
+    "strategist_assistant": "3827659479",
+    "title_domination": "3828276945",
+    "accolade_workshop": "3836819350",
+    "traitor_trials": "3843236809",
+    "strategist_assistant_nomad_autorefill_compatch": "3846587662",
+    "siege_reworked": "3847315392"
   },
   "github_remotes": {
     "parley": "https://github.com/G4VV4KH/-CK3-Parley-The-Negotiating-Table.git",
@@ -60,7 +95,14 @@
     "court_automation": "https://github.com/G4VV4KH/-CK3-Court-Automation.git",
     "nomad_autorefill": "https://github.com/G4VV4KH/-CK3-Nomad-Autorefill.git",
     "tax_collection_automation": "https://github.com/G4VV4KH/-CK3-Tax-Collection-Automation.git",
-    "council_assignment_automation": "https://github.com/G4VV4KH/council_assignment_automation.git"
+    "council_assignment_automation": "https://github.com/G4VV4KH/-CK3-Council-Assignment-Automation.git",
+    "council_assignment_autopilot_compatch": "https://github.com/G4VV4KH/-CK3-Council-Assignment-Autopilot-Compatch.git",
+    "strategist_assistant": "https://github.com/G4VV4KH/-CK3-Strategist-Assistant.git",
+    "title_domination": "https://github.com/G4VV4KH/-CK3-Title-Domination.git",
+    "accolade_workshop": "https://github.com/G4VV4KH/-CK3-Accolade-Workshop.git",
+    "traitor_trials": "https://github.com/G4VV4KH/-CK3-Traitor-Trials.git",
+    "strategist_assistant_nomad_autorefill_compatch": "https://github.com/G4VV4KH/-CK3-Strategist-Assistant-Nomad-Autorefill-Compatch.git",
+    "siege_reworked": "https://github.com/G4VV4KH/-CK3-Siege-Reworked.git"
   },
-  "notes": "The previous seven-member publication workflow closed on 2026-10-08 at 03:29 UTC. The eight-member CAA family now has all 32 public descriptions verified in Chrome; 16 Steam/GitHub API description/source byte checks remain distinct from rendered-description verification. CAA Nexus 413 and Paradox 162417 are published and browser-verified; their site-specific downloaded ZIP bytes remain NOT_VERIFIED. Related-mod links remain assigned Steam URLs. Historical native/runtime/archive evidence, held AGOT and gameplay-feedback limits remain separate."
+  "notes": "Published maintained family. See publication-review/siege-reworked-0.1.0-family for the Siege Reworked metadata revision."
 }

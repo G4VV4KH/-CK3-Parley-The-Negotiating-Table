@@ -740,6 +740,18 @@ tnt_ai_offer_try_effect = {
 		# AI who is neither his neighbour nor his realm-mate lands here.
 		# See tnt_3b_log.txt L3.
 		if = {
+			limit = { has_game_rule = tnt_role_terms_on NOT = { exists = scope:tnt_ai_target } }
+			random_player = {
+				limit = {
+					NOT = { has_variable = tnt_partner }
+					is_within_diplo_range = { CHARACTER = root }
+					tnt_role_any_valid_trigger = { OTHER = root }
+				}
+				save_scope_value_as = { name = tnt_role_envoi value = 1 }
+				save_scope_as = tnt_ai_target
+			}
+		}
+		if = {
 			limit = { NOT = { exists = scope:tnt_ai_target } }
 			tnt_log_nocand_effect = yes
 		}
@@ -753,7 +765,7 @@ tnt_ai_offer_try_effect = {
 				tnt_partner_valid_trigger = { CHARACTER = scope:tnt_ai_target }
 				scope:tnt_ai_target = {
 					is_ai = no
-					is_landed = yes
+					tnt_role_actor_trigger = yes
 					NOT = { exists = var:tnt_open }
 					NOT = { exists = var:tnt_partner }
 					trigger_if = {
@@ -979,7 +991,25 @@ tnt_ai_compose_offer_effect = {
 		# rulers is save pollution with no removal path). A draw happens at most
 		# once per 3+ years per AI, so the signal triggers are budgeted.
 		#===============================================================
+		if = {
+			limit = {
+				OR = {
+					tnt_role_special_participant_trigger = yes
+					var:tnt_partner ?= { tnt_role_special_participant_trigger = yes }
+					exists = scope:tnt_role_envoi
+				}
+			}
+			if = {
+				limit = { tnt_role_any_valid_trigger = { OTHER = root.var:tnt_partner } }
+				tnt_role_ai_choose_effect = yes
+			}
+		}
+		else = {
 		random_list = {
+			8 = {
+				trigger = { tnt_role_any_valid_trigger = { OTHER = root.var:tnt_partner } }
+				tnt_role_ai_choose_effect = yes
+			}
 			#--------------------------------------------------------------
 			# RETIRED - A1, THE PLAIN TEN-YEAR PACT. V13, USER ITEM 1.
 			#
@@ -4866,6 +4896,7 @@ tnt_ai_compose_offer_effect = {
 		# has moved the money. Diffing TERM against TERM2 for one pair in one year
 		# is the only way to see what the settle-up actually did - which is the
 		# question "is the AI pricing sanely" reduces to.
+		}
 		tnt_log_compose_effect = yes
 
 		# *** V17, USER ITEM 3 - AN ARCHETYPE-LESS DRAW MUST PRODUCE NO LETTER. ***

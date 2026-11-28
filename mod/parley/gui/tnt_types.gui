@@ -1500,6 +1500,16 @@ types TwdDiplomacy
 				text = "tnt_tt_autobalance"
 			}
 
+			text_multi = {
+				name = "tnt_ab_tt_unavailable"
+				using = DefaultTooltipText
+				layoutpolicy_horizontal = expanding
+				autoresize = yes
+				max_width = 340
+				visible = "[Not(TntValid('tnt_autobalance_tooltip'))]"
+				raw_text = "[TntTip('tnt_autobalance_tooltip')]"
+			}
+
 			### 1 - balanced. The offer was moved, up or down, to the minimum he
 			### will sign.
 			text_multi = {
@@ -1536,6 +1546,15 @@ types TwdDiplomacy
 				max_width = 340
 				text = "tnt_ab_state_unreachable"
 				visible = "[EqualTo_CFixedPoint( TntNum('tnt_ab_state'), '(CFixedPoint)3' )]"
+			}
+			text_multi = {
+				name = "tnt_ab_tt_closest"
+				using = DefaultTooltipText
+				layoutpolicy_horizontal = expanding
+				autoresize = yes
+				max_width = 340
+				text = "tnt_ab_state_closest"
+				visible = "[EqualTo_CFixedPoint( TntNum('tnt_ab_state'), '(CFixedPoint)4' )]"
 			}
 		}
 	}
@@ -1779,6 +1798,7 @@ types TwdDiplomacy
 				parentanchor = vcenter|right
 				position = { -8 0 }
 				text = "tnt_autobalance_btn"
+				enabled = "[TntValid('tnt_autobalance_tooltip')]"
 				onclick = "[TntExec('tnt_autobalance')]"
 
 				using = tooltip_es

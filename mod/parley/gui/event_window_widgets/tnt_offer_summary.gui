@@ -285,6 +285,10 @@ vbox = {
 		layoutpolicy_horizontal = expanding
 		margin_left = 3
 		spacing = 1
+		ignoreinvisible = yes
+
+		tnt_role_letter_r = {}
+		tnt_role_letter_p = {}
 
 		### EVERY TERM AN ARCHETYPE OR THE BALANCER CAN WRITE HAS A ROW HERE, and
 		### that completeness is the point of this block, not a nicety. The letter

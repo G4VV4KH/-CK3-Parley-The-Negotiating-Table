@@ -1,0 +1,300 @@
+﻿tnt_role_clear_selection_effect = {
+	remove_variable = tnt_role_charter_p
+	remove_variable = tnt_role_camp_p
+	remove_variable = tnt_role_city_p
+	remove_variable = tnt_role_family_p
+	remove_variable = tnt_role_clergy_p
+	remove_variable = tnt_role_merit_p
+	remove_variable = tnt_role_charter_r
+	remove_variable = tnt_role_camp_r
+	remove_variable = tnt_role_city_r
+	remove_variable = tnt_role_family_r
+	remove_variable = tnt_role_clergy_r
+	remove_variable = tnt_role_merit_r
+}
+
+tnt_role_clear_gates_effect = {
+	remove_variable = tnt_role_show_charter_p
+	remove_variable = tnt_role_show_camp_p
+	remove_variable = tnt_role_show_city_p
+	remove_variable = tnt_role_show_family_p
+	remove_variable = tnt_role_show_clergy_p
+	remove_variable = tnt_role_show_merit_p
+	remove_variable = tnt_role_show_charter_r
+	remove_variable = tnt_role_show_camp_r
+	remove_variable = tnt_role_show_city_r
+	remove_variable = tnt_role_show_family_r
+	remove_variable = tnt_role_show_clergy_r
+	remove_variable = tnt_role_show_merit_r
+	remove_variable = tnt_role_show_p
+	remove_variable = tnt_role_show_r
+}
+
+tnt_role_refresh_effect = {
+	tnt_role_clear_gates_effect = yes
+	if = {
+		limit = { has_game_rule = tnt_role_terms_on var:tnt_partner ?= { is_ai = yes } }
+		# A character interaction on_send can have no event root. Both sides
+		# still come from the character who owns this negotiation window.
+		save_temporary_scope_as = tnt_role_table_owner
+		var:tnt_partner = { save_temporary_scope_as = tnt_role_table_partner }
+		if = { limit = { tnt_role_charter_visible_trigger = { OTHER = scope:tnt_role_table_partner } }
+			set_variable = { name = tnt_role_show_charter_p value = 1 }
+			set_variable = { name = tnt_role_show_p value = 1 }
+		}
+		if = { limit = { tnt_role_camp_visible_trigger = { OTHER = scope:tnt_role_table_partner } }
+			set_variable = { name = tnt_role_show_camp_p value = 1 }
+			set_variable = { name = tnt_role_show_p value = 1 }
+		}
+		if = { limit = { tnt_role_city_visible_trigger = { OTHER = scope:tnt_role_table_partner } }
+			set_variable = { name = tnt_role_show_city_p value = 1 }
+			set_variable = { name = tnt_role_show_p value = 1 }
+		}
+		if = { limit = { tnt_role_family_visible_trigger = { OTHER = scope:tnt_role_table_partner } }
+			set_variable = { name = tnt_role_show_family_p value = 1 }
+			set_variable = { name = tnt_role_show_p value = 1 }
+		}
+		if = { limit = { tnt_role_clergy_visible_trigger = { OTHER = scope:tnt_role_table_partner } }
+			set_variable = { name = tnt_role_show_clergy_p value = 1 }
+			set_variable = { name = tnt_role_show_p value = 1 }
+		}
+		if = { limit = { tnt_role_merit_visible_trigger = { OTHER = scope:tnt_role_table_partner } }
+			set_variable = { name = tnt_role_show_merit_p value = 1 }
+			set_variable = { name = tnt_role_show_p value = 1 }
+		}
+		if = { limit = { var:tnt_partner ?= { tnt_role_charter_visible_trigger = { OTHER = scope:tnt_role_table_owner } } }
+			set_variable = { name = tnt_role_show_charter_r value = 1 }
+			set_variable = { name = tnt_role_show_r value = 1 }
+		}
+		if = { limit = { var:tnt_partner ?= { tnt_role_camp_visible_trigger = { OTHER = scope:tnt_role_table_owner } } }
+			set_variable = { name = tnt_role_show_camp_r value = 1 }
+			set_variable = { name = tnt_role_show_r value = 1 }
+		}
+		if = { limit = { var:tnt_partner ?= { tnt_role_city_visible_trigger = { OTHER = scope:tnt_role_table_owner } } }
+			set_variable = { name = tnt_role_show_city_r value = 1 }
+			set_variable = { name = tnt_role_show_r value = 1 }
+		}
+		if = { limit = { var:tnt_partner ?= { tnt_role_family_visible_trigger = { OTHER = scope:tnt_role_table_owner } } }
+			set_variable = { name = tnt_role_show_family_r value = 1 }
+			set_variable = { name = tnt_role_show_r value = 1 }
+		}
+		if = { limit = { var:tnt_partner ?= { tnt_role_clergy_visible_trigger = { OTHER = scope:tnt_role_table_owner } } }
+			set_variable = { name = tnt_role_show_clergy_r value = 1 }
+			set_variable = { name = tnt_role_show_r value = 1 }
+		}
+		if = { limit = { var:tnt_partner ?= { tnt_role_merit_visible_trigger = { OTHER = scope:tnt_role_table_owner } } }
+			set_variable = { name = tnt_role_show_merit_r value = 1 }
+			set_variable = { name = tnt_role_show_r value = 1 }
+		}
+	}
+}
+
+tnt_role_dispatch_effect = {
+	if = {
+		limit = { has_variable = tnt_role_charter_p }
+		tnt_role_charter_effect = { OTHER = root.var:tnt_partner }
+	}
+	else_if = {
+		limit = { has_variable = tnt_role_camp_p }
+		tnt_role_camp_effect = { OTHER = root.var:tnt_partner }
+	}
+	else_if = {
+		limit = { has_variable = tnt_role_city_p }
+		tnt_role_city_effect = { OTHER = root.var:tnt_partner }
+	}
+	else_if = {
+		limit = { has_variable = tnt_role_family_p }
+		tnt_role_family_effect = { OTHER = root.var:tnt_partner }
+	}
+	else_if = {
+		limit = { has_variable = tnt_role_clergy_p }
+		tnt_role_clergy_effect = { OTHER = root.var:tnt_partner }
+	}
+	else_if = {
+		limit = { has_variable = tnt_role_merit_p }
+		tnt_role_merit_effect = { OTHER = root.var:tnt_partner }
+	}
+	else_if = {
+		limit = { has_variable = tnt_role_charter_r }
+		var:tnt_partner ?= { tnt_role_charter_effect = { OTHER = root } }
+	}
+	else_if = {
+		limit = { has_variable = tnt_role_camp_r }
+		var:tnt_partner ?= { tnt_role_camp_effect = { OTHER = root } }
+	}
+	else_if = {
+		limit = { has_variable = tnt_role_city_r }
+		var:tnt_partner ?= { tnt_role_city_effect = { OTHER = root } }
+	}
+	else_if = {
+		limit = { has_variable = tnt_role_family_r }
+		var:tnt_partner ?= { tnt_role_family_effect = { OTHER = root } }
+	}
+	else_if = {
+		limit = { has_variable = tnt_role_clergy_r }
+		var:tnt_partner ?= { tnt_role_clergy_effect = { OTHER = root } }
+	}
+	else_if = {
+		limit = { has_variable = tnt_role_merit_r }
+		var:tnt_partner ?= { tnt_role_merit_effect = { OTHER = root } }
+	}
+}
+
+tnt_role_ai_choose_effect = {
+	random_list = {
+		10 = {
+			trigger = { tnt_role_charter_valid_trigger = { OTHER = root.var:tnt_partner } }
+			modifier = { factor = 0.5 tnt_role_charter_p_percent_value < 50 }
+			set_variable = { name = tnt_role_charter_p value = 1 }
+			set_variable = { name = tnt_ai_offer_arch value = 22 days = 200 }
+			set_variable = { name = tnt_ai_goal value = 0 days = 200 }
+		}
+		10 = {
+			trigger = { var:tnt_partner ?= { tnt_role_charter_valid_trigger = { OTHER = root } } }
+			modifier = { factor = 0.5 tnt_role_charter_r_percent_value < 50 }
+			set_variable = { name = tnt_role_charter_r value = 1 }
+			set_variable = { name = tnt_ai_offer_arch value = 22 days = 200 }
+			set_variable = { name = tnt_ai_goal value = 0 days = 200 }
+		}
+		10 = {
+			trigger = { tnt_role_camp_valid_trigger = { OTHER = root.var:tnt_partner } }
+			modifier = { factor = 0.5 tnt_role_camp_p_percent_value < 50 }
+			set_variable = { name = tnt_role_camp_p value = 1 }
+			set_variable = { name = tnt_ai_offer_arch value = 22 days = 200 }
+			set_variable = { name = tnt_ai_goal value = 0 days = 200 }
+		}
+		10 = {
+			trigger = { var:tnt_partner ?= { tnt_role_camp_valid_trigger = { OTHER = root } } }
+			modifier = { factor = 0.5 tnt_role_camp_r_percent_value < 50 }
+			set_variable = { name = tnt_role_camp_r value = 1 }
+			set_variable = { name = tnt_ai_offer_arch value = 22 days = 200 }
+			set_variable = { name = tnt_ai_goal value = 0 days = 200 }
+		}
+		10 = {
+			trigger = { tnt_role_city_valid_trigger = { OTHER = root.var:tnt_partner } }
+			modifier = { factor = 0.5 tnt_role_city_p_percent_value < 50 }
+			set_variable = { name = tnt_role_city_p value = 1 }
+			set_variable = { name = tnt_ai_offer_arch value = 22 days = 200 }
+			set_variable = { name = tnt_ai_goal value = 0 days = 200 }
+		}
+		10 = {
+			trigger = { var:tnt_partner ?= { tnt_role_city_valid_trigger = { OTHER = root } } }
+			modifier = { factor = 0.5 tnt_role_city_r_percent_value < 50 }
+			set_variable = { name = tnt_role_city_r value = 1 }
+			set_variable = { name = tnt_ai_offer_arch value = 22 days = 200 }
+			set_variable = { name = tnt_ai_goal value = 0 days = 200 }
+		}
+		10 = {
+			trigger = { tnt_role_family_valid_trigger = { OTHER = root.var:tnt_partner } }
+			modifier = { factor = 0.5 tnt_role_family_p_percent_value < 50 }
+			set_variable = { name = tnt_role_family_p value = 1 }
+			set_variable = { name = tnt_ai_offer_arch value = 22 days = 200 }
+			set_variable = { name = tnt_ai_goal value = 0 days = 200 }
+		}
+		10 = {
+			trigger = { var:tnt_partner ?= { tnt_role_family_valid_trigger = { OTHER = root } } }
+			modifier = { factor = 0.5 tnt_role_family_r_percent_value < 50 }
+			set_variable = { name = tnt_role_family_r value = 1 }
+			set_variable = { name = tnt_ai_offer_arch value = 22 days = 200 }
+			set_variable = { name = tnt_ai_goal value = 0 days = 200 }
+		}
+		10 = {
+			trigger = { tnt_role_clergy_valid_trigger = { OTHER = root.var:tnt_partner } }
+			modifier = { factor = 0.5 tnt_role_clergy_p_percent_value < 50 }
+			set_variable = { name = tnt_role_clergy_p value = 1 }
+			set_variable = { name = tnt_ai_offer_arch value = 22 days = 200 }
+			set_variable = { name = tnt_ai_goal value = 0 days = 200 }
+		}
+		10 = {
+			trigger = { var:tnt_partner ?= { tnt_role_clergy_valid_trigger = { OTHER = root } } }
+			modifier = { factor = 0.5 tnt_role_clergy_r_percent_value < 50 }
+			set_variable = { name = tnt_role_clergy_r value = 1 }
+			set_variable = { name = tnt_ai_offer_arch value = 22 days = 200 }
+			set_variable = { name = tnt_ai_goal value = 0 days = 200 }
+		}
+		10 = {
+			trigger = { tnt_role_merit_valid_trigger = { OTHER = root.var:tnt_partner } }
+			modifier = { factor = 0.5 tnt_role_merit_p_percent_value < 50 }
+			set_variable = { name = tnt_role_merit_p value = 1 }
+			set_variable = { name = tnt_ai_offer_arch value = 22 days = 200 }
+			set_variable = { name = tnt_ai_goal value = 0 days = 200 }
+		}
+		10 = {
+			trigger = { var:tnt_partner ?= { tnt_role_merit_valid_trigger = { OTHER = root } } }
+			modifier = { factor = 0.5 tnt_role_merit_r_percent_value < 50 }
+			set_variable = { name = tnt_role_merit_r value = 1 }
+			set_variable = { name = tnt_ai_offer_arch value = 22 days = 200 }
+			set_variable = { name = tnt_ai_goal value = 0 days = 200 }
+		}
+	}
+}
+
+tnt_role_world_deal_effect = {
+	if = {
+		limit = {
+			has_game_rule = tnt_role_terms_on
+			NOT = { has_game_rule = tnt_ai_treaties_off }
+			is_ai = yes
+			NOT = { has_variable = tnt_partner }
+			scope:recipient = {
+				is_ai = yes
+				NOT = { has_variable = tnt_partner }
+				NOT = { is_at_war_with = root }
+			}
+		}
+		set_variable = { name = tnt_partner value = scope:recipient }
+		tnt_role_ai_choose_effect = yes
+		if = {
+			limit = { tnt_role_count_value = 1 }
+			tnt_ai_pricebalance_effect = { MARGIN = 1 CEILING = 1 }
+			scope:recipient = { save_scope_as = tnt_deal_partner }
+			if = {
+				limit = { tnt_ai_accept_value > 0 tnt_deal_preflight_trigger = { PLAYER = root PARTNER = scope:recipient } }
+				tnt_apply_deal_effect = yes
+				if = {
+					limit = { var:tnt_result ?= 1 }
+					tnt_ai_world_cooldown_effect = { A = root B = scope:recipient }
+				}
+			}
+		}
+		tnt_close_window_effect = yes
+	}
+}
+
+# A company negotiates with its own patron. A captain can serve a belligerent
+# local ruler or that ruler's sovereign. These scopes avoid a global character scan.
+tnt_role_world_special_pair_effect = {
+	if = {
+		limit = { government_has_flag = government_is_merchant }
+		suzerain ?= {
+			if = {
+				limit = { is_ai = yes NOT = { has_variable = tnt_ai_world_cd } tnt_role_charter_valid_trigger = { OTHER = root } }
+				save_temporary_scope_as = tnt_role_world_contact
+			}
+		}
+	}
+	else_if = {
+		limit = { government_has_flag = government_is_landless_adventurer }
+		location.county.holder ?= {
+			save_temporary_scope_as = tnt_role_local_ruler
+			if = {
+				limit = { is_ai = yes NOT = { has_variable = tnt_ai_world_cd } root = { tnt_role_camp_valid_trigger = { OTHER = scope:tnt_role_local_ruler } } }
+				save_temporary_scope_as = tnt_role_world_contact
+			}
+			else = {
+				top_liege ?= {
+					save_temporary_scope_as = tnt_role_sovereign
+					if = {
+						limit = { is_ai = yes NOT = { has_variable = tnt_ai_world_cd } root = { tnt_role_camp_valid_trigger = { OTHER = scope:tnt_role_sovereign } } }
+						save_temporary_scope_as = tnt_role_world_contact
+					}
+				}
+			}
+		}
+	}
+	scope:tnt_role_world_contact ?= { save_temporary_scope_as = recipient }
+	if = {
+		limit = { exists = scope:tnt_role_world_contact NOT = { any_player = { var:tnt_partner ?= root } } }
+		tnt_role_world_deal_effect = yes
+	}
+}

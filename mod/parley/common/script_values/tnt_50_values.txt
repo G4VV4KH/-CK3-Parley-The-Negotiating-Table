@@ -2364,6 +2364,7 @@ tnt_gain_total_value = {
 	# RETIRED with the prisoner terms (tombstone: E22 in tnt_32_apply.txt).
 	#	add = tnt_val_prisoners_p_value
 	add = tnt_val_hook_p_value
+	add = tnt_role_p_base_value
 	add = tnt_val_artifact_p_value
 	# RETIRED with the non-aggression term (tombstone: E25 in tnt_32_apply.txt).
 	#	add = tnt_val_nonwar_p_value
@@ -2675,6 +2676,7 @@ tnt_loss_total_value = {
 	# RETIRED with the prisoner terms (tombstone: E22 in tnt_32_apply.txt).
 	#	add = tnt_val_prisoners_r_value
 	add = tnt_val_hook_r_value
+	add = tnt_role_r_base_value
 	add = tnt_val_artifact_r_value
 	# RETIRED with the non-aggression term (tombstone: E25 in tnt_32_apply.txt).
 	#	add = tnt_val_nonwar_r_value
@@ -2752,6 +2754,8 @@ tnt_loss_total_value = {
 ###############################################################################
 tnt_balance_value = {
 	value = { value = 0  desc = tnt_bd_base }
+	add = tnt_role_p_base_value
+	subtract = tnt_role_r_base_value
 
 	# ---- what the partner GAINS (the player's column) : positive ----------
 	if = {
@@ -4177,6 +4181,7 @@ tnt_items_count_value = {
 	# `if = { limit = { tnt_count_sel_<x>_value > 0 }  add = 1 }` rows are an
 	# equivalent substitute for the gate and a different answer for the readout.
 	add = tnt_count_sel_all_value
+	add = tnt_role_count_value
 
 	# ---- item 2.5, the nine obligations: DELIBERATELY NOT COUNTED -----------
 	# The deal item is the FEALTY, counted once by the two tnt_vassal_* rows above;

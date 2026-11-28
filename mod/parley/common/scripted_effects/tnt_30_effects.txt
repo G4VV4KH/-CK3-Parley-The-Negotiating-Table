@@ -270,6 +270,9 @@ tnt_open_window_effect = {
 # permanent record of concluded deals and is deliberately preserved.
 ########################################################################
 tnt_close_window_effect = {
+	tnt_role_clear_gates_effect = yes
+	remove_variable = tnt_role_expanded_p
+	remove_variable = tnt_role_expanded_r
 	tnt_reset_offer_effect = yes
 	tnt_clear_lists_effect = yes
 
@@ -623,6 +626,7 @@ tnt_refresh_v2_mirrors_effect = {
 # ======================================================================
 ########################################################################
 tnt_refresh_show_gates_effect = {
+	tnt_role_refresh_effect = yes
 	# One conversion, thirty-five uses. The gates take a saved scope rather
 	# than a dotted var: path because every other partner-side effect in this
 	# mod does (tnt_31_lists.txt:116), and because a dotted path as a
@@ -911,6 +915,7 @@ tnt_set_show_gate_effect = {
 # (clear_loanee_variables_effect).
 ########################################################################
 tnt_reset_offer_effect = {
+	tnt_role_clear_selection_effect = yes
 	# --- the 12 items the player offers (left column) -----------------
 	remove_variable = tnt_gold_p
 	# RETIRED V13, USER ITEM 1 (ruling E0). The alliance, the truce and the granted

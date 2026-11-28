@@ -1,0 +1,93 @@
+﻿# Evaluate on the giver of the named service, with scope:tnt_role_receiver
+# bound to its beneficiary. These are quotes only. run_interaction performs
+# the actual payment. Mirror the inline prestige fee in GDP's grant action.
+tnt_role_charter_gold_cost_value = 25
+
+tnt_role_charter_prestige_cost_value = {
+	value = 0
+	if = {
+		limit = { highest_held_title_tier = tier_hegemony }
+		if = {
+			limit = { scope:tnt_role_receiver = { has_realm_law = company_size_small } }
+			add = monumental_prestige_value
+		}
+		else_if = {
+			limit = { scope:tnt_role_receiver = { has_realm_law = company_size_medium } }
+			add = massive_prestige_value
+		}
+		else_if = {
+			limit = { scope:tnt_role_receiver = { has_realm_law = company_size_large } }
+			add = medium_prestige_value
+		}
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_empire }
+		if = {
+			limit = { scope:tnt_role_receiver = { has_realm_law = company_size_small } }
+			add = major_prestige_value
+		}
+		else_if = {
+			limit = { scope:tnt_role_receiver = { has_realm_law = company_size_medium } }
+			add = medium_prestige_value
+		}
+		else_if = {
+			limit = { scope:tnt_role_receiver = { has_realm_law = company_size_large } }
+			add = minor_prestige_value
+		}
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_kingdom }
+		if = {
+			limit = { scope:tnt_role_receiver = { has_realm_law = company_size_small } }
+			add = medium_prestige_value
+		}
+		else_if = {
+			limit = { scope:tnt_role_receiver = { has_realm_law = company_size_medium } }
+			add = minor_prestige_value
+		}
+	}
+}
+
+# Same arithmetic as ep3_hire_laamp_mercs_cost_value (07_ep3_values). The
+# native value reads actor/recipient, which may be permanent in a GUI or letter
+# and reversed for a requested hire. Price the captain and actual employer
+# explicitly to preserve the live deal's participants.
+tnt_role_camp_fee_value = {
+	value = current_military_strength
+	divide = 20
+	min = scope:tnt_role_receiver.minor_gold_value
+	multiply = {
+		value = 0
+		scope:tnt_role_receiver = {
+			every_character_war = {
+				limit = { is_war_leader = scope:tnt_role_receiver }
+				add = 1
+			}
+		}
+		min = 1
+	}
+	if = {
+		limit = { domicile ?= { has_domicile_parameter = camp_improved_mercenary_contract_rewards } }
+		multiply = camp_improved_mercenary_contract_rewards_value
+	}
+	if = {
+		limit = { has_perk = hard_rule_perk }
+		multiply = adventurer_hard_rule_contract_rewards_value
+	}
+}
+
+tnt_role_camp_gold_cost_value = {
+	value = 0
+	if = {
+		limit = { scope:tnt_role_receiver = { has_treasury = no } }
+		add = tnt_role_camp_fee_value
+	}
+}
+
+tnt_role_camp_treasury_cost_value = {
+	value = 0
+	if = {
+		limit = { scope:tnt_role_receiver = { has_treasury = yes } }
+		add = tnt_role_camp_fee_value
+	}
+}

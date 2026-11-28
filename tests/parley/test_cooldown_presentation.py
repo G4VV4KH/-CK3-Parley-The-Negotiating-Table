@@ -79,7 +79,13 @@ class CooldownPresentationTests(unittest.TestCase):
 
     def test_three_ui_surfaces_and_no_dynamic_buildtooltip_reason(self):
         gui = (SOURCE / 'gui/tnt_diplomacy_window.gui').read_text(encoding='utf-8-sig')
-        self.assertIn("[TntTip('tnt_threat_p_toggle')][GetPlayer.Custom('TntThreatCooldownStatus')]", gui)
+        expected_tooltip = (
+            "[Select_CString( TntOn('tnt_threat_p'), Localize('tnt_btn_remove_term'),"
+            " Select_CString( TntValid('tnt_threat_p_toggle'), Localize('tnt_btn_add_term'),"
+            " TntTip('tnt_threat_p_toggle') ) )][GetPlayer.Custom('TntThreatCooldownStatus')]"
+        )
+        tooltip_blocks = re.findall(r'blockoverride "tnt_toggle_tooltip"\s*\{\s*tooltip = "([^"]+)"', gui)
+        self.assertEqual([value for value in tooltip_blocks if "TntThreatCooldownStatus" in value], [expected_tooltip])
         self.assertIn("[GetPlayer.Custom('TntThreatRowSubtitle')]", gui)
         subtitle = gui.split("[GetPlayer.Custom('TntThreatRowSubtitle')]", 1)[0][-130:]
         self.assertIn('visible = yes', subtitle)
@@ -97,6 +103,7 @@ class CooldownPresentationTests(unittest.TestCase):
             self.assertNotRegex(loc['tnt_err_threat_cooldown'], r'[\[\]$#]')
             self.assertIn(DAYS, loc['tnt_threat_cooldown_status'])
             self.assertIn(EXPIRY_DATE, loc['tnt_threat_cooldown_status'])
+            self.assertIn('15', loc['tnt_err_threat_recent'], path)
             self.assertEqual(loc['NOT_tnt_err_hatred'], loc['tnt_err_hatred'])
             self.assertEqual(loc['tnt_threat_cooldown_empty'], '')
             if path.parent.name == 'russian':

@@ -690,6 +690,7 @@ types TwdPanels
 			name = "tnt_sheet_head_p"
 			blockoverride "tnt_sheet_group_label" { text = "tnt_sheet_you_give" }
 		}
+		tnt_role_sheet_p = {}
 
 		tnt_sheet_row = {
 			name = "tnt_sheet_gold_p"
@@ -1579,6 +1580,7 @@ types TwdPanels
 			name = "tnt_sheet_head_r"
 			blockoverride "tnt_sheet_group_label" { text = "tnt_sheet_they_give" }
 		}
+		tnt_role_sheet_r = {}
 
 		tnt_sheet_row = {
 			name = "tnt_sheet_gold_r"

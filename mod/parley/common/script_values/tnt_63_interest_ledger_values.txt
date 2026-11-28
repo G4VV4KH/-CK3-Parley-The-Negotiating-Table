@@ -866,6 +866,7 @@ tnt_interest_gain_base_value = {
 	add = tnt_interest_indep_p_base_value
 	add = tnt_interest_hostage_p_base_value
 	add = tnt_interest_hook_p_base_value
+	add = tnt_role_p_base_value
 	add = tnt_interest_marriage_p_base_value
 	# Alliance is a marriage consequence, not a resurrected negotiable term.
 	add = tnt_val_alliance_p_value
@@ -895,6 +896,7 @@ tnt_interest_gain_adjusted_value = {
 	add = tnt_interest_indep_p_adjusted_value
 	add = tnt_interest_hostage_p_adjusted_value
 	add = tnt_interest_hook_p_adjusted_value
+	add = tnt_role_p_adjusted_value
 	add = tnt_interest_marriage_p_adjusted_value
 	# Alliance is a marriage consequence, not a resurrected negotiable term.
 	add = tnt_val_alliance_p_value
@@ -933,6 +935,7 @@ tnt_interest_loss_base_value = {
 	add = tnt_interest_indep_r_base_value
 	add = tnt_interest_hostage_r_base_value
 	add = tnt_interest_hook_r_base_value
+	add = tnt_role_r_base_value
 	add = tnt_interest_marriage_r_base_value
 	round = yes
 }
@@ -951,6 +954,7 @@ tnt_interest_loss_adjusted_value = {
 	add = tnt_interest_indep_r_adjusted_value
 	add = tnt_interest_hostage_r_adjusted_value
 	add = tnt_interest_hook_r_adjusted_value
+	add = tnt_role_r_adjusted_value
 	add = tnt_interest_marriage_r_adjusted_value
 	round = yes
 }

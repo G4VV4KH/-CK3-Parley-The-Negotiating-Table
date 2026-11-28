@@ -205,11 +205,11 @@ tnt_partner_valid_trigger = {
 		# tnt_not_the_watch_trigger = { WHO = $CHARACTER$ }
 		$CHARACTER$ = {
 			is_alive = yes				# REAL: GAME\common\character_interactions\00_choose_favorite_interaction.txt:103; also 00_courtier_and_guest_interactions.txt:172
-			is_landed = yes				# REAL: GAME\common\character_interactions\00_character_interactions.txt:26 (offer_vassalization is_shown), :1401, :1406
-			NOR = {
-				government_has_flag = cannot_be_vassal_or_liege			# REAL: GAME\common\character_interactions\00_character_interactions.txt:47, :1408
-				government_has_flag = government_is_landless_adventurer	# REAL: GAME\common\character_interactions\00_character_interactions.txt:1431
-			}
+			tnt_role_recipient_trigger = yes
+		}
+		trigger_if = {
+			limit = { OR = { tnt_role_landless_office_trigger = yes $CHARACTER$ = { tnt_role_landless_office_trigger = yes } } }
+			tnt_role_office_pair_trigger = { OTHER = $CHARACTER$ }
 		}
 	}
 	trigger_else = { always = no }

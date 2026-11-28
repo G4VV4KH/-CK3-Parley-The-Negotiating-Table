@@ -5,6 +5,8 @@ from pathlib import Path
 import re
 import unittest
 
+from audit_tooltip_localization import LANGUAGES, localization_files
+
 from test_autobalance import DEFAULT_SOURCE, parse
 from test_interest_advanced import CONTRACTS, TERMS, InterestWorld as AdvancedWorld
 from test_interest_currency import CURRENCIES, STRENGTHS, InterestWorld as CurrencyWorld
@@ -214,12 +216,12 @@ class PreviewIsolationTests(unittest.TestCase):
                 self.assertNotIn("tnt_interest_bd_" + reason, repr(preview[prefix + "_preview_percent_value"]))
                 self.assertIn("tnt_interest_bd_" + reason, repr(selected[prefix + "_percent_value"]))
                 self.assertNotIn("tnt_interest_bd_preview_", repr(selected[prefix + "_percent_value"]))
-        locales = list((DEFAULT_SOURCE / "localization").glob("*/*.yml"))
-        self.assertEqual(len(locales), 9)
-        for path in locales:
-            content = path.read_text(encoding="utf-8-sig")
+        locales = localization_files(DEFAULT_SOURCE)
+        self.assertEqual(set(locales), set(LANGUAGES))
+        for language, files in locales.items():
+            content = "\n".join(path.read_text(encoding="utf-8-sig") for path in files)
             for reason in ("receiving_demand", "surrender_reserve"):
-                self.assertEqual(len(re.findall(r'^ tnt_interest_bd_preview_' + reason + r':0 "[^\n]+"', content, re.M)), 1, path)
+                self.assertEqual(len(re.findall(r'^ tnt_interest_bd_preview_' + reason + r':0 "[^\n]+"', content, re.M)), 1, language)
 
 
 if __name__ == "__main__":

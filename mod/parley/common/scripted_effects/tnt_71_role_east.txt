@@ -1,0 +1,70 @@
+﻿# The native Bolster Governance interaction has mutually exclusive send flags
+# that run_interaction cannot set. Execute its guaranteed influence-funded
+# branch, including the shared blocker and success effect used by vanilla.
+tnt_role_family_effect = {
+	if = {
+		limit = { tnt_role_family_valid_trigger = { OTHER = $OTHER$ } }
+		save_scope_as = tnt_role_family_patron
+		$OTHER$ = {
+			save_scope_as = tnt_role_family_governor
+			save_scope_value_as = {
+				name = tnt_role_family_previous_stacks
+				value = tnt_role_family_efficiency_stacks_value
+			}
+		}
+		# The vanilla helper expects scope:actor and scope:recipient. Preserve
+		# the enclosing transaction's participants, including its AI-world pair.
+		scope:actor ?= { save_scope_as = tnt_role_family_outer_actor }
+		scope:recipient ?= { save_scope_as = tnt_role_family_outer_recipient }
+		scope:tnt_role_family_patron = { save_scope_as = actor }
+		scope:tnt_role_family_governor = {
+			save_scope_as = recipient
+			add_to_variable_list = { name = efficiency_boosters target = scope:actor years = 2 }
+		}
+		boost_governor_efficiency_success_effect = yes
+		if = {
+			limit = { tnt_role_family_done_trigger = { OTHER = scope:tnt_role_family_governor } }
+			change_influence = { value = tnt_role_family_influence_cost_value multiply = -1 }
+		}
+		clear_saved_scope = actor
+		clear_saved_scope = recipient
+		scope:tnt_role_family_outer_actor ?= { save_scope_as = actor }
+		scope:tnt_role_family_outer_recipient ?= { save_scope_as = recipient }
+		clear_saved_scope = tnt_role_family_outer_actor
+		clear_saved_scope = tnt_role_family_outer_recipient
+	}
+}
+
+tnt_role_clergy_effect = {
+	if = {
+		limit = { tnt_role_clergy_valid_trigger = { OTHER = $OTHER$ } }
+		save_scope_value_as = { name = tnt_role_clergy_before value = piety }
+		save_scope_value_as = { name = tnt_role_clergy_fee value = tnt_role_clergy_piety_cost_value }
+		run_interaction = {
+			interaction = lift_excommunication_interaction
+			actor = this
+			recipient = $OTHER$
+			redirect = no
+			execute_threshold = accept
+		}
+		# Direct execution in Florin lifts the trait but skips the interaction
+		# window's payment. Charge only when no charge took place natively.
+		if = {
+			limit = {
+				tnt_role_clergy_done_trigger = { OTHER = $OTHER$ }
+				piety = scope:tnt_role_clergy_before
+			}
+			add_piety = { value = scope:tnt_role_clergy_fee multiply = -1 }
+		}
+	}
+}
+
+tnt_role_merit_effect = {
+	run_interaction = {
+		interaction = set_favored_minister_interaction
+		actor = this
+		recipient = $OTHER$
+		redirect = no
+		execute_threshold = accept
+	}
+}

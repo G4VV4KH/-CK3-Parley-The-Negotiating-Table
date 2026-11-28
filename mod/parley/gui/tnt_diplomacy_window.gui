@@ -395,6 +395,8 @@ window = {
 
 				blockoverride "tnt_column_rows"
 				{
+					tnt_role_section_p = {}
+
 					####################################################
 					### HOW EVERY ROW BELOW IS GATED - read this once.
 					###
@@ -503,7 +505,7 @@ window = {
 								blockoverride "tnt_stepper_text"       { text = "[TntNum('tnt_gold_p')|0]" }
 								blockoverride "tnt_stepper_tt_minus"   { tooltip = "tnt_stepper_tt" }
 								blockoverride "tnt_stepper_tt_plus"    { tooltip = "[Select_CString( TntValid('tnt_gold_p_add'), Localize('tnt_stepper_tt'), TntTip('tnt_gold_p_add') )]" }
-								blockoverride "tnt_stepper_preset_open" { onclick = "[GetVariableSystem.Set( 'tnt_preset_menu', 'gold_p' )]" enabled = "[TntValid('tnt_gold_p_add')]" tooltip = "[TntTip('tnt_gold_p_add')]" }
+								blockoverride "tnt_stepper_preset_open" { onclick = "[GetVariableSystem.Set( 'tnt_preset_menu', 'gold_p' )]" enabled = "[TntValid('tnt_gold_p_add')]" tooltip = "[Select_CString( TntValid('tnt_gold_p_add'), Localize('tnt_tt_preset_open'), TntTip('tnt_gold_p_add') )]" }
 							}
 						}
 					}
@@ -587,7 +589,7 @@ window = {
 								blockoverride "tnt_stepper_text"       { text = "[TntNum('tnt_prestige_p')|0]" }
 								blockoverride "tnt_stepper_tt_minus"   { tooltip = "tnt_stepper_prestige_tt" }
 								blockoverride "tnt_stepper_tt_plus"    { tooltip = "[Select_CString( TntValid('tnt_prestige_p_add'), Localize('tnt_stepper_prestige_tt'), TntTip('tnt_prestige_p_add') )]" }
-								blockoverride "tnt_stepper_preset_open" { onclick = "[GetVariableSystem.Set( 'tnt_preset_menu', 'prestige_p' )]" enabled = "[TntValid('tnt_prestige_p_add')]" tooltip = "[TntTip('tnt_prestige_p_add')]" }
+								blockoverride "tnt_stepper_preset_open" { onclick = "[GetVariableSystem.Set( 'tnt_preset_menu', 'prestige_p' )]" enabled = "[TntValid('tnt_prestige_p_add')]" tooltip = "[Select_CString( TntValid('tnt_prestige_p_add'), Localize('tnt_tt_preset_open'), TntTip('tnt_prestige_p_add') )]" }
 							}
 						}
 					}
@@ -647,7 +649,7 @@ window = {
 								blockoverride "tnt_stepper_text"       { text = "[TntNum('tnt_piety_p')|0]" }
 								blockoverride "tnt_stepper_tt_minus"   { tooltip = "tnt_stepper_piety_tt" }
 								blockoverride "tnt_stepper_tt_plus"    { tooltip = "[Select_CString( TntValid('tnt_piety_p_add'), Localize('tnt_stepper_piety_tt'), TntTip('tnt_piety_p_add') )]" }
-								blockoverride "tnt_stepper_preset_open" { onclick = "[GetVariableSystem.Set( 'tnt_preset_menu', 'piety_p' )]" enabled = "[TntValid('tnt_piety_p_add')]" tooltip = "[TntTip('tnt_piety_p_add')]" }
+								blockoverride "tnt_stepper_preset_open" { onclick = "[GetVariableSystem.Set( 'tnt_preset_menu', 'piety_p' )]" enabled = "[TntValid('tnt_piety_p_add')]" tooltip = "[Select_CString( TntValid('tnt_piety_p_add'), Localize('tnt_tt_preset_open'), TntTip('tnt_piety_p_add') )]" }
 							}
 						}
 					}
@@ -846,7 +848,7 @@ window = {
 						blockoverride "tnt_toggle_sgui"    { onclick = "[TntExec('tnt_marriage_p_toggle')]" }
 						blockoverride "tnt_toggle_var"     { checked = "[TntOn('tnt_marriage_p')]" }
 						blockoverride "tnt_toggle_enabled" { enabled = "[TntValid('tnt_marriage_p_toggle')]" }
-						blockoverride "tnt_toggle_tooltip" { tooltip = "[TntTip('tnt_marriage_p_toggle')]" }
+						blockoverride "tnt_toggle_tooltip" { tooltip = "[Select_CString( TntValid('tnt_marriage_p_toggle'), Localize('tnt_item_marriage_desc'), TntTip('tnt_marriage_p_toggle') )]" }
 					}
 
 					### 5b - THE GRAND-WEDDING PROMISE   (V3 ITERATION 4)
@@ -976,7 +978,7 @@ window = {
 						blockoverride "tnt_picker_clear_state"   { visible = "[TntAny('tnt_sel_title_p')]" }
 						blockoverride "tnt_picker_open_sgui"     { onclick = "[TntExec('tnt_multi_title_p_open')]" }
 						blockoverride "tnt_picker_open_enabled"  { enabled = "[TntValid('tnt_multi_title_p_open')]" }
-						blockoverride "tnt_picker_open_tooltip"  { tooltip = "[TntTip('tnt_multi_title_p_open')]" }
+						blockoverride "tnt_picker_open_tooltip"  { tooltip = "[Select_CString( TntValid('tnt_multi_title_p_open'), Localize('tnt_picker_title_title'), TntTip('tnt_multi_title_p_open') )]" }
 						blockoverride "tnt_picker_clear_sgui"    { onclick = "[TntExec('tnt_sel_title_p_clear')]" }
 					}
 
@@ -1315,6 +1317,7 @@ window = {
 								{
 									text = "[TntHookTier('tnt_hook_p')]"
 								}
+								blockoverride "tnt_hook_tier_tooltip" { tooltip = "[Select_CString( TntValid('tnt_hook_p_toggle'), Localize('tnt_stepper_hook_tt'), TntTip('tnt_hook_p_toggle') )]" }
 							}
 						}
 					}
@@ -1382,6 +1385,7 @@ window = {
 						blockoverride "tnt_picker_open_state"  { visible = "[TntNone('tnt_sel_artifact_p')]" }
 						blockoverride "tnt_picker_clear_state" { visible = "[TntAny('tnt_sel_artifact_p')]" }
 						blockoverride "tnt_picker_open_sgui"   { onclick = "[TntExec('tnt_multi_artifact_p_open')]" }
+						blockoverride "tnt_picker_open_tooltip" { tooltip = "tnt_picker_title_artifact" }
 						blockoverride "tnt_picker_clear_sgui"  { onclick = "[TntExec('tnt_sel_artifact_p_clear')]" }
 					}
 
@@ -1513,7 +1517,7 @@ window = {
 						blockoverride "tnt_toggle_sgui"    { onclick = "[TntExec('tnt_vassal_p_toggle')]" }
 						blockoverride "tnt_toggle_var"     { checked = "[TntOn('tnt_vassal_p')]" }
 						blockoverride "tnt_toggle_enabled" { enabled = "[TntValid('tnt_vassal_p_toggle')]" }
-						blockoverride "tnt_toggle_tooltip" { tooltip = "[TntTip('tnt_vassal_p_toggle')]" }
+						blockoverride "tnt_toggle_tooltip" { tooltip = "[Select_CString( TntValid('tnt_vassal_p_toggle'), Localize('tnt_item_vassal_desc'), TntTip('tnt_vassal_p_toggle') )]" }
 					}
 
 					####################################################
@@ -1606,7 +1610,7 @@ window = {
 						### the answer E33 caches once per open/refresh
 						### (tnt_30_effects.txt), so this line costs a map lookup.
 						blockoverride "tnt_toggle_enabled" { enabled = "[TntValid('tnt_indep_p_toggle')]" }
-						blockoverride "tnt_toggle_tooltip" { tooltip = "[TntTip('tnt_indep_p_toggle')]" }
+						blockoverride "tnt_toggle_tooltip" { tooltip = "[Select_CString( TntValid('tnt_indep_p_toggle'), Localize('tnt_item_indep_desc'), TntTip('tnt_indep_p_toggle') )]" }
 					}
 
 					### 16 - HOSTAGES (single character, panel at overlay index 16)
@@ -1671,7 +1675,7 @@ window = {
 						blockoverride "tnt_picker_clear_state"  { visible = "[TntVar('tnt_hostage_p').Char.IsValid]" }
 						blockoverride "tnt_picker_open_sgui"    { onclick = "[TntExec('tnt_pick_hostage_p_open')]" }
 						blockoverride "tnt_picker_open_enabled" { enabled = "[TntValid('tnt_pick_hostage_p_open')]" }
-						blockoverride "tnt_picker_open_tooltip" { tooltip = "[TntTip('tnt_pick_hostage_p_open')]" }
+						blockoverride "tnt_picker_open_tooltip" { tooltip = "[Select_CString( TntValid('tnt_pick_hostage_p_open'), Localize('tnt_picker_title_hostage_p'), TntTip('tnt_pick_hostage_p_open') )]" }
 						blockoverride "tnt_picker_clear_sgui"   { onclick = "[TntExec('tnt_pick_hostage_p_clear')]" }
 					}
 
@@ -1827,7 +1831,7 @@ window = {
 						blockoverride "tnt_picker_clear_state"  { visible = "[TntAny('tnt_sel_courtier_p')]" }
 						blockoverride "tnt_picker_open_sgui"    { onclick = "[TntExec('tnt_multi_courtier_p_open')]" }
 						blockoverride "tnt_picker_open_enabled" { enabled = "[TntValid('tnt_multi_courtier_p_open')]" }
-						blockoverride "tnt_picker_open_tooltip" { tooltip = "[TntTip('tnt_multi_courtier_p_open')]" }
+						blockoverride "tnt_picker_open_tooltip" { tooltip = "[Select_CString( TntValid('tnt_multi_courtier_p_open'), Localize('tnt_picker_title_courtier_p'), TntTip('tnt_multi_courtier_p_open') )]" }
 						blockoverride "tnt_picker_clear_sgui"   { onclick = "[TntExec('tnt_sel_courtier_p_clear')]" }
 					}
 
@@ -1917,7 +1921,7 @@ window = {
 						blockoverride "tnt_picker_clear_state"  { visible = "[TntAny('tnt_sel_subject_p')]" }
 						blockoverride "tnt_picker_open_sgui"    { onclick = "[TntExec('tnt_multi_subject_p_open')]" }
 						blockoverride "tnt_picker_open_enabled" { enabled = "[TntValid('tnt_multi_subject_p_open')]" }
-						blockoverride "tnt_picker_open_tooltip" { tooltip = "[TntTip('tnt_multi_subject_p_open')]" }
+						blockoverride "tnt_picker_open_tooltip" { tooltip = "[Select_CString( TntValid('tnt_multi_subject_p_open'), Localize('tnt_picker_title_subject_p'), TntTip('tnt_multi_subject_p_open') )]" }
 						blockoverride "tnt_picker_clear_sgui"   { onclick = "[TntExec('tnt_sel_subject_p_clear')]" }
 					}
 
@@ -1986,7 +1990,7 @@ window = {
 						blockoverride "tnt_toggle_sgui"    { onclick = "[TntExec('tnt_usehook_p_toggle')]" }
 						blockoverride "tnt_toggle_var"     { checked = "[TntOn('tnt_usehook_p')]" }
 						blockoverride "tnt_toggle_enabled" { enabled = "[TntValid('tnt_usehook_p_toggle')]" }
-						blockoverride "tnt_toggle_tooltip" { tooltip = "[TntTip('tnt_usehook_p_toggle')]" }
+						blockoverride "tnt_toggle_tooltip" { tooltip = "[Select_CString( TntValid('tnt_usehook_p_toggle'), Localize('tnt_item_usehook_desc'), TntTip('tnt_usehook_p_toggle') )]" }
 					}
 
 					### V4 ITEM A2, READ-ONLY: THE PARTNER CALLS IN A DEBT.
@@ -2045,7 +2049,7 @@ window = {
 						# A selected threat can always be removed, even after its power drops.
 						blockoverride "tnt_toggle_enabled" { enabled = "[Or(TntOn('tnt_threat_p'), TntValid('tnt_threat_p_toggle'))]" }
 						# Dynamic countdown is appended outside BuildTooltip's bare reasons.
-						blockoverride "tnt_toggle_tooltip" { tooltip = "[TntTip('tnt_threat_p_toggle')][GetPlayer.Custom('TntThreatCooldownStatus')]" }
+						blockoverride "tnt_toggle_tooltip" { tooltip = "[Select_CString( TntOn('tnt_threat_p'), Localize('tnt_btn_remove_term'), Select_CString( TntValid('tnt_threat_p_toggle'), Localize('tnt_btn_add_term'), TntTip('tnt_threat_p_toggle') ) )][GetPlayer.Custom('TntThreatCooldownStatus')]" }
 					}
 				}
 			}
@@ -2415,8 +2419,11 @@ window = {
 							}
 
 							blockoverride "tnt_action_line_text"    { text = "tnt_btn_stage_marriage" }
-							blockoverride "tnt_action_line_tooltip" { tooltip = "tnt_btn_stage_marriage_full" }
-							blockoverride "tnt_action_line_click"   { onclick = "[TntPartner.OpenPlayerInteraction( 'tnt_stage_marriage_interaction' )]" }
+							blockoverride "tnt_action_line_tooltip" { tooltip = "[Select_CString( TntValid('tnt_marriage_picker_ready'), Localize('tnt_btn_stage_marriage_full'), TntTip('tnt_marriage_picker_ready') )]" }
+							blockoverride "tnt_action_line_click" {
+								enabled = "[TntValid('tnt_marriage_picker_ready')]"
+								onclick = "[TntPartner.OpenPlayerInteraction( 'tnt_stage_marriage_interaction' )]"
+							}
 						}
 
 						### THERE IS NO GRAND-WEDDING LINE HERE ANY MORE (V4 fix 2).
@@ -2460,6 +2467,8 @@ window = {
 
 				blockoverride "tnt_column_rows"
 				{
+					tnt_role_section_r = {}
+
 					### 1 - GOLD
 					### Every row on this side is gated exactly like its _p twin -
 					### see the long note above tnt_row_gold_p.
@@ -2519,7 +2528,7 @@ window = {
 								blockoverride "tnt_stepper_text"       { text = "[TntNum('tnt_gold_r')|0]" }
 								blockoverride "tnt_stepper_tt_minus"   { tooltip = "tnt_stepper_tt" }
 								blockoverride "tnt_stepper_tt_plus"    { tooltip = "[Select_CString( TntValid('tnt_gold_r_add'), Localize('tnt_stepper_tt'), TntTip('tnt_gold_r_add') )]" }
-								blockoverride "tnt_stepper_preset_open" { onclick = "[GetVariableSystem.Set( 'tnt_preset_menu', 'gold_r' )]" enabled = "[TntValid('tnt_gold_r_add')]" tooltip = "[TntTip('tnt_gold_r_add')]" }
+								blockoverride "tnt_stepper_preset_open" { onclick = "[GetVariableSystem.Set( 'tnt_preset_menu', 'gold_r' )]" enabled = "[TntValid('tnt_gold_r_add')]" tooltip = "[Select_CString( TntValid('tnt_gold_r_add'), Localize('tnt_tt_preset_open'), TntTip('tnt_gold_r_add') )]" }
 							}
 						}
 					}
@@ -2578,7 +2587,7 @@ window = {
 								blockoverride "tnt_stepper_text"       { text = "[TntNum('tnt_prestige_r')|0]" }
 								blockoverride "tnt_stepper_tt_minus"   { tooltip = "tnt_stepper_prestige_tt" }
 								blockoverride "tnt_stepper_tt_plus"    { tooltip = "[Select_CString( TntValid('tnt_prestige_r_add'), Localize('tnt_stepper_prestige_tt'), TntTip('tnt_prestige_r_add') )]" }
-								blockoverride "tnt_stepper_preset_open" { onclick = "[GetVariableSystem.Set( 'tnt_preset_menu', 'prestige_r' )]" enabled = "[TntValid('tnt_prestige_r_add')]" tooltip = "[TntTip('tnt_prestige_r_add')]" }
+								blockoverride "tnt_stepper_preset_open" { onclick = "[GetVariableSystem.Set( 'tnt_preset_menu', 'prestige_r' )]" enabled = "[TntValid('tnt_prestige_r_add')]" tooltip = "[Select_CString( TntValid('tnt_prestige_r_add'), Localize('tnt_tt_preset_open'), TntTip('tnt_prestige_r_add') )]" }
 							}
 						}
 					}
@@ -2634,7 +2643,7 @@ window = {
 								blockoverride "tnt_stepper_text"       { text = "[TntNum('tnt_piety_r')|0]" }
 								blockoverride "tnt_stepper_tt_minus"   { tooltip = "tnt_stepper_piety_tt" }
 								blockoverride "tnt_stepper_tt_plus"    { tooltip = "[Select_CString( TntValid('tnt_piety_r_add'), Localize('tnt_stepper_piety_tt'), TntTip('tnt_piety_r_add') )]" }
-								blockoverride "tnt_stepper_preset_open" { onclick = "[GetVariableSystem.Set( 'tnt_preset_menu', 'piety_r' )]" enabled = "[TntValid('tnt_piety_r_add')]" tooltip = "[TntTip('tnt_piety_r_add')]" }
+								blockoverride "tnt_stepper_preset_open" { onclick = "[GetVariableSystem.Set( 'tnt_preset_menu', 'piety_r' )]" enabled = "[TntValid('tnt_piety_r_add')]" tooltip = "[Select_CString( TntValid('tnt_piety_r_add'), Localize('tnt_tt_preset_open'), TntTip('tnt_piety_r_add') )]" }
 							}
 						}
 					}
@@ -2755,7 +2764,7 @@ window = {
 						blockoverride "tnt_toggle_sgui"    { onclick = "[TntExec('tnt_marriage_r_toggle')]" }
 						blockoverride "tnt_toggle_var"     { checked = "[TntOn('tnt_marriage_r')]" }
 						blockoverride "tnt_toggle_enabled" { enabled = "[TntValid('tnt_marriage_r_toggle')]" }
-						blockoverride "tnt_toggle_tooltip" { tooltip = "[TntTip('tnt_marriage_r_toggle')]" }
+						blockoverride "tnt_toggle_tooltip" { tooltip = "[Select_CString( TntValid('tnt_marriage_r_toggle'), Localize('tnt_item_marriage_desc'), TntTip('tnt_marriage_r_toggle') )]" }
 					}
 
 					### 6 - CEDE TITLES (item 2.2, MULTI-SELECT - see the _p twin)
@@ -2810,7 +2819,7 @@ window = {
 						blockoverride "tnt_picker_clear_state"   { visible = "[TntAny('tnt_sel_title_r')]" }
 						blockoverride "tnt_picker_open_sgui"     { onclick = "[TntExec('tnt_multi_title_r_open')]" }
 						blockoverride "tnt_picker_open_enabled"  { enabled = "[TntValid('tnt_multi_title_r_open')]" }
-						blockoverride "tnt_picker_open_tooltip"  { tooltip = "[TntTip('tnt_multi_title_r_open')]" }
+						blockoverride "tnt_picker_open_tooltip"  { tooltip = "[Select_CString( TntValid('tnt_multi_title_r_open'), Localize('tnt_picker_title_title'), TntTip('tnt_multi_title_r_open') )]" }
 						blockoverride "tnt_picker_clear_sgui"    { onclick = "[TntExec('tnt_sel_title_r_clear')]" }
 					}
 
@@ -2951,12 +2960,7 @@ window = {
 						blockoverride "tnt_row_name"    { text = "tnt_item_hook" }
 						blockoverride "tnt_row_tooltip" { tooltip = "tnt_item_hook_desc" }
 
-						### Same two blocks as the _p twin, with the _r variable and
-						### the _r pair of scripted guis. The third block,
-						### tnt_hook_tier_tooltip, is left at its default on BOTH
-						### sides: its key tnt_stepper_hook_tt explains the two mouse
-						### buttons, which is side-neutral and is the one thing a
-						### cycling control cannot show by itself.
+						### The blocked reason follows the hook holder on this side.
 						blockoverride "tnt_hook_control_block"
 						{
 							tnt_control_hook_tier = {
@@ -2976,6 +2980,7 @@ window = {
 								{
 									text = "[TntHookTier('tnt_hook_r')]"
 								}
+								blockoverride "tnt_hook_tier_tooltip" { tooltip = "[Select_CString( TntValid('tnt_hook_r_toggle'), Localize('tnt_stepper_hook_tt'), TntTip('tnt_hook_r_toggle') )]" }
 							}
 						}
 					}
@@ -3031,6 +3036,7 @@ window = {
 						blockoverride "tnt_picker_open_state"  { visible = "[TntNone('tnt_sel_artifact_r')]" }
 						blockoverride "tnt_picker_clear_state" { visible = "[TntAny('tnt_sel_artifact_r')]" }
 						blockoverride "tnt_picker_open_sgui"   { onclick = "[TntExec('tnt_multi_artifact_r_open')]" }
+						blockoverride "tnt_picker_open_tooltip" { tooltip = "tnt_picker_title_artifact" }
 						blockoverride "tnt_picker_clear_sgui"  { onclick = "[TntExec('tnt_sel_artifact_r_clear')]" }
 					}
 
@@ -3134,7 +3140,7 @@ window = {
 						blockoverride "tnt_toggle_sgui"    { onclick = "[TntExec('tnt_vassal_r_toggle')]" }
 						blockoverride "tnt_toggle_var"     { checked = "[TntOn('tnt_vassal_r')]" }
 						blockoverride "tnt_toggle_enabled" { enabled = "[TntValid('tnt_vassal_r_toggle')]" }
-						blockoverride "tnt_toggle_tooltip" { tooltip = "[TntTip('tnt_vassal_r_toggle')]" }
+						blockoverride "tnt_toggle_tooltip" { tooltip = "[Select_CString( TntValid('tnt_vassal_r_toggle'), Localize('tnt_item_vassal_desc'), TntTip('tnt_vassal_r_toggle') )]" }
 					}
 
 					####################################################
@@ -3186,7 +3192,7 @@ window = {
 						### Cached is_valid, like the _p twin: reads var:tnt_indep_ok_r
 						### (E33), no per-frame vassal walk. See the _p row's box.
 						blockoverride "tnt_toggle_enabled" { enabled = "[TntValid('tnt_indep_r_toggle')]" }
-						blockoverride "tnt_toggle_tooltip" { tooltip = "[TntTip('tnt_indep_r_toggle')]" }
+						blockoverride "tnt_toggle_tooltip" { tooltip = "[Select_CString( TntValid('tnt_indep_r_toggle'), Localize('tnt_item_indep_desc'), TntTip('tnt_indep_r_toggle') )]" }
 					}
 
 					### 16 - HOSTAGES (the partner's hostage, panel 16 / side 1)
@@ -3241,7 +3247,7 @@ window = {
 						blockoverride "tnt_picker_clear_state"  { visible = "[TntVar('tnt_hostage_r').Char.IsValid]" }
 						blockoverride "tnt_picker_open_sgui"    { onclick = "[TntExec('tnt_pick_hostage_r_open')]" }
 						blockoverride "tnt_picker_open_enabled" { enabled = "[TntValid('tnt_pick_hostage_r_open')]" }
-						blockoverride "tnt_picker_open_tooltip" { tooltip = "[TntTip('tnt_pick_hostage_r_open')]" }
+						blockoverride "tnt_picker_open_tooltip" { tooltip = "[Select_CString( TntValid('tnt_pick_hostage_r_open'), Localize('tnt_picker_title_hostage_r'), TntTip('tnt_pick_hostage_r_open') )]" }
 						blockoverride "tnt_picker_clear_sgui"   { onclick = "[TntExec('tnt_pick_hostage_r_clear')]" }
 					}
 
@@ -3338,7 +3344,7 @@ window = {
 						blockoverride "tnt_picker_clear_state"  { visible = "[TntAny('tnt_sel_courtier_r')]" }
 						blockoverride "tnt_picker_open_sgui"    { onclick = "[TntExec('tnt_multi_courtier_r_open')]" }
 						blockoverride "tnt_picker_open_enabled" { enabled = "[TntValid('tnt_multi_courtier_r_open')]" }
-						blockoverride "tnt_picker_open_tooltip" { tooltip = "[TntTip('tnt_multi_courtier_r_open')]" }
+						blockoverride "tnt_picker_open_tooltip" { tooltip = "[Select_CString( TntValid('tnt_multi_courtier_r_open'), Localize('tnt_picker_title_courtier_r'), TntTip('tnt_multi_courtier_r_open') )]" }
 						blockoverride "tnt_picker_clear_sgui"   { onclick = "[TntExec('tnt_sel_courtier_r_clear')]" }
 					}
 
@@ -3398,7 +3404,7 @@ window = {
 						blockoverride "tnt_picker_clear_state"  { visible = "[TntAny('tnt_sel_subject_r')]" }
 						blockoverride "tnt_picker_open_sgui"    { onclick = "[TntExec('tnt_multi_subject_r_open')]" }
 						blockoverride "tnt_picker_open_enabled" { enabled = "[TntValid('tnt_multi_subject_r_open')]" }
-						blockoverride "tnt_picker_open_tooltip" { tooltip = "[TntTip('tnt_multi_subject_r_open')]" }
+						blockoverride "tnt_picker_open_tooltip" { tooltip = "[Select_CString( TntValid('tnt_multi_subject_r_open'), Localize('tnt_picker_title_subject_r'), TntTip('tnt_multi_subject_r_open') )]" }
 						blockoverride "tnt_picker_clear_sgui"   { onclick = "[TntExec('tnt_sel_subject_r_clear')]" }
 					}
 				}
@@ -3453,7 +3459,7 @@ window = {
 				size = { 400 42 }
 				text = "tnt_btn_propose"
 				enabled = "[TntValid('tnt_send_offer')]"
-				tooltip = "[TntTip('tnt_send_offer')]"
+				tooltip = "[Select_CString( TntValid('tnt_send_offer'), Localize('tnt_confirm_title'), TntTip('tnt_send_offer') )]"
 				onclick = "[TntExec('tnt_send_offer')]"
 			}
 		}

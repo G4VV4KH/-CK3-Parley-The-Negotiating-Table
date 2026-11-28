@@ -1203,6 +1203,7 @@ tnt_wed_sync_effect = {
 tnt_wed_add_pair_effect = {
 	if = {
 		limit = {
+			tnt_marriage_role_slot_trigger = yes
 			exists = var:tnt_spouse_p
 			exists = var:tnt_spouse_r
 		}
@@ -2136,6 +2137,8 @@ tnt_wed_one_pair_effect = {
 	if = {
 		limit = {
 			exists = scope:tnt_wed_r
+			exists = scope:tnt_deal_partner
+			scope:tnt_wed_host = { tnt_marriage_role_permission_trigger = { OTHER = scope:tnt_deal_partner } }
 			NOT = { scope:tnt_wed_p = { this = scope:tnt_wed_r } }
 			scope:tnt_wed_p = {
 				is_alive = yes
@@ -2363,6 +2366,35 @@ tnt_wed_one_pair_effect = {
 		# --- an ordinary pair ----------------------------------------
 		else = {
 			tnt_wed_plain_pair_effect = yes
+		}
+
+		# Consume the same one-use permission as vanilla, only once the bond exists.
+		hidden_effect = {
+			if = {
+				limit = {
+					exists = scope:tnt_deal_partner
+					scope:tnt_wed_p = {
+						OR = { is_spouse_of = scope:tnt_wed_r betrothed ?= scope:tnt_wed_r }
+					}
+				}
+				scope:tnt_wed_host = {
+					if = {
+						limit = {
+							government_has_flag = government_is_merchant
+							scope:tnt_deal_partner = { NOT = { government_has_flag = government_is_merchant } }
+							is_target_in_variable_list = { name = patron_marriage target = scope:tnt_deal_partner }
+						}
+						remove_list_variable = { name = patron_marriage target = scope:tnt_deal_partner }
+					}
+					else_if = {
+						limit = {
+							government_has_flag = government_is_landless_adventurer
+							is_target_in_variable_list = { name = contact_list_marriage target = scope:tnt_deal_partner }
+						}
+						remove_list_variable = { name = contact_list_marriage target = scope:tnt_deal_partner }
+					}
+				}
+			}
 		}
 	}
 }

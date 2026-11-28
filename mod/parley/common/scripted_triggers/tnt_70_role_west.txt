@@ -1,0 +1,218 @@
+﻿# All entry points run on the party offering the named service. OTHER must
+# be an absolute character scope (root, scope:name, etc.).
+tnt_role_west_native_valid_trigger = {
+	is_character_interaction_valid = {
+		interaction = $INTERACTION$
+		recipient = $RECIPIENT$
+	}
+	trigger_if = {
+		limit = { $RECIPIENT$ = { is_ai = yes } }
+		is_character_interaction_potentially_accepted = {
+			interaction = $INTERACTION$
+			recipient = $RECIPIENT$
+			required_response = yes
+		}
+	}
+}
+
+# Grant Merchant Charter. A different native interaction exists for merchants
+# initiating an uncompensated petition; this term specifically promises the grant.
+tnt_role_charter_visible_trigger = {
+	has_gdp_dlc_trigger = yes
+	is_landed = yes
+	is_independent_ruler = yes
+	highest_held_title_tier >= tier_duchy
+	save_temporary_scope_as = tnt_charter_grantor
+	$OTHER$ = {
+		government_has_flag = government_is_merchant
+		suzerain ?= scope:tnt_charter_grantor
+	}
+	is_character_interaction_shown = {
+		interaction = grant_merchant_charter_interaction
+		recipient = $OTHER$
+	}
+}
+
+tnt_role_charter_valid_trigger = {
+	tnt_role_charter_visible_trigger = { OTHER = $OTHER$ }
+	NOT = { is_target_in_variable_list = { name = tnt_recent_charter_grants target = $OTHER$ } }
+	tnt_role_west_native_valid_trigger = {
+		INTERACTION = grant_merchant_charter_interaction
+		RECIPIENT = $OTHER$
+	}
+	$OTHER$ = { save_temporary_scope_as = tnt_role_receiver }
+	gold >= tnt_role_charter_gold_cost_value
+	prestige >= tnt_role_charter_prestige_cost_value
+}
+
+# Only the GUI needs a human explanation. The native valid trigger decides
+# whether the action is available to this patron and company. On failure,
+# show each relevant requirement (several wallets/holders may block at once).
+tnt_role_charter_gui_trigger = {
+	$OTHER$ = { save_temporary_scope_as = tnt_role_receiver }
+	trigger_if = {
+		limit = { NOT = { tnt_role_charter_valid_trigger = { OTHER = scope:tnt_role_receiver } } }
+		trigger_if = {
+			limit = { tnt_role_charter_explained_requirements_trigger = yes }
+			trigger_if = {
+				limit = {
+					scope:tnt_role_receiver = { is_ai = yes }
+					is_character_interaction_valid = {
+						interaction = grant_merchant_charter_interaction
+						recipient = scope:tnt_role_receiver
+					}
+				}
+				custom_tooltip = { text = tnt_role_charter_declined always = no }
+			}
+			trigger_else = {
+				custom_tooltip = { text = tnt_role_charter_native_gate always = no }
+			}
+		}
+		trigger_else = { tnt_role_charter_explained_requirements_trigger = yes }
+	}
+}
+
+tnt_role_charter_explained_requirements_trigger = {
+	custom_tooltip = {
+		text = tnt_role_charter_repeat
+		NOT = { is_target_in_variable_list = { name = tnt_recent_charter_grants target = scope:tnt_role_receiver } }
+	}
+	custom_tooltip = {
+		text = tnt_role_charter_at_war
+		NOT = { is_at_war_with = scope:tnt_role_receiver }
+	}
+	custom_tooltip = {
+		text = tnt_role_charter_gold_short
+		gold >= tnt_role_charter_gold_cost_value
+	}
+	save_temporary_scope_value_as = { name = tnt_role_charter_prestige_due value = tnt_role_charter_prestige_cost_value }
+	custom_tooltip = {
+		text = tnt_role_charter_prestige_short
+		prestige >= scope:tnt_role_charter_prestige_due
+	}
+	trigger_if = {
+		limit = {
+			scope:tnt_role_receiver = {
+				merchant_has_charter_from_patron_trigger = { EQUIPPED = no INCLUDE_FORGERIES = no }
+			}
+		}
+		custom_tooltip = { text = tnt_role_charter_owned always = no }
+	}
+	trigger_else_if = {
+		limit = {
+			any_tributary = {
+				merchant_has_charter_from_patron_trigger = { EQUIPPED = no INCLUDE_FORGERIES = no }
+				save_temporary_scope_as = tnt_role_existing_company
+			}
+		}
+		custom_tooltip = { text = tnt_role_charter_other_holder always = no }
+	}
+	trigger_else = { always = yes }
+}
+
+tnt_role_charter_done_trigger = {
+	save_temporary_scope_as = tnt_charter_grantor
+	$OTHER$ = {
+		merchant_has_charter_from_trigger = {
+			PATRON = scope:tnt_charter_grantor
+			ONLY_EQUIPPED = no
+			INCLUDE_FORGERIES = no
+		}
+	}
+}
+
+# Grant Free City Status. Only eligible emperors/hegemons and direct republican
+# counts/dukes qualify. The native action is no longer shown after the grant.
+tnt_role_city_visible_trigger = {
+	has_gdp_dlc_trigger = yes
+	gdp_can_have_free_cities_trigger = yes
+	$OTHER$ = { highest_held_title_tier < tier_kingdom }
+	is_character_interaction_shown = {
+		interaction = grant_free_city_status_interaction
+		recipient = $OTHER$
+	}
+}
+
+tnt_role_city_valid_trigger = {
+	tnt_role_city_visible_trigger = { OTHER = $OTHER$ }
+	is_character_interaction_valid = {
+		interaction = grant_free_city_status_interaction
+		recipient = $OTHER$
+	}
+}
+
+tnt_role_city_done_trigger = {
+	save_temporary_scope_as = tnt_city_liege
+	$OTHER$ = {
+		liege ?= scope:tnt_city_liege
+		vassal_contract_has_flag = free_city_obligation
+	}
+}
+
+# Hire as Mercenaries. The service provider is the adventurer; the native
+# interaction runs in reverse, with the landed employer as its actor.
+tnt_role_camp_visible_trigger = {
+	has_playable_adventurer_dlc_trigger = yes
+	has_government = landless_adventurer_government
+	save_temporary_scope_as = tnt_mercenary_captain
+	$OTHER$ = {
+		is_landed = yes
+		any_character_war = { is_war_leader = $OTHER$ }
+		is_character_interaction_shown = {
+			interaction = hire_laamp_mercenaries_interaction
+			recipient = scope:tnt_mercenary_captain
+		}
+	}
+}
+
+# The hire dialog permits sending a letter with a negative AI score. A negotiated
+# deal will execute immediately, so the captain must actually agree to this contract.
+tnt_role_camp_ai_accepts_trigger = {
+	is_character_interaction_potentially_accepted = {
+		interaction = hire_laamp_mercenaries_interaction
+		recipient = $CAPTAIN$
+		required_response = yes
+		ai_accept = 1
+	}
+}
+
+tnt_role_camp_valid_trigger = {
+	tnt_role_camp_visible_trigger = { OTHER = $OTHER$ }
+	save_temporary_scope_as = tnt_mercenary_captain
+	$OTHER$ = {
+		save_temporary_scope_as = tnt_role_receiver
+		NOT = { is_target_in_variable_list = { name = tnt_recent_camp_hires target = scope:tnt_mercenary_captain } }
+		is_character_interaction_valid = {
+			interaction = hire_laamp_mercenaries_interaction
+			recipient = scope:tnt_mercenary_captain
+		}
+		trigger_if = {
+			limit = { scope:tnt_mercenary_captain = { is_ai = yes } }
+			tnt_role_camp_ai_accepts_trigger = { CAPTAIN = scope:tnt_mercenary_captain }
+		}
+		trigger_if = {
+			limit = { has_treasury = yes }
+			treasury >= scope:tnt_mercenary_captain.tnt_role_camp_treasury_cost_value
+		}
+		trigger_else = {
+			gold >= scope:tnt_mercenary_captain.tnt_role_camp_gold_cost_value
+		}
+	}
+}
+
+tnt_role_camp_done_trigger = {
+	var:joined_as_mercenary ?= $OTHER$
+	tnt_role_camp_in_employer_war_trigger = { OTHER = $OTHER$ }
+}
+
+tnt_role_camp_in_employer_war_trigger = {
+	save_temporary_scope_as = tnt_mercenary_captain
+	$OTHER$ = {
+		any_character_war = {
+			OR = {
+				AND = { primary_attacker = $OTHER$ is_attacker = scope:tnt_mercenary_captain }
+				AND = { primary_defender = $OTHER$ is_defender = scope:tnt_mercenary_captain }
+			}
+		}
+	}
+}

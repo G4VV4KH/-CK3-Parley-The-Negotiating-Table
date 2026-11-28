@@ -2,61 +2,42 @@
 
 ## At a glance
 
-- 🟢 **Version 1.3.0** · Targets CK3 **1.20.1.2**.
-- 🟢 **Standalone:** no other mod required.
-- 🟢 **Negotiate marriage, money and allegiance in one treaty.**
-- 🟢 **Languages:** English, French, German, Japanese, Korean, Polish, Russian, Simplified Chinese, [來自無壹的中文翻譯](https://steamcommunity.com/sharedfiles/filedetails/?id=3090564070) and Spanish.
-- 🔴 **Changes gameplay:** treaties can transfer money, people, land and vassalage.
-- 🔴 **WARNING — New rule: Negotiation interests.** **Standard** is the new-campaign default; unwanted payments lose value and wanted assets cost more to surrender. Choose **Off** for the earlier valuation.
-- 🔴 **AGOT compatibility: awaiting the AGOT update for CK3 1.20.**
-- 🔴 **Direct ruler negotiations only.** Puppet proxy mode is unavailable.
+- **Version 1.4.0** · Targets CK3 **1.21.0.3**. Standalone.
+- **New in 1.4.0:** add one contextual term to a treaty when the parties qualify. The new game rule is enabled by default.
+- **Languages:** English, French, German, Japanese, Korean, Polish, Russian, Simplified Chinese, [來自無壹的中文翻譯](https://steamcommunity.com/sharedfiles/filedetails/?id=3090564070) and Spanish.
 
 ## A wedding can win what a war cannot
 
-See both treaty sides and your counterpart's valuation.
-
-**Auto-balance** adjusts currencies toward **+1** acceptance or reports failure.
-
-Accept, negotiate or reject AI envoys' offers and demands.
+Ask a neighbor for fealty, offer a marriage and add enough gold to win their signature. When an AI envoy comes to you, accept the offer, make a counteroffer or turn them away.
 
 ## What you can negotiate
 
-- **Payments:** gold; prestige/piety under game rules; influence if both governments support it.
-- **Marriage pacts:** choose couples and marriage form; combine marriages, arrange eligible betrothals or promise grand weddings.
-- **Land and allegiance:** transfer eligible titles/direct vassals, swear fealty with an editable contract or grant independence.
-- **People and possessions:** trade artifacts, pledge relatives as hostages or transfer eligible courtiers and their families.
-- **Favors and pressure:** promise/use hooks or threaten with enough army, prestige and dread; player and AI share the threat minimum.
+- Offer gold, prestige, piety or influence where the game rules and governments allow it.
+- Arrange marriages, betrothals and grand weddings. A marriage can bring an alliance.
+- Cede counties, transfer direct vassals, swear fealty with a negotiated contract or grant independence.
+- Exchange artifacts, courtiers and hostages, call in a hook, promise a favor or threaten your counterpart.
 
-Tooltips show eligibility. Marriage may form alliances; no separate alliance sales.
+**Contextual terms.** Expand the row on either side of the table to offer or request one service alongside the other terms. The parties' roles and CK3 mechanics determine which services appear.
 
-## Reading the central panel
+- Grant a merchant charter to your trading company, or hire an adventurer's camp to join the wars you lead.
+- Grant Free City status to a republican vassal, or spend influence to support another governor.
+- Lift an excommunication as the religious authority, or name a favored minister when the office is vacant.
 
-**Their Answer** totals partner benefits, costs, standing, demands and pressure.
-
-With **Negotiation interests**, percentages show **valuation, not acceptance chance**:
-
-- **You offer:** the partner's interest in receiving. A base 100-point term at 50% contributes 50 points.
-- **They offer:** the partner's willingness to surrender. A base 100-point term at 50% costs 200 points.
-
-Higher percentages favor you both ways. Rounded badges: red below **50%**, white at **50%**, green above. Hover: components and base/adjusted points. Empty rows preview interest, not prices or permission.
-
-Rows show **base points**. **Interest** deducts receiving discounts, surrender premiums and standing/bargaining effects once. Threats and called-in hooks add pressure, without badges.
-
-With interests, ordinary agreements need an answer **above zero**. Rounding only changes display. Points are not fixed gold prices.
+The tooltip shows the usual interaction cost and any unmet requirements. Keep enough resources for the fee and the promised payment. A captain who would refuse the war contract now tells you why.
 
 ## Getting started
 
-1. Right-click an eligible landed ruler: **Diplomacy > Negotiate a Treaty**.
-2. Add terms in **You offer** and **They offer**.
-3. Read **Their Answer**, adjust the package or use **Auto-balance**.
-4. Review and confirm; terms are rechecked.
+1. Right-click an eligible counterpart and choose **Diplomacy > Negotiate a Treaty**.
+2. Add terms under **You offer** and **They offer**. Merchants and adventurers can need their patron's or contact's permission to arrange a marriage.
+3. Read **Their Answer**. With negotiation interests enabled, a 50% interest in receiving makes a 100-point offer worth 50 points. A 50% willingness to give something up makes the same request cost 200 points.
+4. Adjust the deal or use **Auto-balance** to aim for +1 acceptance. When you confirm, Parley rechecks the whole treaty before money changes hands. A courtier who has left, for example, invalidates the offer.
 
 
 ### Game rules guide
 
-Choose these rules in **Game Rules** before starting a campaign. Updating the mod does not replace the choices already stored in a save. Parley's nine public rules are independent: choose the combination you want rather than treating one setting as a master switch. Check an older campaign's recorded rules rather than assuming it receives the new-campaign defaults.
+Choose the ten Parley rules in **Game Rules** when starting a campaign. An existing save keeps its recorded choices.
 
-**Default setup:** advanced terms **Enabled**; advanced term valuation **Classic**; negotiation interests **Standard**; prestige and piety **Available**; threat strength **Normal**; threat frequency **0 years**; AI-to-AI treaties and offers sent to you **Frequent**.
+**New campaign defaults.** Advanced terms and contextual terms are Enabled. Advanced term valuation uses Classic and negotiation interests use Standard. Prestige and piety trading are Available. Threat strength is Normal and threat frequency is 0 years. AI-to-AI treaties and offers sent to you are Frequent.
 
 #### 1. Advanced terms
 
@@ -72,9 +53,9 @@ This is not a universal restriction on the separate AI-to-AI treaty system. To s
 
 This changes **prices**, not permissions. It does not enable a forbidden term, change who can be transferred, or override prestige/piety trading rules. Prices are points used to evaluate an entire treaty, not fixed gold fees or guarantees of acceptance.
 
-**Land and allegiance.** Each actual county contributes **20 + half its development**. A ruler's territorial value includes counties held through subordinate vassals, counted once. Add one authority premium for the ruler's primary rank: **duke 20, king 40, emperor 60, hegemon 80**. Additional title names do not count the same land again. County cession prices only the county actually transferred, with the existing contextual adjustments; higher-rank title cession remains unavailable.
+**Land and allegiance.** Each actual county contributes **20 + half its prosperity**. A ruler's territorial value includes counties held through subordinate vassals, counted once. Add one authority premium for the ruler's primary rank: **duke 20, king 40, emperor 60, hegemon 80**. Additional title names do not count the same land again. County cession prices only the county actually transferred, with the existing contextual adjustments; higher-rank title cession remains unavailable.
 
-Before the existing contextual adjustments, a transferred vassal costs **40 + territorial value**. Voluntary fealty offers use **50 + territorial value**; requested fealty and independence use **100 + territorial value**. The old 200/250-point ceilings do not apply in Scaled. For example, a duke controlling twelve counties at development 10 has a territorial value of **12 × 25 + 20 = 320**: transferring that vassal starts at **360**, requesting their submission at **420**. A count with one equally developed county starts at **65** for a vassal transfer. De jure interest and the rest of the treaty can change the final result.
+Before the existing contextual adjustments, a transferred vassal costs **40 + territorial value**. Voluntary fealty offers use **50 + territorial value**; requested fealty and independence use **100 + territorial value**. The old 200/250-point ceilings do not apply in Scaled. For example, a duke controlling twelve counties at prosperity 10 has a territorial value of **12 × 25 + 20 = 320**: transferring that vassal starts at **360**, requesting their submission at **420**. A count with one equally developed county starts at **65** for a vassal transfer. De jure interest and the rest of the treaty can change the final result.
 
 **Courtiers.** The minimum starts at **1**, not 10. The strongest of the five regular skills and prowess are assessed separately, with larger bonuses for exceptional ability. Inspiration, physician training, beneficial congenital traits, dynasty standing and the strongest relevant explicit claim can add value. Multiple claims do not stack; unpressed claims count less. Family attachment and an existing friendship or romance with the receiving ruler add small bounded adjustments. This does not make spouses, heirs, serving councillors, knights or employed court-position holders newly tradable. AI courtier proposals select useful candidates instead of treating every ordinary courtier as a meaningful payment.
 
@@ -90,9 +71,9 @@ Family members who accompany a selected courtier under the game's normal transfe
 
 Scaled is useful if land expansion feels too inexpensive, but it is not a universal difficulty setting. It does not stop a piety-rich ruler selling piety, remove all sources of wealth, or guarantee that every exchange is equally attractive to the player and AI. Combine it with the separate currency rules if you want to restrict those transfers.
 
-#### 3. 🔴 WARNING — Negotiation interests (new in 1.3.0)
+#### 3. Negotiation interests
 
-**This new rule materially changes treaty valuations. Standard is enabled by default for new campaigns.** Select **Off** if you want the earlier interest-free evaluation; the other game rules remain independent.
+**Standard is enabled by default for new campaigns.** Select **Off** if you want the earlier interest-free evaluation; the other game rules remain independent.
 
 - **Off:** no interest adjustments or percentage badges. It does not remove the one-direction currency safeguard described below.
 - **Mild:** half the Standard strength; softer demand discounts and surrender premiums.
@@ -142,7 +123,7 @@ The strict-devotion option compares **level of devotion**, not the amount of pie
 
 Each direction's trading permission is checked separately; a prestige or piety row may be available on only one side, and unavailable rows disappear. **Auto-balance and AI proposals use the same restrictions**, including when pricing a counteroffer. Gold is unaffected by these two permission rules.
 
-**New in 1.3.0: gold, prestige and piety can each have a positive amount on only one side of a treaty.** Selecting one direction locks the opposite direction's add buttons and amount presets. Reducing the selected amount to zero, choosing **None**, or clearing the draft restores the opposite direction when trading permission allows it. This safeguard also applies with Negotiation interests **Off**. Old drafts with both directions selected cannot be sent or settled; Auto-balance converts the opposing amounts into one net transfer before solving. Influence retains net valuation with both full transfers checked for permission and affordability.
+**New in 1.3.1: gold, prestige and piety can each have a positive amount on only one side of a treaty.** Selecting one direction locks the opposite direction's add buttons and amount presets. Reducing the selected amount to zero, choosing **None**, or clearing the draft restores the opposite direction when trading permission allows it. This safeguard also applies with Negotiation interests **Off**. Old drafts with both directions selected cannot be sent or settled; Auto-balance converts the opposing amounts into one net transfer before solving. Influence retains net valuation with both full transfers checked for permission and affordability.
 
 The final agreement is checked again before execution. If a ruler's faith or fame/devotion level changes and a positive currency term is no longer permitted, an old draft cannot bypass the rule: revise or reopen the deal. Restrictions govern negotiated payments, not unrelated resource gains, costs or consequences such as the prestige loss for refusing a threat.
 
@@ -194,6 +175,21 @@ Demand letters have an additional recipient lock: **20 years on Rare, 10 on Norm
 
 During a campaign, **Receive No More Embassies** silences incoming treaty envoys; **Receive Embassies Again** reverses that choice. Neither prevents you from opening negotiations yourself.
 
+#### 10. Parley: contextual terms
+
+**Enabled** is the default. Open **Contextual terms** on either side of the table to select one service per treaty. AI envoys can also bring proposals involving these services. **Disabled** hides them from negotiations and AI offers. The regular rules still govern marriage, money and land.
+
+- **Merchant charter.** An eligible patron can grant a charter to their merchant company. The patron pays 25 gold plus any prestige that CK3 requires. The company must be able and willing to receive it, and another company cannot already hold that patron's charter. After a charter issued through Parley is lost, Parley blocks a repeat to the same company for ten years. The standard CK3 interaction can offer another charter during that time.
+- **Hire an adventurer's camp.** A landed ruler leading an eligible war can hire a willing captain to join their wars. The employer must cover the hiring fee from the appropriate gold or treasury balance. A captain already committed elsewhere or unwilling to fight a close relative can decline.
+- **Free City status.** A liege with the right to grant this status can add it to the contract of an eligible direct republican count or duke.
+- **Support a governor.** An eligible member of an administrative noble family spends influence to support another governor's administration.
+- **Lift excommunication.** The religious authority can spend piety to lift an excommunication within their jurisdiction.
+- **Name a favored minister.** A celestial ruler can designate an eligible councillor when the office is vacant.
+
+Both directions use the same role and eligibility checks. Free City status, support for a governor and ministerial appointment require the parties to retain their political relationship, so they cannot accompany a change of liege. The interaction fee and the other treaty payments must be affordable together.
+
+Merchants and adventurers can enter negotiations in their own right. A qualifying landless officeholder can negotiate with the counterpart connected to their office. Where the native marriage interaction requires permission from a patron or contact, obtain it before opening the marriage picker. That permission covers one pair.
+
 #### Suggested combinations
 
 - **Start with the defaults** for the full negotiating table, Standard interests and unrestricted prestige/piety trading permissions.
@@ -207,39 +203,21 @@ During a campaign, **Receive No More Embassies** silences incoming treaty envoys
 
 These are suggested combinations of the existing rules, not additional built-in presets.
 
-Puppets hide the opener and marriage picker. Personal Rites set marriage defaults and lineality prices; native marriage eligibility applies.
-
 ## Compatibility and load order
 
-**Vanilla file replacements: none.** Overhauls changing treaty mechanics may need compatibility work.
-
-**Optional vanilla load order:**
-
-1. Parley: The Negotiating Table
-2. Marriage Calculation Assistant
-
-**AGOT is unsupported on CK3 1.20.** Integration disabled pending update and checks. Both marriage assistants are optional, not general compatches.
-
-**Submods and companion mods:**
-
-- [Marriage Calculation Assistant](https://steamcommunity.com/sharedfiles/filedetails/?id=3811100163): marriage-candidate scores, breakdowns and sorting.
-- [AGOT: Marriage Calculation Assistant](https://github.com/G4VV4KH/-CK3-AGOT-Marriage-Calculation-Assistant): AGOT scores for MCA; compatibility on hold.
-
-Use one copy per mod; no other patches included.
+Parley replaces no vanilla files. Different government types and DLC unlock different services. For marriage candidate scoring, load [Marriage Calculation Assistant](https://steamcommunity.com/sharedfiles/filedetails/?id=3811100163) after Parley. Overhauls that change treaty mechanics can require a patch. AGOT integration remains on hold for CK3 1.21. Negotiating on behalf of a puppet is unavailable.
 
 ## Saves and known limits
 
-To remove: use **Mod Removal Decisions > Fold Away the Negotiating Table**, save, then disable Parley. Negotiation/AI state clears; completed marriages, payments and transfers persist. Close MCA's picker before saving or removing MCA.
+If a company loses a charter granted through Parley, Parley enforces a ten-year wait for the same patron and company. CK3's standard interaction can offer a replacement sooner.
 
-Title transfers exclude fealty/independence; courtier/hostage overlap can invalidate deals.
+Title cessions cannot share a deal with fealty or independence. Refused manual offers have no consequence preview when negotiation interests are enabled. Multiplayer and long campaigns remain unverified.
 
-With interests, refused manual offers lack consequence previews; refusal and retry work.
-
-Captions identify **CK3 1.19.0.6** captures. **Multiplayer and long campaigns remain unverified.**
+To remove Parley, take **Mod Removal Decisions > Fold Away the Negotiating Table**, save, then disable it. Completed marriages, payments and transfers persist. Close MCA's marriage picker before saving or removing MCA.
 
 ## Feedback and support
 
-Report versions, load order, UI scale, steps and screenshot; test this family alone.
+For a bug report, include your game and mod versions, load order and the steps that led to it.
 
 [Report an issue on GitHub](https://github.com/G4VV4KH/-CK3-Parley-The-Negotiating-Table/issues)
 
@@ -268,13 +246,15 @@ Email: g4vv4kh@gmail.com
 - [Strategist Assistant](https://steamcommunity.com/sharedfiles/filedetails/?id=3827659479) — plan armies, recruitment and wars.
 - [Title Domination](https://steamcommunity.com/sharedfiles/filedetails/?id=3828276945) — proclaim uncreated titles through diplomacy and war.
 - [Accolade Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3836819350) — choose accolade attributes or knights first and set rank limits.
+- [Traitor Trials](https://steamcommunity.com/sharedfiles/filedetails/?id=3843236809) — judge defeated rebels after a war.
+- [Siege Reworked](https://steamcommunity.com/sharedfiles/filedetails/?id=3847315392) — storm forts, lead sorties and negotiate surrender.
 
 ### Compatibility patches
 
 - [[compatch] CAA + CA](https://steamcommunity.com/sharedfiles/filedetails/?id=3816373375) — use Council Assignment Automation and Council Autopilot together.
+- [[compatch] SA + NA](https://steamcommunity.com/sharedfiles/filedetails/?id=3846587662) — use Strategist Assistant and Nomad Autorefill in the same Military window.
 
 ## Screenshots
-
 ![Negotiation table and live valuation](docs/images/01.jpg)
 
 ![AI negotiation letter](docs/images/02.jpg)
@@ -282,4 +262,3 @@ Email: g4vv4kh@gmail.com
 ![Game-rule choices](docs/images/03.jpg)
 
 ![Negotiation interest detail](docs/images/04.jpg)
-

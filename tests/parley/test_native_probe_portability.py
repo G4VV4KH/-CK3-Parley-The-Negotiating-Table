@@ -5,6 +5,7 @@ import importlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -13,6 +14,8 @@ from unittest.mock import patch
 
 
 NATIVE = Path(__file__).parent / "native_interest"
+HISTORICAL_GIT = shutil.which("git")
+HISTORICAL_REVISION = "e17e147cec14975196ce6338e3e2e41afab2bcb5"
 sys.path.insert(0, str(NATIVE))
 import probe_configuration as config
 import prepare_interest_probe as base
@@ -127,7 +130,16 @@ class NativeProbePortabilityTests(unittest.TestCase):
             source = base.SOURCE / entry["runtime_file"]
             target = self.root / "baseline" / entry["baseline_member"]
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(source.read_bytes())
+            payload = source.read_bytes()
+            if hashlib.sha256(payload).hexdigest() != entry["sha256"]:
+                # The candidate may legitimately update an interaction. Test the
+                # pinned historical diagnostic against its own bytes in this case.
+                self.assertIsNotNone(HISTORICAL_GIT, "Historical interaction fixture needs git history")
+                payload = subprocess.check_output(
+                    [HISTORICAL_GIT, "show", f"{HISTORICAL_REVISION}:mod/parley/{entry['runtime_file']}"],
+                    cwd=base.SOURCE.parents[1],
+                )
+            target.write_bytes(payload)
             self.assertEqual(config.baseline_member(entry, 2, self.root / "baseline"), target)
 
     def test_v2_review_cannot_waive_missing_or_wrong_baseline(self):

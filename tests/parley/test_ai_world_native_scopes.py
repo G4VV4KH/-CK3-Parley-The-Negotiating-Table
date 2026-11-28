@@ -7,6 +7,7 @@ output. A focused engine run must still prove the resulting vassal relationship.
 """
 import argparse
 import copy
+import os
 from pathlib import Path
 import unittest
 
@@ -15,7 +16,7 @@ from test_compatibility_120 import walk
 
 
 SOURCE = DEFAULT_SOURCE
-GAME = Path("./game")
+GAME = Path(os.environ.get("CK3_GAME_ROOT", ".")) / "game"
 ADAPTER = "tnt_ai_world_apply_vassal_effect"
 NATIVE = "offer_vassalization_interaction_effect"
 OPTIONS = {"high_obligations", "low_obligations", "religious_exemption",

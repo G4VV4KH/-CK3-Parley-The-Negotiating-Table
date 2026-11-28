@@ -15,6 +15,7 @@ import unittest
 from pathlib import Path
 
 from test_autobalance import DEFAULT_SOURCE, TOKEN, one, parse
+from test_scaled_strategic import substitute
 
 SOURCE = DEFAULT_SOURCE
 GAME = None
@@ -103,6 +104,29 @@ class Fixture:
             return (female if key == "is_female" else not female) == (value == "yes")
         if key in ("is_ai", "is_landed", "is_ruler"):
             return self.people[current].get(key, False) == (value == "yes")
+        if key in ("tnt_role_actor_trigger", "tnt_role_special_participant_trigger",
+                   "tnt_role_landless_office_trigger"):
+            return self.trigger(self.defs[key], current) == (value == "yes")
+        if key in ("tnt_marriage_role_permission_trigger", "tnt_marriage_role_capacity_trigger"):
+            args = {f"${name}$": arg for name, _, arg in value}
+            return self.trigger(substitute(self.defs[key], args), current)
+        if key == "custom_tooltip":
+            return self.trigger([node for node in value if node[0] != "text"], current)
+        if key == "has_variable_list":
+            return value in self.people[current].get("lists", {})
+        if key == "is_target_in_variable_list":
+            target = self.resolve(one(value, "target"), current)
+            return target in self.people[current].get("lists", {}).get(one(value, "name"), ())
+        if key == "variable_list_size":
+            count = len(self.people[current]["lists"][one(value, "name")])
+            (op, bound), = [(op, int(n)) for k, op, n in value if k == "value"]
+            if op == "<=":
+                return count <= bound
+            raise AssertionError(f"unimplemented list-size comparison {op}")
+        if key == "has_game_rule":
+            return value in self.people[current].get("rules", set())
+        if key == "government_has_flag":
+            return value in self.people[current].get("flags", set())
         if key == "government_has_mechanic":
             return value in self.people[current].get("mechanics", set())
         if key == "any_held_title":
@@ -262,6 +286,76 @@ class CompatibilityTests(unittest.TestCase):
         self.assertTrue(w.trigger(shown))
         w.scopes["recipient"] = "puppet"
         self.assertFalse(w.trigger(shown))
+
+    def test_landless_merchant_keeps_deal_owner_and_recipient(self):
+        w = self.world
+        w.people["player"].update(is_landed=False, is_ruler=True, matchmaker="puppet",
+                                  rules={"tnt_role_terms_on"}, flags={"government_is_merchant"})
+        w.people["partner"]["matchmaker"] = "puppet"
+        picker = self.defs["tnt_stage_marriage_interaction"]
+        self.assertTrue(w.trigger(one(picker, "is_shown")))
+        w.execute(one(picker, "redirect"))
+        self.assertEqual((w.scopes["actor"], w.scopes["puppet_or_actor"], w.scopes["recipient"]),
+                         ("player", "player", "partner"))
+        self.assertNotIn("secondary_actor", w.scopes)
+        self.assertNotIn("secondary_recipient", w.scopes)
+        w.people["player"]["rules"].clear()
+        self.assertFalse(w.trigger(one(picker, "is_shown")))
+
+    def test_landless_marriage_permissions_follow_initiator_and_single_pair(self):
+        w = self.world
+        slot = self.defs["tnt_marriage_role_slot_trigger"]
+        lists = w.people["player"].setdefault("lists", {})
+        self.assertTrue(w.trigger(slot))
+        for flag, permit in (("government_is_merchant", "patron_marriage"),
+                             ("government_is_landless_adventurer", "contact_list_marriage")):
+            with self.subTest(flag=flag):
+                w.people["player"]["flags"] = {flag}
+                lists.clear()
+                self.assertFalse(w.trigger(slot))
+                lists[permit] = ["puppet"]
+                self.assertFalse(w.trigger(slot))
+                lists[permit].append("partner")
+                self.assertTrue(w.trigger(slot))
+                lists["tnt_wed_list"] = ["left"]
+                self.assertFalse(w.trigger(slot))
+        lists.clear()
+        w.people["player"]["flags"] = set()
+        w.people["partner"]["flags"] = {"government_is_merchant"}
+        self.assertTrue(w.trigger(slot))
+        w.people["player"]["flags"] = {"government_is_merchant"}
+        lists["tnt_wed_list"] = ["left"]
+        self.assertTrue(w.trigger(slot))
+
+    def test_staged_role_match_rechecks_confirmed_household_before_any_payment(self):
+        w = self.world
+        capacity = self.defs["tnt_marriage_role_capacity_trigger"]
+        confirmed = substitute(capacity, {"$OTHER$": "scope:recipient", "$MAX_EXISTING$": "1"})
+        w.people["player"]["flags"] = {"government_is_merchant"}
+        w.people["player"]["vars"]["tnt_partner"] = "puppet"
+        lists = w.people["player"].setdefault("lists", {})
+        lists.update(patron_marriage=["partner"], tnt_wed_list=["left"])
+        self.assertTrue(w.trigger(confirmed))
+        lists["tnt_wed_list"].append("right")
+        self.assertFalse(w.trigger(confirmed))
+        # A classic landed arranger can still offer multiple pairs without permission.
+        w.people["player"]["flags"] = set()
+        lists["patron_marriage"].clear()
+        self.assertTrue(w.trigger(confirmed))
+        w.people["player"]["flags"] = {"government_is_merchant"}
+        lists["tnt_wed_list"].pop()
+        lists["patron_marriage"] = ["puppet"]
+        self.assertFalse(w.trigger(confirmed))
+        preflight = self.defs["tnt_deal_preflight_trigger"]
+        self.assertIn(("tnt_marriage_role_capacity_trigger", "=",
+                       [("OTHER", "=", "$PARTNER$"), ("MAX_EXISTING", "=", "1")]),
+                      list(walk(preflight)))
+        final = list(walk(self.defs["tnt_wed_one_pair_effect"]))
+        self.assertIn(("tnt_marriage_role_permission_trigger", "=",
+                       [("OTHER", "=", "scope:tnt_deal_partner")]), final)
+        for list_name in ("patron_marriage", "contact_list_marriage"):
+            self.assertIn(("remove_list_variable", "=",
+                           [("name", "=", list_name), ("target", "=", "scope:tnt_deal_partner")]), final)
 
     def test_picker_keeps_right_ruler_pick_and_existing_secondary(self):
         w = self.world

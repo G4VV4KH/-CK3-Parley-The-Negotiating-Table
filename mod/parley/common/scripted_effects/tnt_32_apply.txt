@@ -197,6 +197,14 @@ tnt_apply_deal_effect = {
 		# package either way. That is what makes the brief's comparison possible:
 		# the AI's pricing of its own deals against its pricing of the player's.
 		#===============================================================
+		# Vanilla applies its own fee, cooldown and action. Verify its world-state
+		# outcome before making any Parley payment or logging a completed deal.
+		tnt_role_dispatch_effect = yes
+		if = {
+			limit = { NOT = { tnt_role_completed_trigger = yes } }
+			tnt_notify_stale_deal_effect = yes
+		}
+		else = {
 		tnt_log_apply_effect = yes
 
 		#===============================================================
@@ -817,6 +825,7 @@ tnt_apply_deal_effect = {
 		}
 
 		tnt_notify_accepted_effect = yes
+		}
 	}
 }
 

@@ -1,6 +1,22 @@
 {
-  "mod_version": "1.3.0",
-  "target_game_version": "1.20.1.2",
-  "nexus_file_version": "1.3.0",
-  "nexus_file_description": "For CK3 1.20.1.2"
+  "mod": "parley",
+  "title": "Parley: The Negotiating Table",
+  "version": "1.4.0",
+  "game_version": "1.21.0.3",
+  "tags": [
+    "1.21 'Florin'",
+    "Gameplay",
+    "Character Interactions",
+    "Events"
+  ],
+  "public_urls": {
+    "steam": "https://steamcommunity.com/sharedfiles/filedetails/?id=3811090081",
+    "paradox": "https://mods.paradoxplaza.com/mods/161475/Any",
+    "nexus": "https://www.nexusmods.com/crusaderkings3/mods/399",
+    "github": "https://github.com/G4VV4KH/-CK3-Parley-The-Negotiating-Table"
+  },
+  "nexus_file_description": "For CK3 1.21.0.3",
+  "nexus_file_version": "1.4.0",
+  "mod_version": "1.4.0",
+  "target_game_version": "1.21.0.3"
 }

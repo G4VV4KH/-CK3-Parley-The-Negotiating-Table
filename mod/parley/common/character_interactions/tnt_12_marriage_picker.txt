@@ -164,30 +164,10 @@ tnt_stage_marriage_interaction = {
 	#                         charge for merely staging a pair.
 
 	# =========================================================================
-	# is_shown — TWO JOBS: keep the AI out, and make this openable ONLY from an
-	# open negotiation with THE SAME PARTNER.
-	#
-	# Only scope:actor and scope:recipient exist here (.info:225-233); `root` does
-	# not, and the secondary scopes may not exist yet, which is why nothing below
-	# mentions them.
-	#
-	# THE PARTNER LOCK IS THE SECOND ROW PAIR AND IT IS THE SAFETY PROPERTY OF THE
-	# WHOLE FEATURE. Without it a player with a negotiation open could right-click
-	# any other ruler in the world, pick two people out of this panel and have them
-	# staged into a deal with somebody else entirely — a marriage promise made to
-	# the wrong man. So: the actor must have a live window (var:tnt_open) and the
-	# recipient must BE the partner that window is about (var:tnt_partner).
-	# Law R10 satisfied twice: `exists` in front, and `?=` at the dereference. The
-	# `var:x ?= { this = <scope> }` read-back is this mod's own shipped idiom
-	# (tnt_70_on_actions.txt:174) and is preferred to `var:x ?= <scope>`.
-	#
-	# THE LAST ROW IS DELIBERATE REUSE, NOT BELT AND BRACES. T26
-	# (tnt_show_marriage_p_trigger, tnt_41_gates.txt) is the very trigger that
-	# decides whether the marriage row appears in our own window at all: the Tier-4
-	# game rule plus both candidate lists being non-empty. Delegating to it means
-	# the picker can never be offerable for a negotiation whose marriage row is
-	# hidden — ONE gate, two consumers. T26 reads only the current scope and
-	# $OTHER$, so entering scope:actor is what makes it correct here.
+	# Only the human owner of an open Parley deal may open this interaction with
+	# its saved partner. Use the same actor eligibility as the front door so a
+	# landless merchant or adventurer with an active deal can arrange marriages.
+	# The separately reported validity checks below run before either spouse is picked.
 	# =========================================================================
 	is_shown = {
 		# CK3 1.20: keep the native effective arranger aligned with the owner
@@ -199,52 +179,16 @@ tnt_stage_marriage_interaction = {
 		}
 		scope:actor = {
 			is_ai = no			# REAL: 00_alliance.txt:1129, :2103. Lock 1 of 3.
-			is_landed = yes			# REAL: 00_character_interactions.txt:26. Also what makes the actor his own matchmaker, which the redirect below relies on.
+			tnt_role_actor_trigger = yes
 			exists = var:tnt_open
 			exists = var:tnt_partner
 			var:tnt_partner ?= { this = scope:recipient }
 		}
 	}
 
-	# *** V3: THE THREE GATES MOVED OUT OF is_shown, AND THIS IS THE BUG FIX. ***
-	#
-	# tnt_show_marriage_p_trigger used to sit in is_shown above. That made the
-	# whole term silently unavailable: the launch button in our own panel is
-	# `enabled = IsPlayerInteractionValid` with
-	# `tooltip_when_disabled = GetPlayerInteractionValidBlockers`, and blockers are
-	# collected from THIS block - which was empty. So a player whose game rule for
-	# advanced terms is off, or who simply has nobody eligible to marry, got a grey
-	# button whose tooltip resolved to an empty string. Reported, twice, as "the
-	# button is not clickable and does not even hover": the mouse was arriving all
-	# along, the button was correctly disabled, and the explanation was blank.
-	#
-	# is_shown now keeps only "is this our negotiation, with this partner" - the
-	# conditions under which the interaction has no business existing at all. Every
-	# condition a player could ACT on is here instead, each with its own reason, so
-	# the button either works or says why.
+	# Both launch buttons use the same pre-selection checks as the native interaction.
 	is_valid_showing_failures_only = {
-		scope:actor = {
-			custom_description = {
-				text = tnt_err_advanced_off
-				exists = var:tnt_advanced
-			}
-			custom_description = {
-				text = tnt_err_no_wed_cand_p
-				has_variable_list = tnt_list_spouse_p
-				variable_list_size = {
-					name = tnt_list_spouse_p
-					value > 0
-				}
-			}
-			custom_description = {
-				text = tnt_err_no_wed_cand_r
-				has_variable_list = tnt_list_spouse_r
-				variable_list_size = {
-					name = tnt_list_spouse_r
-					value > 0
-				}
-			}
-		}
+		scope:actor = { tnt_marriage_picker_ready_trigger = yes }
 	}
 
 	# =========================================================================
@@ -289,24 +233,19 @@ tnt_stage_marriage_interaction = {
 	#     tnt_spouse_try_add_effect in tnt_34_marriage.txt) — a pending betrothal is
 	#     not ours to trade away — so those branches are dead code here.
 	#
-	# WHAT IS KEPT AND WHY IT LOOKS DANGEROUS BUT IS NOT: `matchmaker = { save_scope_as = actor }`
-	# in block 0 can move scope:actor. Our actor is a LANDED RULER (is_shown), and a
-	# landed ruler is his own matchmaker, so `NOT = { this = matchmaker }` is false
-	# and block 0 never fires. It is here only for the hypothetical where the C++
-	# hands us the LEFT-side pick as the primary actor — then it restores the player
-	# and files the pick where it belongs. If it ever fires with a character whose
-	# matchmaker is NOT the player, is_shown fails on the next pass and the Send
-	# button goes dark. THAT IS THE CORRECT FAILURE: loud and harmless, never a
-	# variable written onto a courtier.
+	# The native grid can return a selected courtier in a primary slot. Redirect
+	# that pick to the arranger, preserving the actual two negotiating rulers
+	# even if a landless ruler has a different personal matchmaker.
 	#
 	# MARRIAGE_OWNER_IS_MATCHMAKER is the define behind all of this —
 	# GAME\common\defines\ai\00_ai.txt:270-275.
 	# =========================================================================
 	redirect = {
-		# --- block 0: OUR SIDE. A no-op for a landed ruler; see above. -------
+		# --- block 0: OUR SIDE ------------------------------------------------
 		scope:actor = {
 			if = {
 				limit = {
+					NOT = { exists = var:tnt_open }
 					exists = matchmaker
 					NOT = { this = matchmaker }
 				}
@@ -376,6 +315,7 @@ tnt_stage_marriage_interaction = {
 			# block 2: put the ruler back in the recipient slot. Vanilla :149-158.
 			if = {
 				limit = {
+					NOT = { scope:actor = { var:tnt_partner ?= scope:recipient } }
 					exists = matchmaker
 					NOT = { this = matchmaker }
 				}

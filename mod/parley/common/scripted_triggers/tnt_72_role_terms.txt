@@ -1,0 +1,133 @@
+﻿tnt_role_special_participant_trigger = {
+	has_game_rule = tnt_role_terms_on
+	is_ruler = yes
+	OR = {
+		government_has_flag = government_is_merchant
+		government_has_flag = government_is_landless_adventurer
+	}
+}
+
+# A landless officeholder enters only with their native counterpart.
+tnt_role_landless_office_trigger = {
+	has_game_rule = tnt_role_terms_on
+	is_landed = no
+	OR = {
+		AND = { government_has_mechanic = administrative any_held_title = { is_noble_family_title = yes } }
+		AND = { exists = liege liege = { government_has_flag = government_is_celestial } is_councillor_of = liege }
+	}
+}
+
+tnt_role_office_pair_trigger = {
+	save_temporary_scope_as = tnt_role_office_actor
+	$OTHER$ = { save_temporary_scope_as = tnt_role_office_partner }
+	OR = {
+		tnt_role_family_visible_trigger = { OTHER = scope:tnt_role_office_partner }
+		$OTHER$ = { tnt_role_family_visible_trigger = { OTHER = scope:tnt_role_office_actor } }
+		tnt_role_merit_visible_trigger = { OTHER = scope:tnt_role_office_partner }
+		$OTHER$ = { tnt_role_merit_visible_trigger = { OTHER = scope:tnt_role_office_actor } }
+	}
+}
+
+tnt_role_actor_trigger = {
+	OR = { is_landed = yes tnt_role_special_participant_trigger = yes tnt_role_landless_office_trigger = yes }
+}
+
+tnt_role_recipient_trigger = {
+	OR = {
+		AND = {
+			is_landed = yes
+			NOR = { government_has_flag = cannot_be_vassal_or_liege government_has_flag = government_is_landless_adventurer }
+		}
+		tnt_role_special_participant_trigger = yes
+		tnt_role_landless_office_trigger = yes
+	}
+}
+
+# These three rights require the parties to stay in the same political hierarchy.
+tnt_role_hierarchy_stable_trigger = {
+	NOR = {
+		has_variable = tnt_indep_p
+		has_variable = tnt_indep_r
+		has_variable = tnt_vassal_p
+		has_variable = tnt_vassal_r
+	}
+}
+
+tnt_role_preflight_trigger = {
+	trigger_if = {
+		limit = { tnt_role_count_value > 0 }
+		has_game_rule = tnt_role_terms_on
+		tnt_role_count_value = 1
+		var:tnt_partner ?= { is_ai = yes }
+		exists = var:tnt_partner
+		trigger_if = { limit = { has_variable = tnt_role_charter_p } tnt_role_charter_valid_trigger = { OTHER = root.var:tnt_partner } }
+		trigger_if = { limit = { has_variable = tnt_role_camp_p } tnt_role_camp_valid_trigger = { OTHER = root.var:tnt_partner } }
+		trigger_if = { limit = { has_variable = tnt_role_city_p } tnt_role_city_valid_trigger = { OTHER = root.var:tnt_partner } }
+		trigger_if = { limit = { has_variable = tnt_role_family_p } tnt_role_family_valid_trigger = { OTHER = root.var:tnt_partner } }
+		trigger_if = { limit = { has_variable = tnt_role_clergy_p } tnt_role_clergy_valid_trigger = { OTHER = root.var:tnt_partner } }
+		trigger_if = { limit = { has_variable = tnt_role_merit_p } tnt_role_merit_valid_trigger = { OTHER = root.var:tnt_partner } }
+		trigger_if = { limit = { has_variable = tnt_role_charter_r } var:tnt_partner ?= { tnt_role_charter_valid_trigger = { OTHER = root } } }
+		trigger_if = { limit = { has_variable = tnt_role_camp_r } var:tnt_partner ?= { tnt_role_camp_valid_trigger = { OTHER = root } } }
+		trigger_if = { limit = { has_variable = tnt_role_city_r } var:tnt_partner ?= { tnt_role_city_valid_trigger = { OTHER = root } } }
+		trigger_if = { limit = { has_variable = tnt_role_family_r } var:tnt_partner ?= { tnt_role_family_valid_trigger = { OTHER = root } } }
+		trigger_if = { limit = { has_variable = tnt_role_clergy_r } var:tnt_partner ?= { tnt_role_clergy_valid_trigger = { OTHER = root } } }
+		trigger_if = { limit = { has_variable = tnt_role_merit_r } var:tnt_partner ?= { tnt_role_merit_valid_trigger = { OTHER = root } } }
+		trigger_if = {
+			limit = {
+				OR = {
+					has_variable = tnt_role_city_p has_variable = tnt_role_city_r
+					has_variable = tnt_role_family_p has_variable = tnt_role_family_r
+					has_variable = tnt_role_merit_p has_variable = tnt_role_merit_r
+				}
+			}
+			tnt_role_hierarchy_stable_trigger = yes
+		}
+		tnt_role_wallet_trigger = yes
+	}
+}
+
+tnt_role_completed_trigger = {
+	trigger_if = { limit = { has_variable = tnt_role_charter_p } tnt_role_charter_done_trigger = { OTHER = root.var:tnt_partner } }
+	trigger_if = { limit = { has_variable = tnt_role_camp_p } tnt_role_camp_done_trigger = { OTHER = root.var:tnt_partner } }
+	trigger_if = { limit = { has_variable = tnt_role_city_p } tnt_role_city_done_trigger = { OTHER = root.var:tnt_partner } }
+	trigger_if = { limit = { has_variable = tnt_role_family_p } tnt_role_family_done_trigger = { OTHER = root.var:tnt_partner } }
+	trigger_if = { limit = { has_variable = tnt_role_clergy_p } tnt_role_clergy_done_trigger = { OTHER = root.var:tnt_partner } }
+	trigger_if = { limit = { has_variable = tnt_role_merit_p } tnt_role_merit_done_trigger = { OTHER = root.var:tnt_partner } }
+	trigger_if = { limit = { has_variable = tnt_role_charter_r } var:tnt_partner ?= { tnt_role_charter_done_trigger = { OTHER = root } } }
+	trigger_if = { limit = { has_variable = tnt_role_camp_r } var:tnt_partner ?= { tnt_role_camp_done_trigger = { OTHER = root } } }
+	trigger_if = { limit = { has_variable = tnt_role_city_r } var:tnt_partner ?= { tnt_role_city_done_trigger = { OTHER = root } } }
+	trigger_if = { limit = { has_variable = tnt_role_family_r } var:tnt_partner ?= { tnt_role_family_done_trigger = { OTHER = root } } }
+	trigger_if = { limit = { has_variable = tnt_role_clergy_r } var:tnt_partner ?= { tnt_role_clergy_done_trigger = { OTHER = root } } }
+	trigger_if = { limit = { has_variable = tnt_role_merit_r } var:tnt_partner ?= { tnt_role_merit_done_trigger = { OTHER = root } } }
+}
+
+tnt_role_wallet_trigger = {
+	trigger_if = { limit = { tnt_role_p_gold_reserve_value > 0 } tnt_role_p_gold_required_value <= gold }
+	trigger_if = { limit = { tnt_role_p_prestige_reserve_value > 0 } tnt_role_p_prestige_required_value <= prestige }
+	trigger_if = { limit = { tnt_role_p_piety_reserve_value > 0 } tnt_role_p_piety_required_value <= piety }
+	trigger_if = { limit = { tnt_role_p_influence_reserve_value > 0 } tnt_role_p_influence_required_value <= influence }
+	trigger_if = { limit = { tnt_role_r_gold_reserve_value > 0 } tnt_role_r_gold_required_value <= var:tnt_partner.gold }
+	trigger_if = { limit = { tnt_role_r_prestige_reserve_value > 0 } tnt_role_r_prestige_required_value <= var:tnt_partner.prestige }
+	trigger_if = { limit = { tnt_role_r_piety_reserve_value > 0 } tnt_role_r_piety_required_value <= var:tnt_partner.piety }
+	trigger_if = { limit = { tnt_role_r_influence_reserve_value > 0 } tnt_role_r_influence_required_value <= var:tnt_partner.influence }
+}
+
+tnt_role_any_valid_trigger = {
+	has_game_rule = tnt_role_terms_on
+	exists = $OTHER$
+	save_temporary_scope_as = tnt_role_candidate_owner
+	OR = {
+		tnt_role_charter_valid_trigger = { OTHER = $OTHER$ }
+		$OTHER$ = { tnt_role_charter_valid_trigger = { OTHER = scope:tnt_role_candidate_owner } }
+		tnt_role_camp_valid_trigger = { OTHER = $OTHER$ }
+		$OTHER$ = { tnt_role_camp_valid_trigger = { OTHER = scope:tnt_role_candidate_owner } }
+		tnt_role_city_valid_trigger = { OTHER = $OTHER$ }
+		$OTHER$ = { tnt_role_city_valid_trigger = { OTHER = scope:tnt_role_candidate_owner } }
+		tnt_role_family_valid_trigger = { OTHER = $OTHER$ }
+		$OTHER$ = { tnt_role_family_valid_trigger = { OTHER = scope:tnt_role_candidate_owner } }
+		tnt_role_clergy_valid_trigger = { OTHER = $OTHER$ }
+		$OTHER$ = { tnt_role_clergy_valid_trigger = { OTHER = scope:tnt_role_candidate_owner } }
+		tnt_role_merit_valid_trigger = { OTHER = $OTHER$ }
+		$OTHER$ = { tnt_role_merit_valid_trigger = { OTHER = scope:tnt_role_candidate_owner } }
+	}
+}

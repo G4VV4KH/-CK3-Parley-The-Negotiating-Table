@@ -1,5 +1,9 @@
 # Contributing to Parley
 
+## 1.4.0 for CK3 1.21.0.3
+
+The public source in `mod/parley/` retains developer instrumentation. Use the release ZIPs for normal play. The six contextual services share the `tnt_role_terms` rule. Eligibility, office holders, resources and draft selections are checked again before the treaty is applied. See the [game rules guide](docs/GAME-RULES-GUIDE.md) and the [1.4.0 changes](publishing/changelog-1.4.0.en.md).
+
 ## 1.3.1 for CK3 1.21.0.3
 
 Updated for CK3 1.21.0.3 Florin. Scaled land values and the title picker now use county prosperity. All nine languages explain the current effects of coinage rights.

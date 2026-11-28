@@ -1188,6 +1188,25 @@ tnt_ai_world_pulse_effect = {
 		# the next author should look at S-FEALTY's other rows, not at this pick.
 		#===============================================================
 		random_list = {
+			20 = {
+				trigger = {
+					has_game_rule = tnt_role_terms_on
+					any_vassal = {
+						is_ai = yes
+						NOT = { has_variable = tnt_ai_world_cd }
+						tnt_role_any_valid_trigger = { OTHER = root }
+					}
+				}
+				random_vassal = {
+					limit = {
+						is_ai = yes
+						NOT = { has_variable = tnt_ai_world_cd }
+						tnt_role_any_valid_trigger = { OTHER = root }
+					}
+					save_temporary_scope_as = recipient
+					save_scope_value_as = { name = tnt_world_role_pair value = yes }
+				}
+			}
 			50 = {
 				random_neighboring_realm_same_rank_owner = {
 					limit = { tnt_ai_world_partner_valid_trigger = yes }
@@ -1235,7 +1254,11 @@ tnt_ai_world_pulse_effect = {
 			# check whether the archetype mix matches the power distribution.
 			tnt_log_wpair_effect = yes
 
-			tnt_ai_world_strike_effect = yes
+			if = {
+				limit = { exists = scope:tnt_world_role_pair }
+				tnt_role_world_deal_effect = yes
+			}
+			else = { tnt_ai_world_strike_effect = yes }
 		}
 
 		#===============================================================
@@ -1315,6 +1338,10 @@ tnt_ai_world_pulse_effect = {
 ###############################################################################
 tnt_ai_world_strike_effect = {
 	random_list = {
+		5 = {
+			trigger = { tnt_role_any_valid_trigger = { OTHER = scope:recipient } }
+			tnt_role_world_deal_effect = yes
+		}
 		# --- A1 AND A2 ARE RETIRED. V13, USER ITEM 1. -----------------------
 		# See the tombstone above E3 in part A: the alliance and the ten-year
 		# pact are a DESIGN REFUSAL, in the sandbox exactly as in the window.

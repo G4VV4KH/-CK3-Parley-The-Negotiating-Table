@@ -848,16 +848,13 @@ types TwdPanelMarriage
 				### datacontext. The wrapper existed only to make parentanchor legal, and
 				### with a fixed size inside an hbox no anchor is needed - so the whole
 				### construction the bug hid behind is gone.
-				### `enabled` is deliberately absent: it was bound to
-				### Character.IsPlayerInteractionValid, a datafunction whose verdict
-				### cannot be read from script, so a refusal was unexplainable. The button
-				### is always pressable and the engine states its own refusal, in its own
-				### confirmation window, in words.
+				### Check entry before the native grid has either spouse selected.
 				button_standard = {
 					name = "tnt_stage_marriage_open"
 					size = { 420 34 }
 					text = "tnt_btn_stage_marriage"
-					tooltip = "tnt_btn_stage_marriage_tip"
+					enabled = "[TntValid('tnt_marriage_picker_ready')]"
+					tooltip = "[Select_CString( TntValid('tnt_marriage_picker_ready'), Localize('tnt_btn_stage_marriage_tip'), TntTip('tnt_marriage_picker_ready') )]"
 					using = tooltip_es
 					onclick = "[TntPartner.OpenPlayerInteraction( 'tnt_stage_marriage_interaction' )]"
 				}
@@ -1384,7 +1381,7 @@ types TwdPanelMarriage
 							using = tooltip_es
 							onclick = "[TntExec('tnt_wed_add')]"
 							enabled = "[TntValid('tnt_wed_add')]"
-							tooltip = "[TntTip('tnt_wed_add')]"
+							tooltip = "[Select_CString( TntValid('tnt_wed_add'), Localize('tnt_wed_add'), TntTip('tnt_wed_add') )]"
 						}
 
 						expand = {
@@ -1727,7 +1724,7 @@ types TwdPanelMarriage
 						onclick = "[TntExec('tnt_wed_grand_toggle')]"
 						checked = "[TntOn('tnt_wed_grand')]"
 						enabled = "[TntValid('tnt_wed_grand_toggle')]"
-						tooltip = "[TntTip('tnt_wed_grand_toggle')]"
+						tooltip = "[Select_CString( TntValid('tnt_wed_grand_toggle'), Localize('tnt_wed_grand_desc'), TntTip('tnt_wed_grand_toggle') )]"
 					}
 				}
 

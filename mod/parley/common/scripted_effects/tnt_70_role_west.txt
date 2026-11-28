@@ -1,0 +1,142 @@
+﻿# Dispatch only at settlement, after Parley has validated the complete package.
+# The native interaction owns the fee, original cooldown, notifications and
+# on_accept effects. Reusing it also preserves changes made by game patches.
+tnt_role_west_run_interaction_effect = {
+	if = {
+		limit = { $RECIPIENT$ = { is_ai = yes } }
+		run_interaction = {
+			interaction = $INTERACTION$
+			actor = $ACTOR$
+			recipient = $RECIPIENT$
+			redirect = no
+			execute_threshold = accept
+		}
+	}
+	else = {
+		# Both human parties have already consented to the Parley package.
+		run_interaction = {
+			interaction = $INTERACTION$
+			actor = $ACTOR$
+			recipient = $RECIPIENT$
+			redirect = no
+			execute_threshold = decline
+		}
+	}
+}
+
+tnt_role_charter_effect = {
+	if = {
+		limit = {
+			NOR = {
+				tnt_role_charter_done_trigger = { OTHER = $OTHER$ }
+				is_target_in_variable_list = { name = tnt_recent_charter_grants target = $OTHER$ }
+			}
+		}
+		$OTHER$ = { save_temporary_scope_as = tnt_role_receiver }
+		save_scope_value_as = { name = tnt_charter_gold_before value = gold }
+		save_scope_value_as = { name = tnt_charter_prestige_before value = prestige }
+		save_scope_value_as = { name = tnt_charter_prestige_fee value = tnt_role_charter_prestige_cost_value }
+		tnt_role_west_run_interaction_effect = {
+			INTERACTION = grant_merchant_charter_interaction
+			ACTOR = this
+			RECIPIENT = $OTHER$
+		}
+		# Immediate native dispatch can complete on_accept without collecting
+		# the interaction window's price. Charge only a still-untouched wallet
+		# and only when the merchant actually received the promised charter.
+		if = {
+			limit = { tnt_role_charter_done_trigger = { OTHER = $OTHER$ } }
+			# Immediate native dispatch does not expose the ten-year regrant gate
+			# to scripted validation once the original artifact has disappeared.
+			add_to_variable_list = { name = tnt_recent_charter_grants target = $OTHER$ years = 10 }
+			if = {
+				limit = { gold = scope:tnt_charter_gold_before }
+				remove_short_term_gold = tnt_role_charter_gold_cost_value
+			}
+			if = {
+				limit = { scope:tnt_charter_prestige_fee > 0 prestige = scope:tnt_charter_prestige_before }
+				add_prestige = { value = 0 subtract = scope:tnt_charter_prestige_fee }
+			}
+		}
+	}
+}
+
+tnt_role_camp_effect = {
+	save_scope_as = tnt_hired_captain
+	$OTHER$ = { save_scope_as = tnt_hiring_employer save_temporary_scope_as = tnt_role_receiver }
+	save_scope_value_as = { name = tnt_native_hire_fee value = tnt_role_camp_fee_value }
+	tnt_role_west_run_interaction_effect = {
+		INTERACTION = hire_laamp_mercenaries_interaction
+		ACTOR = scope:tnt_hiring_employer
+		RECIPIENT = scope:tnt_hired_captain
+	}
+	# Florin can return from immediate dispatch of this negotiable interaction
+	# without executing its accepted action. Apply its ordinary, unhooked hire
+	# to the already-consenting parties only if it has made no changes.
+	if = {
+		limit = {
+			is_at_war = no
+			NOT = { var:joined_as_mercenary ?= scope:tnt_hiring_employer }
+			scope:tnt_hiring_employer = {
+				NOT = { is_target_in_variable_list = { name = hired_mercenaries target = scope:tnt_hired_captain } }
+			}
+		}
+		scope:tnt_hiring_employer = {
+			every_character_war = {
+				if = {
+					limit = { primary_attacker = scope:tnt_hiring_employer }
+					add_attacker = scope:tnt_hired_captain
+				}
+				else_if = {
+					limit = { primary_defender = scope:tnt_hiring_employer }
+					add_defender = scope:tnt_hired_captain
+				}
+			}
+		}
+		if = {
+			limit = { tnt_role_camp_in_employer_war_trigger = { OTHER = scope:tnt_hiring_employer } }
+			scope:tnt_hiring_employer = {
+				if = {
+					limit = { has_treasury = yes }
+					pay_short_term_treasury = { target = scope:tnt_hired_captain treasury = scope:tnt_native_hire_fee }
+				}
+				else = {
+					pay_short_term_gold = { target = scope:tnt_hired_captain gold = scope:tnt_native_hire_fee }
+				}
+				add_to_variable_list = { name = hired_mercenaries target = scope:tnt_hired_captain }
+				if = {
+					limit = {
+						has_title = title:h_china
+						situation:dynastic_cycle ?= { situation_top_has_catalyst = catalyst_hegemon_hired_mercenary }
+					}
+					situation:dynastic_cycle = {
+						trigger_situation_catalyst = { catalyst = catalyst_hegemon_hired_mercenary character = scope:tnt_hiring_employer }
+					}
+				}
+			}
+			set_variable = { name = joined_as_mercenary value = scope:tnt_hiring_employer }
+			add_house_unity_interaction_effect = {
+				CHARACTER = scope:tnt_hiring_employer
+				TARGET = scope:tnt_hired_captain
+				VALUE = medium_unity_gain
+				DESC = clan_unity_alliance.desc
+				REVERSE_NON_HOUSE_TARGET = no
+			}
+		}
+	}
+	if = {
+		limit = { tnt_role_camp_done_trigger = { OTHER = scope:tnt_hiring_employer } }
+		scope:tnt_hiring_employer = {
+			add_to_variable_list = { name = tnt_recent_camp_hires target = scope:tnt_hired_captain years = 3 }
+		}
+	}
+}
+
+tnt_role_city_effect = {
+	run_interaction = {
+		interaction = grant_free_city_status_interaction
+		actor = this
+		recipient = $OTHER$
+		execute_threshold = accept
+	}
+}

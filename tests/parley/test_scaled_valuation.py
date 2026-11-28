@@ -15,8 +15,9 @@ from pathlib import Path
 import subprocess
 import unittest
 
-from test_autobalance import DEFAULT_SOURCE, one, parse
+from test_autobalance import DEFAULT_SOURCE, numeric_definition, one, parse
 from currency_exclusivity_baseline import without_currency_exclusivity
+from role_terms_baseline import without_role_terms
 
 D = Decimal
 SOURCE = DEFAULT_SOURCE
@@ -50,6 +51,7 @@ class ValuationWorld:
         self.defs = {}
         for path in sorted(((source or SOURCE) / "common/script_values").glob("tnt_*.txt")):
             for key, op, body in parse(path.read_text(encoding="utf-8-sig")):
+                body = numeric_definition(body)
                 if op != "=" or not isinstance(body, list) or key in self.defs:
                     raise Unsupported(f"Unexpected/duplicate definition {key}")
                 self.defs[key] = body
@@ -161,6 +163,8 @@ class ValuationWorld:
                     results.append(self.scope(body, current) is not None)
             elif key == "has_variable_list":
                 results.append(body in current.lists)
+            elif key == "has_variable":
+                results.append(body in current.variables)
             elif key == "has_game_rule":
                 results.append(body == f"tnt_advanced_valuation_{self.rule}")
             elif key == "always":
@@ -262,7 +266,7 @@ class ValuationWorld:
         return self.operand(name, current or self.root)
 
 
-def realm(world, name, count, development=0, tier="tier_duchy", nested=False):
+def realm(world, name, count, prosperity=0, tier="tier_duchy", nested=False):
     ruler = Scope(name, stats={"highest_held_title_tier": TIERS[tier], "realm_size": D(count * 3),
                                "gold": D(100000)})
     primary = Scope(name + "_primary", "title", {"tier": TIERS[tier]})
@@ -278,7 +282,7 @@ def realm(world, name, count, development=0, tier="tier_duchy", nested=False):
     for index in range(count):
         owner = holders[index % len(holders)]
         county = Scope(f"{name}_county_{index}", "title",
-                       {"tier": TIERS["tier_county"], "development_level": D(development)},
+                       {"tier": TIERS["tier_county"], "prosperity_level": D(prosperity)},
                        {"holder": owner})
         owner.counties.append(county)
     return ruler
@@ -339,9 +343,9 @@ class ScaledValuationTests(unittest.TestCase):
     def world(self, rule="scaled"):
         return ValuationWorld(rule=rule)
 
-    def table(self, world, count=12, development=20):
-        player = realm(world, "player", count, development, nested=True)
-        partner = realm(world, "partner", count, development, nested=True)
+    def table(self, world, count=12, prosperity=20):
+        player = realm(world, "player", count, prosperity, nested=True)
+        partner = realm(world, "partner", count, prosperity, nested=True)
         world.root = player
         world.scopes.update(tnt_me=player, tnt_p=partner, actor=player, recipient=partner)
         player.variables["tnt_partner"] = partner
@@ -351,14 +355,14 @@ class ScaledValuationTests(unittest.TestCase):
         for setting, expected in ((None, 0), ("classic", 0), ("scaled", 1)):
             self.assertEqual(self.world(setting).value("tnt_scaled_valuation_enabled_value"), expected)
 
-    def test_nested_actual_counties_and_development_no_low_cap(self):
+    def test_nested_actual_counties_and_prosperity_no_low_cap(self):
         for count in (1, 12, 100):
-            for development in (0, 20):
-                with self.subTest(count=count, development=development):
+            for prosperity in (0, 20):
+                with self.subTest(count=count, prosperity=prosperity):
                     world = self.world()
-                    ruler = realm(world, "duke", count, development, nested=True)
+                    ruler = realm(world, "duke", count, prosperity, nested=True)
                     self.assertEqual(world.value("tnt_scaled_realm_land_value", ruler),
-                                     count * (20 + development / 2) + 20)
+                                     count * (20 + prosperity / 2) + 20)
                     self.assertEqual(world.iterator_visits, count)
                     self.assertEqual(world.evaluations["tnt_scaled_county_land_value"], count)
 
@@ -413,7 +417,7 @@ class ScaledValuationTests(unittest.TestCase):
     def test_single_and_multiselect_county_use_same_actual_value(self):
         for direction in ("p", "r"):
             world = self.world()
-            player, partner = self.table(world, development=40)
+            player, partner = self.table(world, prosperity=40)
             giver = player if direction == "p" else partner
             county = giver.counties[0]
             player.variables["tnt_title_" + direction] = county
@@ -425,7 +429,7 @@ class ScaledValuationTests(unittest.TestCase):
 
     def test_world_title_and_fealty_share_scaled_asset_prices(self):
         world = self.world()
-        player, partner = self.table(world, development=40)
+        player, partner = self.table(world, prosperity=40)
         county = partner.counties[0]
         county.links["de_jure_liege"] = player.links["primary_title"]
         world.scopes["tnt_deal_title"] = county
@@ -448,11 +452,12 @@ class ScaledValuationTests(unittest.TestCase):
             # The later currency exclusivity rule is intentionally active even
             # with interests Off. Strictly project only that checked delta;
             # preserve whole-file equality for every other classic AST node.
-            self.assertEqual(classic_ast(interest_off_ast(without_currency_exclusivity(live_ast))), old_ast, filename)
+            original_terms = without_role_terms(live_ast, SOURCE)
+            self.assertEqual(classic_ast(interest_off_ast(without_currency_exclusivity(original_terms))), old_ast, filename)
 
     def test_scaled_solver_budgets_bound_actual_county_and_fealty_prices(self):
         world = self.world()
-        player, partner = self.table(world, count=100, development=100)
+        player, partner = self.table(world, count=100, prosperity=100)
         county = partner.counties[0]
         player.variables.update(tnt_vassal_r=D(1), tnt_title_r=county)
         player.lists["tnt_sel_title_r"] = [county]
@@ -507,7 +512,7 @@ class ScaledValuationTests(unittest.TestCase):
         from test_autobalance import World
         for counties in (1, 12, 100):
             valuation = self.world()
-            subject = realm(valuation, "subject", counties, development=10, tier="tier_duchy")
+            subject = realm(valuation, "subject", counties, prosperity=10, tier="tier_duchy")
             price = valuation.value("tnt_scaled_fealty_demand_value", subject)
             for ai in (False, True):
                 funded = World(SOURCE, opinion=0, traits=(), lumpy_r=price,

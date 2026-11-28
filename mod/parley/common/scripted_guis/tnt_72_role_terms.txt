@@ -1,0 +1,228 @@
+﻿tnt_role_expand_p = {
+	scope = character
+	is_valid = { has_variable = tnt_role_show_p }
+	effect = {
+		if = { limit = { has_variable = tnt_role_expanded_p } remove_variable = tnt_role_expanded_p }
+		else = { set_variable = { name = tnt_role_expanded_p value = 1 } }
+	}
+}
+
+tnt_role_expand_r = {
+	scope = character
+	is_valid = { has_variable = tnt_role_show_r }
+	effect = {
+		if = { limit = { has_variable = tnt_role_expanded_r } remove_variable = tnt_role_expanded_r }
+		else = { set_variable = { name = tnt_role_expanded_r value = 1 } }
+	}
+}
+
+tnt_role_charter_p_toggle = {
+	scope = character
+	is_valid = {
+		has_variable = tnt_open
+		trigger_if = { limit = { NOT = { has_variable = tnt_role_charter_p } }
+			has_game_rule = tnt_role_terms_on
+			var:tnt_partner ?= { is_ai = yes }
+			custom_tooltip = { text = tnt_role_one tnt_role_count_value = 0 }
+			tnt_role_charter_gui_trigger = { OTHER = var:tnt_partner }
+		}
+	}
+	effect = {
+		if = { limit = { has_variable = tnt_role_charter_p } remove_variable = tnt_role_charter_p }
+		else_if = { limit = { has_game_rule = tnt_role_terms_on tnt_role_count_value = 0 exists = var:tnt_partner tnt_role_charter_valid_trigger = { OTHER = root.var:tnt_partner } } set_variable = { name = tnt_role_charter_p value = 1 } }
+	}
+}
+
+tnt_role_camp_p_toggle = {
+	scope = character
+	is_valid = {
+		has_variable = tnt_open
+		trigger_if = { limit = { NOT = { has_variable = tnt_role_camp_p } }
+			has_game_rule = tnt_role_terms_on
+			var:tnt_partner ?= { is_ai = yes }
+			custom_tooltip = { text = tnt_role_one tnt_role_count_value = 0 }
+			tnt_role_explain_trigger = { TERM = camp OTHER = var:tnt_partner }
+		}
+	}
+	effect = {
+		if = { limit = { has_variable = tnt_role_camp_p } remove_variable = tnt_role_camp_p }
+		else_if = { limit = { has_game_rule = tnt_role_terms_on tnt_role_count_value = 0 exists = var:tnt_partner tnt_role_camp_valid_trigger = { OTHER = root.var:tnt_partner } } set_variable = { name = tnt_role_camp_p value = 1 } }
+	}
+}
+
+tnt_role_city_p_toggle = {
+	scope = character
+	is_valid = {
+		has_variable = tnt_open
+		trigger_if = { limit = { NOT = { has_variable = tnt_role_city_p } }
+			has_game_rule = tnt_role_terms_on
+			var:tnt_partner ?= { is_ai = yes }
+			custom_tooltip = { text = tnt_role_hierarchy_conflict tnt_role_hierarchy_stable_trigger = yes }
+			custom_tooltip = { text = tnt_role_one tnt_role_count_value = 0 }
+			tnt_role_explain_trigger = { TERM = city OTHER = var:tnt_partner }
+		}
+	}
+	effect = {
+		if = { limit = { has_variable = tnt_role_city_p } remove_variable = tnt_role_city_p }
+		else_if = { limit = { has_game_rule = tnt_role_terms_on tnt_role_count_value = 0 exists = var:tnt_partner tnt_role_city_valid_trigger = { OTHER = root.var:tnt_partner } } set_variable = { name = tnt_role_city_p value = 1 } }
+	}
+}
+
+tnt_role_family_p_toggle = {
+	scope = character
+	is_valid = {
+		has_variable = tnt_open
+		trigger_if = { limit = { NOT = { has_variable = tnt_role_family_p } }
+			has_game_rule = tnt_role_terms_on
+			var:tnt_partner ?= { is_ai = yes }
+			custom_tooltip = { text = tnt_role_hierarchy_conflict tnt_role_hierarchy_stable_trigger = yes }
+			custom_tooltip = { text = tnt_role_one tnt_role_count_value = 0 }
+			tnt_role_explain_trigger = { TERM = family OTHER = var:tnt_partner }
+		}
+	}
+	effect = {
+		if = { limit = { has_variable = tnt_role_family_p } remove_variable = tnt_role_family_p }
+		else_if = { limit = { has_game_rule = tnt_role_terms_on tnt_role_count_value = 0 exists = var:tnt_partner tnt_role_family_valid_trigger = { OTHER = root.var:tnt_partner } } set_variable = { name = tnt_role_family_p value = 1 } }
+	}
+}
+
+tnt_role_clergy_p_toggle = {
+	scope = character
+	is_valid = {
+		has_variable = tnt_open
+		trigger_if = { limit = { NOT = { has_variable = tnt_role_clergy_p } }
+			has_game_rule = tnt_role_terms_on
+			var:tnt_partner ?= { is_ai = yes }
+			custom_tooltip = { text = tnt_role_one tnt_role_count_value = 0 }
+			tnt_role_explain_trigger = { TERM = clergy OTHER = var:tnt_partner }
+		}
+	}
+	effect = {
+		if = { limit = { has_variable = tnt_role_clergy_p } remove_variable = tnt_role_clergy_p }
+		else_if = { limit = { has_game_rule = tnt_role_terms_on tnt_role_count_value = 0 exists = var:tnt_partner tnt_role_clergy_valid_trigger = { OTHER = root.var:tnt_partner } } set_variable = { name = tnt_role_clergy_p value = 1 } }
+	}
+}
+
+tnt_role_merit_p_toggle = {
+	scope = character
+	is_valid = {
+		has_variable = tnt_open
+		trigger_if = { limit = { NOT = { has_variable = tnt_role_merit_p } }
+			has_game_rule = tnt_role_terms_on
+			var:tnt_partner ?= { is_ai = yes }
+			custom_tooltip = { text = tnt_role_hierarchy_conflict tnt_role_hierarchy_stable_trigger = yes }
+			custom_tooltip = { text = tnt_role_one tnt_role_count_value = 0 }
+			tnt_role_explain_trigger = { TERM = merit OTHER = var:tnt_partner }
+		}
+	}
+	effect = {
+		if = { limit = { has_variable = tnt_role_merit_p } remove_variable = tnt_role_merit_p }
+		else_if = { limit = { has_game_rule = tnt_role_terms_on tnt_role_count_value = 0 exists = var:tnt_partner tnt_role_merit_valid_trigger = { OTHER = root.var:tnt_partner } } set_variable = { name = tnt_role_merit_p value = 1 } }
+	}
+}
+
+tnt_role_charter_r_toggle = {
+	scope = character
+	is_valid = {
+		has_variable = tnt_open
+		trigger_if = { limit = { NOT = { has_variable = tnt_role_charter_r } }
+			has_game_rule = tnt_role_terms_on
+			var:tnt_partner ?= { is_ai = yes }
+			custom_tooltip = { text = tnt_role_one tnt_role_count_value = 0 }
+			save_temporary_scope_as = tnt_role_requesting_company
+			var:tnt_partner ?= { tnt_role_charter_gui_trigger = { OTHER = scope:tnt_role_requesting_company } }
+		}
+	}
+	effect = {
+		if = { limit = { has_variable = tnt_role_charter_r } remove_variable = tnt_role_charter_r }
+		else_if = { limit = { has_game_rule = tnt_role_terms_on tnt_role_count_value = 0 exists = var:tnt_partner var:tnt_partner ?= { tnt_role_charter_valid_trigger = { OTHER = root } } } set_variable = { name = tnt_role_charter_r value = 1 } }
+	}
+}
+
+tnt_role_camp_r_toggle = {
+	scope = character
+	is_valid = {
+		has_variable = tnt_open
+		trigger_if = { limit = { NOT = { has_variable = tnt_role_camp_r } }
+			has_game_rule = tnt_role_terms_on
+			var:tnt_partner ?= { is_ai = yes }
+			custom_tooltip = { text = tnt_role_one tnt_role_count_value = 0 }
+			var:tnt_partner ?= { tnt_role_explain_trigger = { TERM = camp OTHER = root } }
+		}
+	}
+	effect = {
+		if = { limit = { has_variable = tnt_role_camp_r } remove_variable = tnt_role_camp_r }
+		else_if = { limit = { has_game_rule = tnt_role_terms_on tnt_role_count_value = 0 exists = var:tnt_partner var:tnt_partner ?= { tnt_role_camp_valid_trigger = { OTHER = root } } } set_variable = { name = tnt_role_camp_r value = 1 } }
+	}
+}
+
+tnt_role_city_r_toggle = {
+	scope = character
+	is_valid = {
+		has_variable = tnt_open
+		trigger_if = { limit = { NOT = { has_variable = tnt_role_city_r } }
+			has_game_rule = tnt_role_terms_on
+			var:tnt_partner ?= { is_ai = yes }
+			custom_tooltip = { text = tnt_role_hierarchy_conflict tnt_role_hierarchy_stable_trigger = yes }
+			custom_tooltip = { text = tnt_role_one tnt_role_count_value = 0 }
+			var:tnt_partner ?= { tnt_role_explain_trigger = { TERM = city OTHER = root } }
+		}
+	}
+	effect = {
+		if = { limit = { has_variable = tnt_role_city_r } remove_variable = tnt_role_city_r }
+		else_if = { limit = { has_game_rule = tnt_role_terms_on tnt_role_count_value = 0 exists = var:tnt_partner var:tnt_partner ?= { tnt_role_city_valid_trigger = { OTHER = root } } } set_variable = { name = tnt_role_city_r value = 1 } }
+	}
+}
+
+tnt_role_family_r_toggle = {
+	scope = character
+	is_valid = {
+		has_variable = tnt_open
+		trigger_if = { limit = { NOT = { has_variable = tnt_role_family_r } }
+			has_game_rule = tnt_role_terms_on
+			var:tnt_partner ?= { is_ai = yes }
+			custom_tooltip = { text = tnt_role_hierarchy_conflict tnt_role_hierarchy_stable_trigger = yes }
+			custom_tooltip = { text = tnt_role_one tnt_role_count_value = 0 }
+			var:tnt_partner ?= { tnt_role_explain_trigger = { TERM = family OTHER = root } }
+		}
+	}
+	effect = {
+		if = { limit = { has_variable = tnt_role_family_r } remove_variable = tnt_role_family_r }
+		else_if = { limit = { has_game_rule = tnt_role_terms_on tnt_role_count_value = 0 exists = var:tnt_partner var:tnt_partner ?= { tnt_role_family_valid_trigger = { OTHER = root } } } set_variable = { name = tnt_role_family_r value = 1 } }
+	}
+}
+
+tnt_role_clergy_r_toggle = {
+	scope = character
+	is_valid = {
+		has_variable = tnt_open
+		trigger_if = { limit = { NOT = { has_variable = tnt_role_clergy_r } }
+			has_game_rule = tnt_role_terms_on
+			var:tnt_partner ?= { is_ai = yes }
+			custom_tooltip = { text = tnt_role_one tnt_role_count_value = 0 }
+			var:tnt_partner ?= { tnt_role_explain_trigger = { TERM = clergy OTHER = root } }
+		}
+	}
+	effect = {
+		if = { limit = { has_variable = tnt_role_clergy_r } remove_variable = tnt_role_clergy_r }
+		else_if = { limit = { has_game_rule = tnt_role_terms_on tnt_role_count_value = 0 exists = var:tnt_partner var:tnt_partner ?= { tnt_role_clergy_valid_trigger = { OTHER = root } } } set_variable = { name = tnt_role_clergy_r value = 1 } }
+	}
+}
+
+tnt_role_merit_r_toggle = {
+	scope = character
+	is_valid = {
+		has_variable = tnt_open
+		trigger_if = { limit = { NOT = { has_variable = tnt_role_merit_r } }
+			has_game_rule = tnt_role_terms_on
+			var:tnt_partner ?= { is_ai = yes }
+			custom_tooltip = { text = tnt_role_hierarchy_conflict tnt_role_hierarchy_stable_trigger = yes }
+			custom_tooltip = { text = tnt_role_one tnt_role_count_value = 0 }
+			var:tnt_partner ?= { tnt_role_explain_trigger = { TERM = merit OTHER = root } }
+		}
+	}
+	effect = {
+		if = { limit = { has_variable = tnt_role_merit_r } remove_variable = tnt_role_merit_r }
+		else_if = { limit = { has_game_rule = tnt_role_terms_on tnt_role_count_value = 0 exists = var:tnt_partner var:tnt_partner ?= { tnt_role_merit_valid_trigger = { OTHER = root } } } set_variable = { name = tnt_role_merit_r value = 1 } }
+	}
+}
