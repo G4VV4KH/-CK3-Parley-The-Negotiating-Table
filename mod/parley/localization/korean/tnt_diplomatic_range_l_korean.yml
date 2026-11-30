@@ -1,0 +1,6 @@
+﻿l_korean:
+ rule_tnt_diplomatic_range:0 "Parley: 외교 범위 적용"
+ setting_tnt_diplomatic_range_off:0 "아니요"
+ setting_tnt_diplomatic_range_off_desc:0 "외교 범위는 Parley 협상을 제한하지 않습니다."
+ setting_tnt_diplomatic_range_on:0 "예"
+ setting_tnt_diplomatic_range_on_desc:0 "통치자는 외교 범위 안에서만 협상할 수 있습니다. Parley는 캠페인 규칙과 현재 적용된 변화 요소를 반영하며, 다른 모드의 효과도 포함합니다."

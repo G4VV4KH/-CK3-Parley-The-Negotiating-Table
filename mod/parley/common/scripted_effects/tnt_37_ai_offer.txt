@@ -602,6 +602,7 @@ tnt_ai_offer_try_effect = {
 			limit = {
 				is_ai = no
 				NOT = { exists = var:tnt_partner }
+				root = { tnt_in_negotiation_range_trigger = { OTHER = prev } }
 				trigger_if = {
 					limit = { NOT = { has_game_rule = tnt_ai_offer_rate_test } }
 					NOT = { exists = var:tnt_ai_offer_cooldown }
@@ -642,6 +643,7 @@ tnt_ai_offer_try_effect = {
 					limit = {
 						is_ai = no
 						NOT = { exists = var:tnt_partner }
+						root = { tnt_in_negotiation_range_trigger = { OTHER = prev } }
 						trigger_if = {
 							limit = { NOT = { has_game_rule = tnt_ai_offer_rate_test } }
 							NOT = { exists = var:tnt_ai_offer_cooldown }
@@ -708,6 +710,7 @@ tnt_ai_offer_try_effect = {
 				limit = {
 					is_ai = no
 					NOT = { exists = var:tnt_partner }
+					root = { tnt_in_negotiation_range_trigger = { OTHER = prev } }
 					trigger_if = {
 						limit = { NOT = { has_game_rule = tnt_ai_offer_rate_test } }
 						NOT = { exists = var:tnt_ai_offer_cooldown }
@@ -744,7 +747,11 @@ tnt_ai_offer_try_effect = {
 			random_player = {
 				limit = {
 					NOT = { has_variable = tnt_partner }
-					is_within_diplo_range = { CHARACTER = root }
+					trigger_if = {
+						limit = { has_game_rule = tnt_diplomatic_range_on }
+						root = { tnt_in_negotiation_range_trigger = { OTHER = prev } }
+					}
+					trigger_else = { is_within_diplo_range = { CHARACTER = root } }
 					tnt_role_any_valid_trigger = { OTHER = root }
 				}
 				save_scope_value_as = { name = tnt_role_envoi value = 1 }

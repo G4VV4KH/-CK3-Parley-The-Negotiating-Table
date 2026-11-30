@@ -1,8 +1,8 @@
 # Game rules guide
 
-Choose the ten Parley rules in **Game Rules** when starting a campaign. An existing save keeps its recorded choices.
+Choose the eleven Parley rules in **Game Rules** when starting a campaign. An existing save keeps its recorded choices.
 
-**New campaign defaults.** Advanced terms and contextual terms are Enabled. Advanced term valuation uses Classic and negotiation interests use Standard. Prestige and piety trading are Available. Threat strength is Normal and threat frequency is 0 years. AI-to-AI treaties and offers sent to you are Frequent.
+**New campaign defaults.** Advanced terms and contextual terms are Enabled. Advanced term valuation uses Classic and negotiation interests use Standard. Prestige and piety trading are Available. Threat strength is Normal and threat frequency is 0 years. AI-to-AI treaties and offers sent to you are Frequent. Respect diplomatic range is No.
 
 #### 1. Advanced terms
 
@@ -153,7 +153,13 @@ During a campaign, **Receive No More Embassies** silences incoming treaty envoys
 
 Both directions use the same role and eligibility checks. Free City status, support for a governor and ministerial appointment require the parties to retain their political relationship, so they cannot accompany a change of liege. The interaction fee and the other treaty payments must be affordable together.
 
-Merchants and adventurers can enter negotiations in their own right. A qualifying landless officeholder can negotiate with the counterpart connected to their office. Where the native marriage interaction requires permission from a patron or contact, obtain it before opening the marriage picker. That permission covers one pair.
+Merchants and adventurers can enter negotiations in their own right. With contextual terms enabled, landless republican patricians can initiate or receive offers, including treaties with their doge. The ordinary requirements for merchant charters and Free City status still apply. A qualifying landless officeholder can negotiate with the counterpart connected to their office. Where the native marriage interaction requires permission from a patron or contact, obtain it before opening the marriage picker. That permission covers one pair.
+
+#### 11. Parley: Respect diplomatic range
+
+**No** (default) keeps Parley negotiations unrestricted by distance. Existing campaigns without a recorded value for this rule also use **No**.
+
+**Yes** applies CK3’s effective diplomatic range to player negotiations, AI offers and final settlement. If the parties fall out of range after an offer is made, the treaty is canceled before any payment or transfer. CK3’s unrestricted range setting still allows distant partners. Range modifiers from other mods also apply. For example, More Interactive Vassals 5.7 can shorten or extend the reach of a treaty.
 
 #### Suggested combinations
 

@@ -1,0 +1,6 @@
+﻿l_japanese:
+ rule_tnt_diplomatic_range:0 "Parley：外交範囲に従う"
+ setting_tnt_diplomatic_range_off:0 "いいえ"
+ setting_tnt_diplomatic_range_off_desc:0 "Parleyの交渉は外交範囲に制限されません。"
+ setting_tnt_diplomatic_range_on:0 "はい"
+ setting_tnt_diplomatic_range_on_desc:0 "統治者は外交範囲内でのみ交渉できます。Parleyはゲームルールと適用中の補正を反映します。他のModによる補正も含まれます。"

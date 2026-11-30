@@ -1,0 +1,6 @@
+﻿l_french:
+ rule_tnt_diplomatic_range:0 "Parley : respecter la portée diplomatique"
+ setting_tnt_diplomatic_range_off:0 "Non"
+ setting_tnt_diplomatic_range_off_desc:0 "La portée diplomatique ne limite pas les négociations de Parley."
+ setting_tnt_diplomatic_range_on:0 "Oui"
+ setting_tnt_diplomatic_range_on_desc:0 "Les dirigeants doivent être à portée diplomatique pour négocier. Parley tient compte des règles de la partie et des modificateurs actifs, y compris ceux des autres mods."

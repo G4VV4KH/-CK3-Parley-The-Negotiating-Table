@@ -235,6 +235,7 @@ tnt_role_world_deal_effect = {
 			has_game_rule = tnt_role_terms_on
 			NOT = { has_game_rule = tnt_ai_treaties_off }
 			is_ai = yes
+			tnt_in_negotiation_range_trigger = { OTHER = scope:recipient }
 			NOT = { has_variable = tnt_partner }
 			scope:recipient = {
 				is_ai = yes

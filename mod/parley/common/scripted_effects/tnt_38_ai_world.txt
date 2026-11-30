@@ -1194,6 +1194,7 @@ tnt_ai_world_pulse_effect = {
 					any_vassal = {
 						is_ai = yes
 						NOT = { has_variable = tnt_ai_world_cd }
+						root = { tnt_in_negotiation_range_trigger = { OTHER = prev } }
 						tnt_role_any_valid_trigger = { OTHER = root }
 					}
 				}
@@ -1201,6 +1202,7 @@ tnt_ai_world_pulse_effect = {
 					limit = {
 						is_ai = yes
 						NOT = { has_variable = tnt_ai_world_cd }
+						root = { tnt_in_negotiation_range_trigger = { OTHER = prev } }
 						tnt_role_any_valid_trigger = { OTHER = root }
 					}
 					save_temporary_scope_as = recipient

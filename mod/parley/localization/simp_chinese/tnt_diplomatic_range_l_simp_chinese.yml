@@ -1,0 +1,6 @@
+﻿l_simp_chinese:
+ rule_tnt_diplomatic_range:0 "Parley：遵守外交范围"
+ setting_tnt_diplomatic_range_off:0 "否"
+ setting_tnt_diplomatic_range_off_desc:0 "外交范围不限制 Parley 的谈判。"
+ setting_tnt_diplomatic_range_on:0 "是"
+ setting_tnt_diplomatic_range_on_desc:0 "统治者只能在外交范围内进行谈判。Parley 会采用当前战役规则和生效的修正，也会计入其他模组提供的修正。"

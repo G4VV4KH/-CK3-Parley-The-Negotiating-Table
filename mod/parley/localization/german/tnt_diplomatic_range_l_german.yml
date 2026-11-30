@@ -1,0 +1,6 @@
+﻿l_german:
+ rule_tnt_diplomatic_range:0 "Parley: Diplomatische Reichweite beachten"
+ setting_tnt_diplomatic_range_off:0 "Nein"
+ setting_tnt_diplomatic_range_off_desc:0 "Die diplomatische Reichweite schränkt Verhandlungen in Parley nicht ein."
+ setting_tnt_diplomatic_range_on:0 "Ja"
+ setting_tnt_diplomatic_range_on_desc:0 "Herrscher können nur innerhalb der diplomatischen Reichweite verhandeln. Parley berücksichtigt die Spielregeln und aktiven Modifikatoren, einschließlich derer aus anderen Mods."

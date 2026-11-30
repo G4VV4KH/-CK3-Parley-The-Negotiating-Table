@@ -1,0 +1,6 @@
+﻿l_russian:
+ rule_tnt_diplomatic_range:0 "Parley: соблюдать дипломатическую дальность"
+ setting_tnt_diplomatic_range_off:0 "Нет"
+ setting_tnt_diplomatic_range_off_desc:0 "Дипломатическая дальность не ограничивает переговоры в Parley."
+ setting_tnt_diplomatic_range_on:0 "Да"
+ setting_tnt_diplomatic_range_on_desc:0 "Правители могут вести переговоры только в пределах дипломатической дальности. Parley учитывает правила кампании и действующие модификаторы, в том числе из других модов."

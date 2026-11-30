@@ -2,8 +2,8 @@ Parley: The Negotiating Table
 
 At a glance
 
-- Version 1.4.0 · Targets CK3 1.21.0.3. Standalone.
-- New in 1.4.0: add one contextual term to a treaty when the parties qualify. The new game rule is enabled by default.
+- Version 1.4.1 · Targets CK3 1.21.0.3. Standalone.
+- New in 1.4.1: choose whether treaties follow diplomatic range. With contextual terms enabled, landless republican patricians can initiate and receive offers, including with their doge.
 - Languages: English, French, German, Japanese, Korean, Polish, Russian, Simplified Chinese, 來自無壹的中文翻譯: https://steamcommunity.com/sharedfiles/filedetails/?id=3090564070 and Spanish.
 
 A wedding can win what a war cannot
@@ -17,7 +17,7 @@ What you can negotiate
 - Cede counties, transfer direct vassals, swear fealty with a negotiated contract or grant independence.
 - Exchange artifacts, courtiers and hostages, call in a hook, promise a favor or threaten your counterpart.
 
-Contextual terms. Expand the row on either side of the table to offer or request one service alongside the other terms. The parties' roles and CK3 mechanics determine which services appear.
+Contextual terms. Expand the row on either side of the table to offer or request one service alongside the other terms. This rule is enabled by default. The parties’ roles and CK3 mechanics determine which services appear. A patrician still needs to meet the usual trading-company requirements for a merchant charter.
 
 - Grant a merchant charter to your trading company, or hire an adventurer's camp to join the wars you lead.
 - Grant Free City status to a republican vassal, or spend influence to support another governor.
@@ -32,12 +32,12 @@ Getting started
 3. Read Their Answer. With negotiation interests enabled, a 50% interest in receiving makes a 100-point offer worth 50 points. A 50% willingness to give something up makes the same request cost 200 points.
 4. Adjust the deal or use Auto-balance to aim for +1 acceptance. When you confirm, Parley rechecks the whole treaty before money changes hands. A courtier who has left, for example, invalidates the offer.
 
-In Game Rules, set Parley: contextual terms to Disabled to hide the services from the table and AI offers. The other terms remain available under their own rules. All ten game rules and examples: https://github.com/G4VV4KH/-CK3-Parley-The-Negotiating-Table#game-rules-guide.
+Set Parley: Respect diplomatic range to Yes for player and AI treaties to follow CK3's range, including changes from More Interactive Vassals. No is the default, including in existing saves without a recorded choice. If range is required and lost before settlement, the deal is canceled before payment. All eleven game rules and examples: https://github.com/G4VV4KH/-CK3-Parley-The-Negotiating-Table#game-rules-guide.
 
 
 Compatibility and load order
 
-Parley replaces no vanilla files. Different government types and DLC unlock different services. For marriage candidate scoring, load Marriage Calculation Assistant: https://steamcommunity.com/sharedfiles/filedetails/?id=3811100163 after Parley. Overhauls that change treaty mechanics can require a patch. AGOT integration remains on hold for CK3 1.21. Negotiating on behalf of a puppet is unavailable.
+Parley replaces no vanilla files. Different government types and DLC unlock different services. More Interactive Vassals 5.7 is optional. Its diplomatic range modifiers apply when Parley's range rule is set to Yes. For marriage candidate scoring, load Marriage Calculation Assistant: https://steamcommunity.com/sharedfiles/filedetails/?id=3811100163 after Parley. Overhauls that change treaty mechanics can require a patch. AGOT integration remains on hold for CK3 1.21. Negotiating on behalf of a puppet is unavailable.
 
 Saves and known limits
 

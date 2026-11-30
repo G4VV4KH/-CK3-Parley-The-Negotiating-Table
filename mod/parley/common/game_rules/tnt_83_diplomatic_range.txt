@@ -1,0 +1,6 @@
+﻿tnt_diplomatic_range = {
+	categories = { game_modes ai tweaks }
+	default = tnt_diplomatic_range_off
+	tnt_diplomatic_range_off = { }
+	tnt_diplomatic_range_on = { }
+}

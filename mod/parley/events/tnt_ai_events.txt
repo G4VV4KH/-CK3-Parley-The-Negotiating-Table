@@ -113,7 +113,10 @@ tnt_ai_offer.0001 = {
 			NOT = { exists = var:tnt_ai_offer_cooldown }
 		}
 		exists = scope:tnt_ai_proposer
-		scope:tnt_ai_proposer = { is_alive = yes }
+		scope:tnt_ai_proposer = {
+			is_alive = yes
+			tnt_in_negotiation_range_trigger = { OTHER = root }
+		}
 
 		# NEVER onto a busy player. See the file header.
 		NOT = { exists = var:tnt_open }
@@ -1459,6 +1462,7 @@ tnt_ai_offer.0002 = {
 		trigger = {
 			exists = var:tnt_partner
 			var:tnt_partner ?= { this = scope:tnt_deal_partner }
+			tnt_in_negotiation_range_trigger = { OTHER = var:tnt_partner }
 		}
 
 		custom_tooltip = tnt_ai_offer_counter_tt

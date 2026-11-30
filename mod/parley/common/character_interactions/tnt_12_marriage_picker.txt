@@ -132,10 +132,8 @@ tnt_stage_marriage_interaction = {
 	# =========================================================================
 	interface = marriage
 
-	# --- MANDATORY. Defaults to YES (.info:108). Omit and the interaction
-	#     silently vanishes for every ruler outside diplomatic range. Our front
-	#     door sets it too (tnt_10_interaction.txt:86) and the two must agree, or
-	#     the negotiation opens and the picker refuses to. -----------------------
+	# Use the same optional range check as the negotiating table. The ready
+	# trigger also checks the current partner before opening the native picker.
 	use_diplomatic_range = no
 
 	# --- the recipient gets no say. This stages a pair into OUR OWN deal sheet;

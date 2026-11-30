@@ -3,6 +3,7 @@
 	is_ruler = yes
 	OR = {
 		government_has_flag = government_is_merchant
+		gdp_is_unlanded_patrician_trigger = yes
 		government_has_flag = government_is_landless_adventurer
 	}
 }

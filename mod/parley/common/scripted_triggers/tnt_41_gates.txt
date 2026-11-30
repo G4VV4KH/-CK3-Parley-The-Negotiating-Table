@@ -1248,6 +1248,13 @@ tnt_marriage_role_slot_trigger = {
 # can explain a missing household pool before either spouse has been selected.
 tnt_marriage_picker_ready_trigger = {
 	tnt_marriage_role_slot_trigger = yes
+	trigger_if = {
+		limit = { exists = var:tnt_partner }
+		custom_tooltip = {
+			text = NOT_IN_DIPLOMATIC_RANGE
+			tnt_in_negotiation_range_trigger = { OTHER = var:tnt_partner }
+		}
+	}
 	custom_tooltip = {
 		text = tnt_err_advanced_off
 		exists = var:tnt_advanced
@@ -2493,7 +2500,10 @@ tnt_can_demand_trigger = {
 		$B$ = { save_temporary_scope_as = tnt_thr_you }
 		tnt_threat_target_allowed_trigger = { A = $A$  B = $B$ }
 		$A$ = { tnt_threat_points_value >= 100 }
-		$A$ = { can_attack_in_hierarchy = $B$ }
+		$A$ = {
+			can_attack_in_hierarchy = $B$
+			tnt_in_negotiation_range_trigger = { OTHER = $B$ }
+		}
 		tnt_threat_unspent_trigger = { A = $A$  B = $B$ }
 		tnt_threat_cooldown_available_trigger = { A = $A$ }
 	}

@@ -1,0 +1,8 @@
+﻿# CK3 supplies the live range, including campaign rules and character modifiers.
+# Scope is the negotiating ruler. OTHER is the other party to the negotiation.
+tnt_in_negotiation_range_trigger = {
+	trigger_if = {
+		limit = { has_game_rule = tnt_diplomatic_range_on }
+		in_diplomatic_range = $OTHER$
+	}
+}

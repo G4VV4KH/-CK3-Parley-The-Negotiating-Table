@@ -1,5 +1,9 @@
 # Contributing to Parley
 
+## 1.4.1 for CK3 1.21.0.3
+
+The public source in `mod/parley/` retains developer instrumentation. Use the release ZIPs for normal play. The optional `tnt_diplomatic_range` rule follows the live CK3 diplomatic range for player and AI negotiations. Landless republican patricians can use the negotiating table when contextual terms are enabled. See the [game rules guide](docs/GAME-RULES-GUIDE.md) and the [1.4.1 changes](publishing/changelog-1.4.1.en.md).
+
 ## 1.4.0 for CK3 1.21.0.3
 
 The public source in `mod/parley/` retains developer instrumentation. Use the release ZIPs for normal play. The six contextual services share the `tnt_role_terms` rule. Eligibility, office holders, resources and draft selections are checked again before the treaty is applied. See the [game rules guide](docs/GAME-RULES-GUIDE.md) and the [1.4.0 changes](publishing/changelog-1.4.0.en.md).

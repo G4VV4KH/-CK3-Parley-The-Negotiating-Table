@@ -1,0 +1,6 @@
+﻿l_spanish:
+ rule_tnt_diplomatic_range:0 "Parley: respetar el alcance diplomático"
+ setting_tnt_diplomatic_range_off:0 "No"
+ setting_tnt_diplomatic_range_off_desc:0 "El alcance diplomático no limita las negociaciones de Parley."
+ setting_tnt_diplomatic_range_on:0 "Sí"
+ setting_tnt_diplomatic_range_on_desc:0 "Los gobernantes deben estar dentro del alcance diplomático para negociar. Parley tiene en cuenta las reglas de la partida y los modificadores activos, incluidos los de otros mods."

@@ -1,0 +1,6 @@
+﻿l_english:
+ rule_tnt_diplomatic_range:0 "Parley: Respect diplomatic range"
+ setting_tnt_diplomatic_range_off:0 "No"
+ setting_tnt_diplomatic_range_off_desc:0 "Diplomatic range does not restrict Parley negotiations."
+ setting_tnt_diplomatic_range_on:0 "Yes"
+ setting_tnt_diplomatic_range_on_desc:0 "Negotiating rulers must be within diplomatic range. Parley uses the current range from the campaign rules and modifiers, including those from other mods."

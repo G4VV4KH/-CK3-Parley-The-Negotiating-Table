@@ -206,9 +206,8 @@ tnt_open_negotiations = {
 	}
 	extra_icon = "gfx/interface/icons/icon_dread.dds"						# .info:155
 
-	# --- MANDATORY. This key defaults to YES (.info:108). Omit the line and
-	#     the interaction silently vanishes for every ruler outside diplomatic
-	#     range — the single most likely "why is my interaction missing" bug. -
+	# The engine switch is static. The player-selected range rule is applied in
+	# tnt_partner_valid_trigger, also used to recheck a treaty before execution.
 	use_diplomatic_range = no
 
 	# --- the recipient never gets a say: sending this only opens a window on
@@ -399,7 +398,7 @@ tnt_open_negotiations = {
 	#     PREVIOUS partner and the second negotiation shows the wrong rows.
 	#
 	# ONE CONSEQUENCE OF is_shown BEING THIS PERMISSIVE, recorded rather than
-	# hidden: with use_diplomatic_range = no and T1 admitting every landed ruler,
+	# hidden: with the Parley diplomatic range rule off and T1 admitting landed rulers,
 	# this row appears in the right-click menu of thousands of characters. That is
 	# the feature. The cost is bounded because is_shown is three cheap character
 	# triggers and the engine evaluates it only for the character actually being
@@ -464,8 +463,7 @@ tnt_open_negotiations = {
 	# DELIBERATELY STILL ABSENT: imprisonment rows (the outside audit proposed
 	# them; item 26 as approved names exactly the two laws above, so a third
 	# lock is a new ruling, not a cleanup), an existing-truce block (renewal is
-	# a designed feature — T19's header), a diplomatic-range gate
-	# (use_diplomatic_range = no above is the feature), and everything the
+	# a designed feature — T19's header), and everything the
 	# is_shown re-audit above rejects.
 	# =========================================================================
 	is_valid_showing_failures_only = {

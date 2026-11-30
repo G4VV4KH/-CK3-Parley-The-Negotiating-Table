@@ -170,6 +170,32 @@ def unlimited_ai_cooldown_ast(nodes):
     return result
 
 
+def classic_ai_envoy_reference(nodes):
+    """Expect a scoped range check at exactly the three historical candidate sites."""
+    reference = deepcopy(nodes)
+    remaining = {
+        ("if", "random_neighboring_and_across_water_top_liege_realm_owner", "limit"),
+        ("if", "if", "liege", "if", "limit"),
+        ("if", "if", "random_player", "limit"),
+    }
+
+    def visit(block, path):
+        if path in remaining:
+            empty_table = parse("NOT = { exists = var:tnt_partner }")[0]
+            assert block.count(empty_table) == 1
+            index = block.index(empty_table) + 1
+            block[index:index] = parse("root = { tnt_in_negotiation_range_trigger = { OTHER = prev } }")
+            remaining.remove(path)
+            return
+        for key, _, children in block:
+            if isinstance(children, list):
+                visit(children, path + (key,))
+
+    visit(one(reference, "tnt_ai_offer_try_effect"), ())
+    assert not remaining, f"Missing legacy envoy candidate sites: {remaining}"
+    return reference
+
+
 def corrected_preflight_reference(nodes):
     """Project only the seven audited predicate operators onto the frozen AST."""
     expected = {
@@ -449,6 +475,8 @@ class ScaledPeopleTests(unittest.TestCase):
             if relative == "common/scripted_effects/tnt_37_ai_offer.txt":
                 current = unlimited_ai_cooldown_ast(current)
             reference = parse(previous.decode("utf-8-sig"))
+            if relative == "common/scripted_effects/tnt_37_ai_offer.txt":
+                reference = classic_ai_envoy_reference(reference)
             if relative == "common/scripted_triggers/tnt_43_preflight.txt":
                 reference = corrected_preflight_reference(reference)
             self.assertEqual(current, reference)

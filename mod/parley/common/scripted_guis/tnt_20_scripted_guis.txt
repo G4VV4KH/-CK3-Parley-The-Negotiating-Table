@@ -1553,6 +1553,13 @@ tnt_send_offer = {
 			# AGOT SUSPENDED (CK3 1.20): compatibility guard parked; awaiting the AGOT update.
 			# tnt_not_the_watch_trigger = { WHO = var:tnt_partner }
 		}
+		trigger_if = {
+			limit = { exists = var:tnt_partner }
+			custom_tooltip = {
+				text = NOT_IN_DIPLOMATIC_RANGE
+				tnt_in_negotiation_range_trigger = { OTHER = var:tnt_partner }
+			}
+		}
 		custom_tooltip = {
 			text = tnt_err_nothing
 			tnt_offer_nonempty_trigger = yes

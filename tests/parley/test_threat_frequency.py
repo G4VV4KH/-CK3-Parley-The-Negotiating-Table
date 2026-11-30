@@ -32,6 +32,7 @@ FILES = (
     "common/scripted_triggers/tnt_40_triggers.txt",
     "common/scripted_triggers/tnt_41_gates.txt",
     "common/scripted_triggers/tnt_43_preflight.txt",
+    "common/scripted_triggers/tnt_44_diplomatic_range.txt",
     "common/scripted_guis/tnt_20_scripted_guis.txt",
     "common/scripted_effects/tnt_30_effects.txt",
     "common/scripted_effects/tnt_32_apply.txt",
@@ -87,6 +88,7 @@ class ThreatWorld(World):
         self.leaves.pop("tnt_val_threat_p_value", None)
         self.independent = {side: True for side in self.stats}
         self.attack_allowed = True
+        self.reachable_pairs = set()
 
     @contextmanager
     def current_vars(self, current):
@@ -141,6 +143,8 @@ class ThreatWorld(World):
         if key == "can_attack_in_hierarchy":
             self.assert_scope(val, current)
             return self.attack_allowed
+        if key == "in_diplomatic_range" and op == "=":
+            return (current, self.assert_scope(val, current)) in self.reachable_pairs
         if key == "has_opinion_modifier":
             target = self.assert_scope(one(val, "target"), current)
             return (current, target, one(val, "modifier")) in self.opinions
@@ -258,6 +262,19 @@ class ThreatFrequencyTests(unittest.TestCase):
             self.assertTrue(world.available())
             self.assertTrue(world.can_threaten())
             self.assertTrue(world.can_threaten(demand=True))
+
+    def test_demand_uses_initiators_range_only_when_enabled(self):
+        world = self.world("unlimited")
+        # Older campaigns have no Parley range setting. Both they and explicit
+        # Off allow the AI to demand from a ruler outside its reach.
+        for rule in (None, "tnt_diplomatic_range_off", "tnt_diplomatic_range_on"):
+            world.game_rules = {rule} if rule else set()
+            world.reachable_pairs = {("p", "r")}
+            with self.subTest(rule=rule):
+                self.assertEqual(world.can_threaten(actor="scope:actor", victim="root", demand=True),
+                                 rule != "tnt_diplomatic_range_on")
+                world.reachable_pairs.add(("r", "p"))
+                self.assertTrue(world.can_threaten(actor="scope:actor", victim="root", demand=True))
 
     def test_cooldown_blocks_every_target_and_both_player_ai_gates(self):
         for option in ("1_year", "5_years", "10_years"):

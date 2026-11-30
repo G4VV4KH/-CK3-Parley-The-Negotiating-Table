@@ -177,6 +177,7 @@ tnt_partner_valid_trigger = {
 	trigger_if = {
 		limit = { exists = $CHARACTER$ }
 		NOT = { this = $CHARACTER$ }
+		tnt_in_negotiation_range_trigger = { OTHER = $CHARACTER$ }
 		# AGOT SUSPENDED (CK3 1.20): compatibility guard parked; awaiting the AGOT update.
 		# V15, USER ITEM 3: THE WALL IS NOT A PARTY TO ANY NEGOTIATION, IN EITHER
 		# ROLE. `this` is the ACTOR at all three of this trigger's call sites -
@@ -1701,6 +1702,7 @@ tnt_no_double_vassal_trigger = {
 # present here.
 # =============================================================================
 tnt_ai_world_partner_structural_trigger = {
+	root = { tnt_in_negotiation_range_trigger = { OTHER = prev } }
 	# Cheapest rows first. Every row down to and including is_at_war is a
 	# flat lookup; the only two that are not are the V15 hierarchy rows
 	# and the opinion read, and both sit at the bottom for that reason.

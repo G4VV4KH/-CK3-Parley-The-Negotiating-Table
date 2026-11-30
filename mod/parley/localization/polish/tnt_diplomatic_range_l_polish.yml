@@ -1,0 +1,6 @@
+﻿l_polish:
+ rule_tnt_diplomatic_range:0 "Parley: przestrzeganie zasięgu dyplomatycznego"
+ setting_tnt_diplomatic_range_off:0 "Nie"
+ setting_tnt_diplomatic_range_off_desc:0 "Zasięg dyplomatyczny nie ogranicza negocjacji w Parley."
+ setting_tnt_diplomatic_range_on:0 "Tak"
+ setting_tnt_diplomatic_range_on_desc:0 "Władcy mogą negocjować tylko w zasięgu dyplomatycznym. Parley uwzględnia zasady kampanii i aktywne modyfikatory, także te z innych modów."
