@@ -6,22 +6,22 @@
   "nexus_file_version": "1.4.1",
   "nexus_file_description": "For CK3 1.21.0.3",
   "steam_transport_bytes": {
-    "english": 7620,
-    "russian": 7840
+    "english": 7721,
+    "russian": 7946
   },
-  "paradox_html_utf16_units": 7857,
+  "paradox_html_utf16_units": 7964,
   "outputs": {
-    "README.md": "39b28d8068743dd6903eeb170bfdf281904550e33d476e19c5f5f7d912f0a226",
-    "description.en.md": "bee0cd79ca558349dd499d4ed10f43a9033922868e697067796784742fcd8f24",
-    "description.ru.md": "10ded1e2ce48cd611e1d564aec45dba338c91c83cfbd0ece48a1dd567ccd39a3",
+    "README.md": "b8a2aa10cc91548a3c89eca856a39985b5b7beeb49e27cbf7bc96b09ccfe233e",
+    "description.en.md": "540024c963cc3202dc12fd9b93050deb8ce75a3a66d56665e24cad19f4f729ae",
+    "description.ru.md": "0996b1fd0d3d1fae50a2bbcf744d30a45b381760e4049bbf542ed50d1a7c429c",
     "GAME-RULES-GUIDE.md": "617dfdac9db76473f02c9e47ad01e13b3d946cdfc44291717a2856b68c04a89b",
     "changelog-1.4.1.en.md": "42ceb39e6529528a6d44eda7b65f726dab8af12250ec42869071e36716839165",
-    "steam.bbcode": "b536b5095d4b9b036aa9744d9ed1eca73f29de440eb28ea567a26700c04f54fd",
-    "steam.ru.bbcode": "d76e49b5b7fe93e0bddc0901c198b1f7308a4a5f8ca1177e466e1b62babcfdcf",
-    "github.md": "39b28d8068743dd6903eeb170bfdf281904550e33d476e19c5f5f7d912f0a226",
-    "nexus.bbcode": "09862ded84a0db5acbc1ece72aede8022ec3b873f8c5d93de1241159b9211a90",
-    "paradox.html": "931b02dc68eee059f88e34fac28c692b2b4a33e9adb3e6be8feb15f3c476fdb9",
-    "paradox.txt": "1ae71ff6bb4206d70fad8962d22326048e42d4af8abacb09df64b48126a213e4",
+    "steam.bbcode": "fa6f13499943f303107dba82c6c143eaf5f63fda07aad0c44ee44d617a2d6a0f",
+    "steam.ru.bbcode": "dcd98f0300a72733c41ca4f57b512ce5170797df3c54ed2eab91ff640232fc27",
+    "github.md": "b8a2aa10cc91548a3c89eca856a39985b5b7beeb49e27cbf7bc96b09ccfe233e",
+    "nexus.bbcode": "987e96daad6d2482f9536fde173fe829e38d8d1d148c441b10bff5c1d6973fc6",
+    "paradox.html": "c564565ce1be7d70e67eb427186073c67712c05edba17028b45f8b9907cd919e",
+    "paradox.txt": "f02cdb6697f04bbf24006ed39d34f9eeef91976f81e2222ea2cfacd1d868a900",
     "metadata.json": "8eda5419cbcb1683ad08fa7a14731d6c1d11c10e01c5f2a971b74e4f2328b7ac"
   }
 }
