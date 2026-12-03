@@ -2,7 +2,7 @@
 
 ## At a glance
 
-- **Version 1.4.1** · Targets CK3 **1.21.0.3**. Standalone.
+- **Version 1.4.1** · Targets CK3 **1.21.1**. Standalone.
 - **New in 1.4.1:** choose whether treaties follow diplomatic range. With contextual terms enabled, landless republican patricians can initiate and receive offers, including with their doge.
 - **Languages:** English, French, German, Japanese, Korean, Polish, Russian, Simplified Chinese, [來自無壹的中文翻譯](https://steamcommunity.com/sharedfiles/filedetails/?id=3090564070) and Spanish.
 

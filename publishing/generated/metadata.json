@@ -2,7 +2,7 @@
   "mod": "parley",
   "title": "Parley: The Negotiating Table",
   "version": "1.4.1",
-  "game_version": "1.21.0.3",
+  "game_version": "1.21.1",
   "tags": [
     "1.21 'Florin'",
     "Gameplay",
@@ -15,8 +15,8 @@
     "nexus": "https://www.nexusmods.com/crusaderkings3/mods/399",
     "github": "https://github.com/G4VV4KH/-CK3-Parley-The-Negotiating-Table"
   },
-  "nexus_file_description": "For CK3 1.21.0.3",
+  "nexus_file_description": "For CK3 1.21.1",
   "nexus_file_version": "1.4.1",
   "mod_version": "1.4.1",
-  "target_game_version": "1.21.0.3"
+  "target_game_version": "1.21.1"
 }
